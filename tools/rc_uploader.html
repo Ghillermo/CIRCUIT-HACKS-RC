@@ -460,8 +460,10 @@ $("btnId").onclick = () => {
   $("idState").textContent = t("esperando respuesta…", "waiting for an answer…"); $("idState").className = "";
   function h(ev) { const d = ev.data;
     if (d.length === 17 && d[0] === 0xF0 && d[1] === 0x7E && d[3] === 0x06 && d[4] === 0x02) {
-      const mode = d[9] === 1 ? "firmware" : d[9] === 17 ? "bootloader" : t("modo ", "mode ") + d[9]; const build = d[14] * 128 + d[15];
-      devMode = d[9] === 17 ? "bootloader" : "other"; idDone(`Circuit Tracks · ${mode} · build ${build}` + (devMode === "bootloader" ? "" : t(" — apágalo y enciéndelo con Scales + Preset + Note, luego «Identificar»", " — switch it off and on holding Scales + Preset + Note, then «Identify»")), devMode === "bootloader" ? "ok" : "bad"); updateSend(); } }
+      const tracks = d[5] === 0x00 && d[6] === 0x20 && d[7] === 0x29 && d[9] === 0x64;   // Novation, product 64 = Circuit Tracks (63 = Rhythm)
+      const bl = tracks && d[8] === 17, fw = tracks && d[8] === 1;                    // d[8] = the mode: 01 firmware, 11 bootloader (issue #28)
+      const mode = !tracks ? t("no es un Circuit Tracks", "not a Circuit Tracks") + ` (${d[8].toString(16)} ${d[9].toString(16)})` : fw ? "firmware" : bl ? "bootloader" : t("modo ", "mode ") + d[8]; const build = d[14] * 128 + d[15];
+      devMode = bl ? "bootloader" : "other"; idDone((tracks ? `Circuit Tracks · ${mode} · build ${build}` : mode) + (devMode === "bootloader" || !tracks ? "" : t(" — apágalo y enciéndelo con Scales + Preset + Note, luego «Identificar»", " — switch it off and on holding Scales + Preset + Note, then «Identify»")), devMode === "bootloader" ? "ok" : "bad"); updateSend(); } }
   idPending = { inp, out, h, t: setTimeout(() => idDone(t("sin respuesta", "no answer"), "bad"), 2000) };
   inp.addEventListener("midimessage", h);
   openPorts(inp, out).then(() => { if (idPending && idPending.h === h) out.send([0xF0, 0x7E, 0x7F, 0x06, 0x01, 0xF7]); }).catch(e => idDone(t("no se pudo abrir el puerto: ", "could not open the port: ") + e.message, "bad"));

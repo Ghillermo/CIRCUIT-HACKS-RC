@@ -861,9 +861,11 @@ $("btnId").onclick = () => {
   $("idState").textContent = "esperando respuesta…"; $("idState").className = "";
   function h(ev) { const d = ev.data;
     if (d.length === 17 && d[0] === 0xF0 && d[1] === 0x7E && d[3] === 0x06 && d[4] === 0x02) {
-      const mode = d[9] === 1 ? "firmware" : d[9] === 17 ? "bootloader" : "modo " + d[9];
+      const tracks = d[5] === 0x00 && d[6] === 0x20 && d[7] === 0x29 && d[9] === 0x64;   // Novation, product 64 = Circuit Tracks (63 = Rhythm)
+      const bl = tracks && d[8] === 17, fw = tracks && d[8] === 1;                    // d[8] = the mode: 01 firmware, 11 bootloader (issue #28)
+      const mode = !tracks ? "no es un Circuit Tracks" : fw ? "firmware" : bl ? "bootloader" : "modo " + d[8];
       const build = d[14] * 128 + d[15];
-      const isTracks = d[5] === 0x00 && d[6] === 0x20 && d[7] === 0x29;
+      const isTracks = tracks;
       log("Identidad: " + hex(d)); devMode = mode; showMode();
       idDone(`${isTracks ? "Novation" : "¿?"} · pid ${hex(d.slice(8, 10))} · ${mode} · build ${build}`, isTracks ? "ok" : "warn");
     } }
