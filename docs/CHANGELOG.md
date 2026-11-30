@@ -820,6 +820,10 @@ Primera versión candidata (= SC36.2; RC0S = SC362S, sin escrituras propias en l
 <a id="arreglos"></a>
 ## Arreglos
 
+### RC6.01 / RC6.01S — 2026-12-01
+
+- **El sinte propio de MIDI 1 / 2 sonaba en una sola altura aguda** (todas las notas, cualquier motor o patch): un valor de afinación fuera de rango (TUNE = 127) quedó guardado en el sonido de los proyectos. Ahora un valor fuera del recorrido de su knob se pone a 0 al cargar un patch o un proyecto y en cada cambio. Carga cada proyecto afectado y guárdalo para que quede bien. → [Guía: Vista Preset de MIDI 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#midi-preset)
+
 ### RC6 / RC6S — 2026-11-30
 
 - **Una nota fijada (Shift + tecla) con la misma nota en la secuencia, en poly:** el note-off de la secuencia soltaba la voz de la nota fijada en lugar de la suya; el gate se quedaba abierto y cada pad siguiente sonaba en esa misma voz (mono, con la última altura colgada). Ahora un note-off suelta la voz más reciente de esa nota. → [Guía: Vista de pista de Synth 1 / 2 (Note, Velocity, Gate)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#synth-nota)
@@ -2101,6 +2105,10 @@ First release candidate (= SC36.2; RC0S = SC362S, no writes of its own to the SD
 
 <a id="fixes"></a>
 ## Fixes
+
+### RC6.01 / RC6.01S — 2026-12-01
+
+- **MIDI 1 / 2's own synth played one fixed high pitch** (every note, any engine or patch): an out-of-range tuning value (TUNE = 127) got saved in the projects' sound. Now a value outside its knob's range becomes 0 when a patch or a project loads and on every change. Load each affected project and save it to store the fix. → [Guide: MIDI 1 / 2 Preset view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#midi-preset)
 
 ### RC6 / RC6S — 2026-11-30
 

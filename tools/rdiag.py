@@ -68,6 +68,8 @@ RAW = 160                                        # offset of the raw byte area i
 PAD = 232                                        # every request is padded to this length (>= RAW + NMAX + some slack)
 WATCH = False                                    # SEQWD: commands 10-12 + the DebugMonitor handler (see above)
 LOG_OFF, LOG_N = 40 + 64 + 16, 8                 # c_gst() + LOG_OFF: hits, then LOG_N x (PC, LR) = 68 bytes, the end of Master FX's 84-byte LED buffer
+LOG_ABS = None                                   # (S6WD) the watch log at this RAM address instead of c_gst() + LOG_OFF
+BADBYTE = False                                  # (S6WD) c_dmon logs only when the watched byte (COMP0) now holds a signed value outside -64..63
 VEC_DEBUGMON = 0x08010000 + 4 * 12               # the app's vector table (VTOR = 0x08010000): DebugMonitor
 DEMCR, DFSR, DWT_CTRL, DWT_LAR, DWT_COMP0 = 0xE000EDFC, 0xE000ED30, 0xE0001000, 0xE0001FB0, 0xE0001020
 GST = None                                       # c_gst (set by install from the report)
@@ -381,8 +383,9 @@ def arm_code(base, router_ptr):
         # ---- watch: addr = g32(buf + 6), func = buf[14], mask = buf[15]
         a.label("rc_watch")
         a.emit(mov_reg, 0, 4); a.emit(adds_imm8, 0, 6); a.emit(bl, "c_g32"); a.emit(str_imm, 0, 7, 16)
-        a.emit(bl, GST); a.emit(cmp_imm, 0, 0); bc("rw_nost", "eq")
-        a.emit(adds_imm8, 0, LOG_OFF); a.emit(str_imm, 0, 7, 20)                   # [20] = the log
+        if LOG_ABS: imm32(0, LOG_ABS)
+        else: a.emit(bl, GST); a.emit(cmp_imm, 0, 0); bc("rw_nost", "eq"); a.emit(adds_imm8, 0, LOG_OFF)
+        a.emit(str_imm, 0, 7, 20)                                                  # [20] = the log
         a.emit(movs_imm, 1, 0); a.emit(movs_imm, 2, 0)
         a.label("rw_clr"); a.emit(raw, h(0x5081)); a.emit(adds_imm8, 2, 4); a.emit(cmp_imm, 2, 4 + 8 * LOG_N); a.emit(b_cond, "rw_clr", "lo")   # str r1,[r0,r2]
         imm32(0, DEMCR); a.emit(ldr_imm, 1, 0, 0); imm32(2, 0x01010000); a.emit(orrs_reg, 1, 2); a.emit(str_imm, 1, 0, 0)   # TRCENA | MON_EN
@@ -407,8 +410,9 @@ def arm_code(base, router_ptr):
         a.label("rp_bad"); outp(); a.emit(movs_imm, 1, 1); a.emit(bl, "c_p32"); a.emit(b, "rc_send")
         # ---- wlog: status, hits, LOG_N x (PC, LR)
         a.label("rc_wlog")
-        a.emit(bl, GST); a.emit(cmp_imm, 0, 0); bc("rw_nost", "eq")
-        a.emit(adds_imm8, 0, LOG_OFF); a.emit(str_imm, 0, 7, 20)
+        if LOG_ABS: imm32(0, LOG_ABS)
+        else: a.emit(bl, GST); a.emit(cmp_imm, 0, 0); bc("rw_nost", "eq"); a.emit(adds_imm8, 0, LOG_OFF)
+        a.emit(str_imm, 0, 7, 20)
         outp(); a.emit(movs_imm, 1, 0); a.emit(bl, "c_p32")
         a.emit(movs_imm, 1, 0); a.emit(str_imm, 1, 7, 24)
         a.label("rl_l")
@@ -568,8 +572,12 @@ def arm_code(base, router_ptr):
         a.label("dm_psp"); a.emit(raw, h(0xF3EF) + h(0x8009))                                 # mrs r0, psp
         a.label("dm_got")
         a.emit(ldr_imm, 4, 0, 24); a.emit(ldr_imm, 5, 0, 20)                     # r4 = PC, r5 = LR of the access
-        a.emit(bl, GST); a.emit(cmp_imm, 0, 0); a.emit(b_cond, "dm_x", "eq")
-        a.emit(adds_imm8, 0, LOG_OFF); a.emit(mov_reg, 6, 0)
+        if BADBYTE:                                                               # the byte now in range: not logged
+            imm32(0, DWT_COMP0); a.emit(ldr_imm, 0, 0, 0); a.emit(ldrb_imm, 0, 0, 0); a.emit(adds_imm8, 0, 64); a.emit(lsls_imm, 0, 0, 24); a.emit(lsrs_imm, 0, 0, 24)
+            a.emit(cmp_imm, 0, 127); a.emit(b_cond, "dm_x", "ls")
+        if LOG_ABS: imm32(0, LOG_ABS)
+        else: a.emit(bl, GST); a.emit(cmp_imm, 0, 0); a.emit(b_cond, "dm_x", "eq"); a.emit(adds_imm8, 0, LOG_OFF)
+        a.emit(mov_reg, 6, 0)
         a.emit(ldr_imm, 1, 6, 0); a.emit(adds_imm8, 1, 1); a.emit(str_imm, 1, 6, 0)        # hits + 1
         a.emit(movs_imm, 2, 0)
         a.label("dm_l")
@@ -594,7 +602,7 @@ def install(img, report, base_addr):
     import struct
     router_ptr = struct.unpack_from("<I", img, ROUTER_LIT - BASE)[0]
     global GST
-    if WATCH: GST = int(report["sc14"]["labels"]["c_gst"], 16)
+    if WATCH and not LOG_ABS: GST = int(report["sc14"]["labels"]["c_gst"], 16)
     code, labels = arm_code(base_addr, router_ptr)
     img += bytes([0xFF]) * (base_addr - BASE - len(img)) + code
     while len(img) % 4:
