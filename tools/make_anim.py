@@ -11,7 +11,7 @@ per pattern of frames), so a file stays small.  Blinking and pulsing are CSS ani
 not run them) the first frame shows.
 
 Only what the published versions do: the RCs.  Where Beta 5.56 differs, the caption says so; a process only the beta has is beta=True and its
-title says «Beta 5.56 only».  The version marks are the guide's («since RCx»).
+title says «from RC6».  The version marks are the guide's («since RCx»).
 
 A process: dict(id, view (the guide's anchor of the view), features (the feature list's section ids), beta, since, title {en, es}, frames).
 A frame: dict(caption {en, es}, pads {n: (colour, label, dim)}, buttons {name: colour}, knobs {k: label}, press [controls], ms) and, optionally,
@@ -235,7 +235,7 @@ CSS = (".kb{fill:#26282c;stroke:#3a3d42;stroke-width:2}.kt{font-size:11px;fill:#
        ".b{animation:b .6s step-end infinite}@keyframes b{0%{opacity:1}50%{opacity:0}100%{opacity:0}}"
        ".v{animation:v 1.2s ease-in-out infinite}@keyframes v{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}")
 
-MARK = dict(en=dict(since="since", beta="Beta 5.56 only"), es=dict(since="desde", beta="solo Beta 5.56"))
+MARK = dict(en=dict(since="since", beta="from RC6"), es=dict(since="desde", beta="desde RC6"))
 
 
 def duration(f, lang):
@@ -433,9 +433,9 @@ proc("guardar-patch", "synth-preset", ["guardar-patch"], "Save a Synth 1 / 2 pat
       "el patch tal como suena (knobs, MIDI recibido, destinos de macro).",
       pads=patches("Synth 1", 1), buttons=B1, press=["Preset"]),
     F("Hold Clear and touch the slot to save into (pad 6): it asks, and the pad blinks white. Nothing is written yet; Clear + another pad moves "
-      "the question. (Beta 5.56 only: meanwhile K1 picks the patch's category.)",
+      "the question. (from RC6: meanwhile K1 picks the patch's category.)",
       "Mantén Clear y toca el hueco donde guardar (pad 6): pregunta, y el pad parpadea en blanco. Aún no se escribe nada; Clear + otro pad mueve "
-      "la pregunta. (Solo Beta 5.56: mientras, K1 elige la categoría del patch.)",
+      "la pregunta. (Desde RC6: mientras, K1 elige la categoría del patch.)",
       pads=patches("Synth 1", 1, {6: ("white", V("save?", "¿guardar?"), False)}), buttons=dict(B1, Clear="white"), press=["Clear", 6], blink=[6]),
     F("Clear + the same pad again within about 5 s: saved into that slot, which is now the chosen one (writes to the card). A tap without Clear, "
       "or the time running out, cancels it. Not in the internal memory's pack: there the Save LED turns red.",
@@ -555,9 +555,9 @@ proc("patches-propios", "midi-preset", ["patches-midi"], "Load, save and swap ow
       pads=mpre(extra=slots("pPppppeeppeeeeee", {15: ("white", V("save?", "¿guardar?"), False)})), buttons=dict(BM, Clear="white"), press=["Clear", 15],
       blink=[15]),
     F("Clear + the same slot again within about 5 s: saved, replacing what was there: the engine, its values, the matrix and the step-drummer "
-      "setting (writes to the card). Beta 5.56 only: Duplicate + an empty slot saves there at once.",
+      "setting (writes to the card). From RC6: Duplicate + an empty slot saves there at once.",
       "Clear + el mismo hueco otra vez antes de unos 5 s: guardado, sustituyendo lo que hubiera: el motor, sus valores, la matriz y el ajuste "
-      "del step-drummer (escribe en la tarjeta). Solo Beta 5.56: Duplicate + un hueco vacío guarda ahí al momento.",
+      "del step-drummer (escribe en la tarjeta). Desde RC6: Duplicate + un hueco vacío guarda ahí al momento.",
       pads=mpre(extra=slots("ppppppPeppeeeeee")), buttons=dict(BM, Clear="white"), press=["Clear", 15]),
     F("To swap two: hold Duplicate and touch slot A (pad 9): it blinks.",
       "Para intercambiar dos: mantén Duplicate y toca el hueco A (pad 9): parpadea.",
@@ -595,9 +595,9 @@ DIMTEAL = {k: ("teal", True) for k in range(1, 9)}
 proc("editor-macros", "synth-fuente", ["destinos-macro"], "Edit the macro knobs' destinations", "Editar los destinos de los macro knobs", since="RC2",
      vlabel=("Synth source", "Fuente del sinte"), frames=[
     F("With Synth 1's view on screen, press Synth 1 again: the source view. Pad 32 (teal) turns the macro destination editor on: the knobs no "
-      "longer move the macros. Beta 5.56 only: the editor is on pad 26.",
+      "longer move the macros. From RC6: the editor is on pad 26.",
       "Con la vista de Synth 1 en pantalla, pulsa Synth 1 otra vez: la vista de la fuente. El pad 32 (verde azulado) enciende el editor de "
-      "destinos: los knobs ya no mueven los macros. Solo Beta 5.56: el editor está en el pad 26.",
+      "destinos: los knobs ya no mueven los macros. Desde RC6: el editor está en el pad 26.",
       pads=merge(SRC, {32: ("teal", "Macros", False)}), buttons={"Synth 1": "magenta"}, press=[32]),
     F("Turn a knob (K4) to pick its macro: its LED turns white; the first turn changes nothing. The pads draw the current field's number: "
       "the slot, 1-4, in yellow.",
@@ -697,6 +697,24 @@ proc("copiar-proyecto", "projects", ["copiar-proyectos"], "Copy a project", "Cop
 ])
 
 # ===== buttons of every view
+proc("recargar", "botones", [], "Reload part of the project from the card", "Recargar de la tarjeta una parte del proyecto", since="RC6", frames=[
+    F("Hold Clear and press Patterns (or Mixer, FX, Projects): it asks. The button blinks white for about 5 s; nothing has changed yet.",
+      "Mantén Clear y pulsa Patterns (o Mixer, FX, Projects): pregunta. El botón parpadea en blanco unos 5 s; aún no ha cambiado nada.",
+      buttons={"Clear": "white", "Patterns": "white"}, press=["Clear", "Patterns"], ms=2000),
+    F("Clear + Patterns again within that time: the 64 patterns come back as they are on the card. Mixer = levels, pans, mutes; FX = sends, "
+      "reverb / delay, sidechain, Master FX; Projects = the saved project. Save red = nothing done (a new project never saved).",
+      "Clear + Patterns otra vez en ese tiempo: los 64 patrones vuelven a como están en la tarjeta. Mixer = niveles, panoramas, mutes; FX = "
+      "envíos, reverb / delay, sidechain, Master FX; Projects = el proyecto guardado. Save en rojo = no se ha hecho nada (un proyecto nuevo sin guardar).",
+      buttons={"Clear": "white", "Patterns": "green"}, press=["Clear", "Patterns"]),
+])
+proc("deshacer", "botones", [], "Undo a pattern change", "Deshacer un cambio del patrón", since="RC6", frames=[
+    F("In a view of a track, a destructive change: here Clear + Note twice empties the pattern you edit (Note blinks white the first time).",
+      "En una vista de una pista, un cambio destructivo: aquí Clear + Note dos veces vacía el patrón que editas (Note parpadea en blanco la primera vez).",
+      buttons={"Clear": "white", "Note": "white"}, press=["Clear", "Note"], ms=2000),
+    F("Clear + Duplicate: the change is undone, the pattern back as before. Clear + Duplicate again (twice, it asks) = the pattern as saved on the card.",
+      "Clear + Duplicate: el cambio se deshace, el patrón vuelve a como estaba. Clear + Duplicate otra vez (dos veces, pregunta) = el patrón como está guardado en la tarjeta.",
+      buttons={"Clear": "white", "Duplicate": "white"}, press=["Clear", "Duplicate"]),
+])
 proc("cuenta-atras", "botones", ["setup"], "Record with the count-in", "Grabar con la cuenta atrás", since="RC2", frames=[
     F("Hold Shift: Clear's LED shows the metronome state. Shift + Clear steps through four: no metronome (red) …",
       "Mantén Shift: el LED de Clear enseña el estado del metrónomo. Shift + Clear pasa por cuatro: sin metrónomo (rojo) …",
@@ -774,9 +792,9 @@ proc("latch", "synth-nota", ["arpegiador", "atajos"], "Latch notes and write the
     F("Let go of Shift: both notes keep sounding (a sounding note lights white). With the arpeggiator on, the latched notes are arpeggiated.",
       "Suelta Shift: las dos notas siguen sonando (la nota que suena se ve blanca). Con el arpegiador encendido, las notas fijadas se arpegian.",
       pads=merge(keys(), {27: ("white", "", False), 29: ("white", "", False)}), buttons={"Synth 1": "magenta", "Note": "magenta"}),
-    F("Shift + a step (pad 5): the latched notes are written into that step (up to 6, one step long, velocity 100). Beta 5.56 only: the steps "
+    F("Shift + a step (pad 5): the latched notes are written into that step (up to 6, one step long, velocity 100). From RC6: the steps "
       "keep their colours and the step being written lights teal while held.",
-      "Shift + un paso (pad 5): las notas fijadas se escriben en ese paso (hasta 6, un paso de largo, velocity 100). Solo Beta 5.56: los pasos "
+      "Shift + un paso (pad 5): las notas fijadas se escriben en ese paso (hasta 6, un paso de largo, velocity 100). Desde RC6: los pasos "
       "no cambian de color y el que se escribe se ve verde azulado mientras lo mantienes.",
       pads=merge(keys(), STEPS_Y, {27: ("teal", "", False), 29: ("teal", "", False)}), buttons={"Synth 1": "magenta", "Note": "magenta"},
       press=["Shift", 5]),
@@ -887,9 +905,9 @@ proc("janko", "escalas", ["escala-propia"], "Switch on the Jankó layout", "Ence
       "grave. Cada tipo de acorde tiene la misma forma en cualquier tono; las tónicas en el color de la tónica.",
       pads=janko(), buttons={"Synth 1": "magenta", "Note": "amber"}, view=V(*XN)),
     F("Octave ▼ / ▲: a tap = a semitone, held about half a second = an octave (Shift + Octave still transposes the pattern). In the RCs the "
-      "upper pair is the lower one an octave up; Shift + pad 24 = the earlier layout. Beta 5.56 only: one layout, the upper pair repeats.",
+      "upper pair is the lower one an octave up; Shift + pad 24 = the earlier layout. From RC6: one layout, the upper pair repeats.",
       "Octave ▼ / ▲: un toque = medio tono, mantenido casi medio segundo = una octava (Shift + Octave sigue transponiendo el patrón). En las RC "
-      "la pareja de arriba es la de abajo una octava más aguda; Shift + pad 24 = la disposición anterior. Solo Beta 5.56: una disposición, la "
+      "la pareja de arriba es la de abajo una octava más aguda; Shift + pad 24 = la disposición anterior. Desde RC6: una disposición, la "
       "pareja de arriba repite.",
       pads=janko(1), buttons={"Synth 1": "magenta", "Note": "amber"}, press=["Oct ▲"], view=V(*XN)),
 ])
@@ -1072,7 +1090,7 @@ def nsrow(sel=1, extra=None):
 NSB = {"Synth 1": "magenta"}
 NSK = {k: ("magenta", True) for k in range(1, 9)}
 NSG = {k: ("green", True) for k in range(1, 9)}
-proc("macro-ranuras", "synth-fuente", ["destinos-macro"], "Put a synth parameter on a macro", "Poner un parámetro del sinte en un macro", beta=True,
+proc("macro-ranuras", "synth-fuente", ["destinos-macro"], "Put a synth parameter on a macro", "Poner un parámetro del sinte en un macro", since="RC6",
      vlabel=("Synth source", "Fuente del sinte"), frames=[
     F("Synth 1's source view (press Synth 1 again). Pads 1-8 = what the knobs move: Macros (pad 1, the synth's colour), OSC 1, OSC 2, VCA, VCF, FX, "
       "mod sources, mod matrix.",
@@ -1103,7 +1121,7 @@ proc("macro-ranuras", "synth-fuente", ["destinos-macro"], "Put a synth parameter
       pads=nsrow(1), buttons=NSB, kcol=NSK, press=[1], turn={3: 1}),
 ])
 
-proc("macros-global", "mixer", [], "Move one knob on several tracks", "Mover un knob en varias pistas", beta=True, vlabel=MXV, frames=[
+proc("macros-global", "mixer", [], "Move one knob on several tracks", "Mover un knob en varias pistas", since="RC6", vlabel=MXV, frames=[
     F("Hold Mixer and press Patterns: the global macro view (Mixer and Patterns white). Pads 1-8 = the eight tracks' knobs, dim = not linked.",
       "Mantén Mixer y pulsa Patterns: la vista de macros global (Mixer y Patterns en blanco). Pads 1-8 = los knobs de las ocho pistas, tenues = "
       "sin enlazar.",
@@ -1351,9 +1369,9 @@ proc("fila-motores", "midi-preset", ["motor-midi", "fm4"], "Choose an engine on 
       "El pad 24 = el FM (violeta): un motor FM de 4 operadores, con su página de knobs en el pad 7.",
       pads=mpre(engine="fm", extra=merge(row(24), {7: ("purple", "FM", True)})), buttons=BM, press=[24]),
     F("Pad 27 again closes the row and the patch list comes back (while the row is open, pads 9-24 load nothing). Shift + pad 27 still steps to "
-      "the next engine. Beta 5.56 only: another row, and the FX sequencer on pad 31.",
+      "the next engine. From RC6: another row, and the FX sequencer on pad 31.",
       "El pad 27 otra vez cierra la fila y vuelve la lista de patches (con la fila abierta, los pads 9-24 no cargan nada). Shift + pad 27 sigue "
-      "pasando al motor siguiente. Solo Beta 5.56: otra fila, y el secuenciador de efectos en el pad 31.",
+      "pasando al motor siguiente. Desde RC6: otra fila, y el secuenciador de efectos en el pad 31.",
       pads=mpre(engine="fm", extra=merge(slots(), {7: ("purple", "FM", True)})), buttons=BM, press=[27]),
 ])
 
@@ -1369,9 +1387,9 @@ proc("soltar-automatizacion", "synth-nota", ["automatizacion"], "Make a step let
       "valores del proyecto (desde RC4.01). Un knob girado a mano después se queda donde lo dejes.",
       pads=merge(fill(range(1, 17), "yellow", False), {9: ("red", "", False)}), buttons={"Synth 1": "magenta", "Velocity": "magenta"},
       press=["Shift", 9]),
-    F("Shift + the same step again = unmarked. Saved with the pattern; on the 17-32 page, steps 17-32. Beta 5.56 only: with Shift only the steps "
+    F("Shift + the same step again = unmarked. Saved with the pattern; on the 17-32 page, steps 17-32. From RC6: with Shift only the steps "
       "with automation are yellow, and Shift + a yellow step previews its values.",
-      "Shift + el mismo paso otra vez = desmarcado. Se guarda con el patrón; en la página 17-32, los pasos 17-32. Solo Beta 5.56: con Shift solo "
+      "Shift + el mismo paso otra vez = desmarcado. Se guarda con el patrón; en la página 17-32, los pasos 17-32. Desde RC6: con Shift solo "
       "se ven amarillos los pasos con automatización, y Shift + un paso amarillo escucha sus valores.",
       pads=fill(range(1, 17), "yellow", False), buttons={"Synth 1": "magenta", "Velocity": "magenta"}, press=["Shift", 9]),
 ])
@@ -1538,11 +1556,11 @@ proc("midi-thru", "advanced-setup", ["setup"], "Choose the MIDI Thru jack's mode
       buttons={"Duplicate": "blue"}, press=["Duplicate"]),
 ])
 
-# ===== Beta 5.56 only
+# ===== from RC6
 MK = {1: V("Position", "Posición"), 2: V("Square", "Cuadrado"), 3: V("LFO rate", "Vel. LFO"), 4: V("Random", "Azar"), 5: V("Slow →", "Lento →"),
       6: V("Length", "Duración"), 7: "Env", 8: V("Time", "Tiempo")}
 MV = {1: ("magenta", "Env", True), 8: ("magenta", "Env", True), 32: ("red", V("Out", "Salir"), False)}
-proc("morph", "synth-preset", ["morph"], "Morph between patches", "Hacer morph entre patches", beta=True, vlabel=SPV, frames=[
+proc("morph", "synth-preset", ["morph"], "Morph between patches", "Hacer morph entre patches", since="RC6", vlabel=SPV, frames=[
     F("Synth 1's Preset view: hold two to four patches (here pads 2, 5 and 11) for 0.4 s …",
       "La vista Preset de Synth 1: mantén de dos a cuatro patches (aquí los pads 2, 5 y 11) 0,4 s …",
       pads=patches("Synth 1", 1, {2: ("white", "1", False), 5: ("white", "2", False), 11: ("white", "3", False)}), buttons=B1, press=[2, 5, 11]),
@@ -1601,9 +1619,9 @@ proc("random-mutate", "probabilidad", ["random-mutate", "frecuencia-dinamicas"],
       "micropasos.",
       pads=merge({3: ("white", "", False)}, bar(7, "peach", rest="peach"), fill(range(17, 25), "white"), {20: ("green", "", False)}), buttons=BPR, press=[3, 20]),
     F("Without Record the change sounds that time only; with Record and this view on screen it is written (the sequence drifts). Clear + pad 25 "
-      "in Pattern Settings clears the pattern's. Beta 5.56 only: rows 3-4 are one set of pads, with a factor on Octave.",
+      "in Pattern Settings clears the pattern's. From RC6: rows 3-4 are one set of pads, with a factor on Octave.",
       "Sin Record el cambio suena solo esa vez; con Record y esta vista en pantalla se escribe (la secuencia va derivando). Clear + pad 25 en "
-      "Pattern Settings borra los del patrón. Solo Beta 5.56: las filas 3-4 son un solo juego de pads, con un factor en Octave.",
+      "Pattern Settings borra los del patrón. Desde RC6: las filas 3-4 son un solo juego de pads, con un factor en Octave.",
       pads=merge(bar(7, "peach", rest="peach"), fill(range(17, 25), "white"), {20: ("green", "", False)}), buttons=BPR),
 ])
 
@@ -1676,9 +1694,9 @@ proc("fm-algoritmos", "midi-fm", ["fm4"], "Pick an FM algorithm from the pads", 
       "Sin soltarlo, pulsa uno (pad 21 = algoritmo 13, una campana): queda elegido y suena la tónica mientras lo mantienes (Shift + pad: sin "
       "sonido).",
       pads=mpre(engine="fm", page=0, extra=merge(algos(13), FMPAGE)), buttons=BM, press=[7, 21], knobs=FMK, view=FMV),
-    F("Let go of pad 7: the patches come back. Clear + pad 7 = a playable voice of the chosen algorithm. Beta 5.56 only: the 8-operator FM, its "
+    F("Let go of pad 7: the patches come back. Clear + pad 7 = a playable voice of the chosen algorithm. From RC6: the 8-operator FM, its "
       "56 algorithms on Shift + pad 7 held (Alpha 7.09: pad 8 held).",
-      "Suelta el pad 7: vuelven los patches. Clear + pad 7 = una voz tocable del algoritmo elegido. Solo Beta 5.56: el FM de 8 operadores, sus "
+      "Suelta el pad 7: vuelven los patches. Clear + pad 7 = una voz tocable del algoritmo elegido. Desde RC6: el FM de 8 operadores, sus "
       "56 algoritmos con Shift + pad 7 mantenido (Alpha 7.09: pad 8 mantenido).",
       pads=mpre(engine="fm", page=0, extra=merge(slots(), FMPAGE)), buttons=BM, knobs=FMK, view=FMV),
 ])
@@ -1703,9 +1721,9 @@ proc("fm-partida", "midi-fm", ["fm4"], "Load an FM starter sound", "Cargar un so
       "la tónica mientras lo mantienes; se ve brillante.",
       pads=mpre(engine="fm", page=0, extra=merge(starters(16), {7: ("purple", "FM", False), 8: ("white", "", False)})), buttons=BM, press=[8, 16],
       view=FMV),
-    F("They are starting points: tweak them with the knobs and save them as any own-synth patch (Clear + pad, twice). Beta 5.56 only: 24 "
+    F("They are starting points: tweak them with the knobs and save them as any own-synth patch (Clear + pad, twice). From RC6: 24 "
       "instruments of the 8-operator FM, in two pages.",
-      "Son puntos de partida: retócalos con los knobs y guárdalos como cualquier patch del sinte propio (Clear + pad, dos veces). Solo Beta 5.56: "
+      "Son puntos de partida: retócalos con los knobs y guárdalos como cualquier patch del sinte propio (Clear + pad, dos veces). Desde RC6: "
       "24 instrumentos del FM de 8 operadores, en dos páginas.",
       pads=mpre(engine="fm", page=0, extra=merge(slots(), FMPAGE)), buttons=BM, view=FMV),
 ])

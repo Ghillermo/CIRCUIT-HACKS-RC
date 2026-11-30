@@ -3,7 +3,7 @@
 keep in mind (notes), written for users from the published guide by views (docs/GUIA.md / GUIA.en.md), the feature list (make_manual /
 manual_en) and the voices document (docs/VOICES.md / VOCES.md).  make_wiki puts them on the Features pages, under each feature's summary.
 
-Only what the published versions do, with the docs' version marks: «since RCx» / «desde RCx», «Beta 5.56 only» / «solo Beta 5.56».  Links to the
+Only what the published versions do, with the docs' version marks: «since RCx» / «desde RCx», «from RC6» / «desde RC6».  Links to the
 guide are written [text](#view): make_wiki points them at the guide of the page's language.
 
     python tools/wiki_explain.py         (checks the data: both languages, every section of the feature list, the guide's anchors, the words)
@@ -31,7 +31,7 @@ EXPLAIN["atajos"] = dict(
           "that number gives the gesture and what it does, and the table goes on with the shortcuts that do not fit on the drawing.",
           "**Double presses:** **Mixer** twice = Master FX; **Synth 1 / 2** twice = the synth's source view; *(since RC4)* **MIDI 1 / 2** "
           "again with its Note view on screen = its Preset view, **Scales** twice = the custom scale editor, **Velocity** twice = fixed "
-          "velocity (on the drums, *Beta 5.56 only*, the automation view).",
+          "velocity (on the drums, *from RC6*, the automation view).",
           "**Shift + button:** **Shift + Preset** with a drum = the chromatic view; *(since RC2)* **Shift + Clear** = metronome and "
           "count-in, **Shift + Play** = quantize, **Shift + Scales** = custom scale; *(since RC4)* **Shift + Synth 1 / 2** or **Shift + "
           "MIDI 1 / 2** = the same as pressing them twice.",
@@ -42,7 +42,7 @@ EXPLAIN["atajos"] = dict(
           "MIDI 1 / 2 Preset view, **pad 25** = CC editor, **26** = patch flip, **27** = engine, **30** = step-drummer, **32** = voice "
           "mode *(since RC4)*."],
          ["While **Shift** is held, every view lights in **yellow** the shortcuts it offers; the option chosen shows in another colour.",
-          "*since RC2 / RC2.02 / RC4 / RC4.05* = in the RCs and in the beta from that version on; *Beta 5.56 only* = only in the beta.",
+          "*since RC2 / RC2.02 / RC4 / RC4.05* = in the RCs and in the beta from that version on; *from RC6* = only in the beta.",
           "**Scales + Preset + Note** at power-up = Novation's recovery mode: it lets you install any firmware again.",
           "Anything not on the map works as on the original. The gestures that work in every view: [Buttons that work in every "
           "view](#botones)."]),
@@ -53,7 +53,7 @@ EXPLAIN["atajos"] = dict(
           "número da el gesto y lo que hace, y la tabla sigue con los atajos que no caben en el dibujo.",
           "**Botones dobles:** **Mixer** dos veces = Master FX; **Synth 1 / 2** dos veces = la vista de la fuente del sinte; *(desde RC4)* "
           "**MIDI 1 / 2** otra vez con su vista Note en pantalla = su vista Preset, **Scales** dos veces = el editor de la escala propia, "
-          "**Velocity** dos veces = velocity fija (en los drums, *solo Beta 5.56*, la vista de automatización).",
+          "**Velocity** dos veces = velocity fija (en los drums, *desde RC6*, la vista de automatización).",
           "**Shift + botón:** **Shift + Preset** con un drum = la vista cromática; *(desde RC2)* **Shift + Clear** = metrónomo y cuenta "
           "atrás, **Shift + Play** = cuantizar, **Shift + Scales** = escala propia; *(desde RC4)* **Shift + Synth 1 / 2** o **Shift + MIDI "
           "1 / 2** = lo mismo que pulsarlos dos veces.",
@@ -64,7 +64,7 @@ EXPLAIN["atajos"] = dict(
           "Preset de MIDI 1 / 2, **pad 25** = editor de CC, **26** = patch flip, **27** = motor, **30** = step-drummer, **32** = modo de "
           "voz *(desde RC4)*."],
          ["Con **Shift** pulsado, cada vista ilumina en **amarillo** los atajos que ofrece; la opción elegida, en otro color.",
-          "*desde RC2 / RC2.02 / RC4 / RC4.05* = en las RC y en la beta a partir de esa versión; *solo Beta 5.56* = solo en la beta.",
+          "*desde RC2 / RC2.02 / RC4 / RC4.05* = en las RC y en la beta a partir de esa versión; *desde RC6* = solo en la beta.",
           "**Scales + Preset + Note** al encender = modo de recuperación de Novation: permite volver a instalar cualquier firmware.",
           "Lo que no está en el mapa funciona como en el original. Los gestos que valen en todas las vistas: [Botones que funcionan en "
           "todas las vistas](#botones)."]))
@@ -77,7 +77,7 @@ EXPLAIN["master-fx-acceso"] = dict(
          ["Press **Mixer**.",
           "Press **Mixer** again: Master FX opens.",
           "Any other view button takes you back to the normal views.",
-          "*(Beta 5.56 only)* In the Mixer, **hold Mixer** for ½ s or more: Master FX shows only while you hold it and the Mixer comes "
+          "*(From RC6)* In the Mixer, **hold Mixer** for ½ s or more: Master FX shows only while you hold it and the Mixer comes "
           "back when you let go; in Master FX, holding Mixer shows the Mixer until you let go. A tap switches as always."],
          ["Pads: 1-6 effects, 7 plays the capture, 8 switches off everything latched, 9-24 song pointer, 26-30 assignable slots, 31 "
           "mechanical gesture, 32 records the capture. Every pad in detail: [Master FX](#master-fx).",
@@ -89,7 +89,7 @@ EXPLAIN["master-fx-acceso"] = dict(
          ["Pulsa **Mixer**.",
           "Pulsa **Mixer** otra vez: se abre Master FX.",
           "Cualquier otro botón de vista vuelve a las vistas normales.",
-          "*(solo Beta 5.56)* En el Mixer, **mantén Mixer** ½ s o más: Master FX se ve solo mientras lo mantienes y al soltar vuelve el "
+          "*(desde RC6)* En el Mixer, **mantén Mixer** ½ s o más: Master FX se ve solo mientras lo mantienes y al soltar vuelve el "
           "Mixer; en Master FX, mantenerlo enseña el Mixer hasta que lo sueltas. Un toque cambia como siempre."],
          ["Pads: 1-6 efectos, 7 toca la captura, 8 apaga todo lo fijado, 9-24 song pointer, 26-30 huecos asignables, 31 gesto mecánico, 32 "
           "graba la captura. Cada pad en detalle: [Master FX](#master-fx).",
@@ -114,7 +114,7 @@ EXPLAIN["vista-fx"] = dict(
           "power-up they are back at their initial values, with the filter on.",
           "The bottom row is Master FX's: slots 26-30, mechanical gesture (31), record (32). Without Shift, pad 25 is the stock one.",
           "If Setup routes the reverb / delay return through strips 3 / 4, the sends of those strips are capped at half.",
-          "*(Beta 5.56 only)* With Shift, the Octave buttons show the resonance as the original shows octaves: Octave ▼ bright in the "
+          "*(From RC6)* With Shift, the Octave buttons show the resonance as the original shows octaves: Octave ▼ bright in the "
           "upper half, dim in the lower and off at 0; Octave ▲ the other way round, off at 127. Before RC4 the resonance was on **1-16 / "
           "17-32**, which now does what it always did."]),
     es=E("Convierte la vista FX en la página de control de la reverb y el delay del aparato: además de los envíos de cada pista, ajustas "
@@ -133,7 +133,7 @@ EXPLAIN["vista-fx"] = dict(
           "a sus valores iniciales, con el filtro encendido.",
           "La fila inferior es la de Master FX: huecos 26-30, gesto mecánico (31) y grabar (32). Sin Shift, el pad 25 es el de stock.",
           "Si en Setup el retorno de reverb / delay va por las tiras 3 / 4, los envíos de esas tiras tienen tope a la mitad.",
-          "*(solo Beta 5.56)* Con Shift, los Octave enseñan la resonancia como las octavas del original: Octave ▼ brillante en la mitad "
+          "*(desde RC6)* Con Shift, los Octave enseñan la resonancia como las octavas del original: Octave ▼ brillante en la mitad "
           "alta, tenue en la baja y apagado en 0; Octave ▲ al revés, apagado en 127. Antes de RC4 la resonancia estaba en **1-16 / "
           "17-32**, que ahora hace lo de siempre."]))
 
@@ -179,7 +179,7 @@ EXPLAIN["pad8"] = dict(
           "Press **pad 8** (white): every latched effect is released (the bottom-row slots too), the song pointer switches off, the sample "
           "stops and the FX are bypassed."],
          ["Latched effects, the song pointer and the latched sample are not saved: at power-up they are off (the song pointer at 0).",
-          "*(Beta 5.56 only)* A latched sample loop that keeps playing through a project or pack load stops as always: pad 7 or pad 8."]),
+          "*(From RC6)* A latched sample loop that keeps playing through a project or pack load stops as always: pad 7 or pad 8."]),
     es=E("El botón de pánico de Master FX: un toque al pad 8 apaga todos los efectos que fijaste con Shift, el song pointer y el sample, y "
          "vuelves a la mezcla limpia de un solo gesto.",
          ["En Master FX, **mantén** un pad de efecto para que suene solo mientras lo mantienes, o pulsa **Shift + su pad** para fijarlo; "
@@ -187,7 +187,7 @@ EXPLAIN["pad8"] = dict(
           "Pulsa el **pad 8** (blanco): se sueltan todos los efectos fijados (también los huecos de la fila inferior), se apaga el song "
           "pointer, se para el sample y se hace bypass de los FX."],
          ["Los efectos fijados, el song pointer y el sample fijado no se guardan: al encender están apagados (el song pointer, a 0).",
-          "*(solo Beta 5.56)* Un bucle del sample fijado que sigue sonando al cargar otro proyecto o pack se para como siempre: pad 7 o "
+          "*(desde RC6)* Un bucle del sample fijado que sigue sonando al cargar otro proyecto o pack se para como siempre: pad 7 o "
           "pad 8."]))
 
 # A6 Synth source view
@@ -205,7 +205,7 @@ EXPLAIN["fuente-sinte"] = dict(
           "If Setup routes the reverb / delay returns through strips 3 / 4, that signal is what reaches the synth.",
           "*(since RC2)* Play and Record no longer close the synth's step-drummer: until pad 30 closes it, pressing Synth 1 / 2 opens it "
           "again.",
-          "*(Beta 5.56 only)* While a patch morph runs on that synth, its button opens the morph view instead (see the [Synth 1 / 2 Preset "
+          "*(From RC6)* While a patch morph runs on that synth, its button opens the morph view instead (see the [Synth 1 / 2 Preset "
           "view](#synth-preset))."]),
     es=E("Convierte Synth 1 / 2 en un procesador para un sonido de fuera: el ruido del patch se cambia por la entrada de audio 1 o 2, así "
          "que el filtro, las envolventes y los efectos del sinte moldean tu señal externa (una caja de ritmos, una voz, otro sinte) al "
@@ -221,7 +221,7 @@ EXPLAIN["fuente-sinte"] = dict(
           "Si en Setup los retornos de reverb / delay van por las tiras 3 / 4, esa señal es la que entra al sinte.",
           "*(desde RC2)* Play y Record ya no cierran el step-drummer del sinte: hasta que lo cierras con el pad 30, pulsar Synth 1 / 2 lo "
           "vuelve a abrir.",
-          "*(solo Beta 5.56)* Con un morph de patches en marcha en ese sinte, su botón abre la vista del morph en su lugar (ver la [vista "
+          "*(desde RC6)* Con un morph de patches en marcha en ese sinte, su botón abre la vista del morph en su lugar (ver la [vista "
           "Preset de Synth 1 / 2](#synth-preset))."]))
 
 # A7 Chromatic and scale view of the drums
@@ -235,7 +235,7 @@ EXPLAIN["cromatica"] = dict(
           "micro step and velocity of the press); **Shift + Play** (quantize) moves the pitch with its hit.",
           "*(since RC2)* **Preset** again turns the view off."],
          ["*(since RC2)* The pads transpose in semitones on top of K1's pitch; **Clear + K1** to the left (held) erases the recorded "
-          "pitches, with K1's automation. *(Beta 5.56 only)* They are recorded in the drum's extra lane (factory setting), leaving the "
+          "pitches, with K1's automation. *(From RC6)* They are recorded in the drum's extra lane (factory setting), leaving the "
           "pitch lane to K1.",
           "In the drums' **Note** view, pads 25-28 repeat the boxes of drums 4 … 1; *(since RC2)* rows 1-3 are the micro-step rollers.",
           "The chromatic view's semitone is saved with the project."]),
@@ -249,7 +249,7 @@ EXPLAIN["cromatica"] = dict(
           "y la velocity de la pulsación); **Shift + Play** (cuantizar) mueve el tono con su golpe.",
           "*(desde RC2)* **Preset** otra vez apaga la vista."],
          ["*(desde RC2)* Los pads transponen en semitonos sobre el pitch de K1; **Clear + K1** a la izquierda (sostenido) borra los tonos "
-          "grabados, con la automatización de K1. *(solo Beta 5.56)* Se graban en el carril extra del drum (de fábrica) y el carril de "
+          "grabados, con la automatización de K1. *(desde RC6)* Se graban en el carril extra del drum (de fábrica) y el carril de "
           "pitch queda para K1.",
           "En la vista **Note** de los drums, los pads 25-28 repiten los cuadros de los drums 4 … 1; *(desde RC2)* las filas 1-3 son los "
           "rollers de micropasos.",
@@ -391,7 +391,7 @@ EXPLAIN["mixer-cue"] = dict(
           "waits, again cancels it; stopped, at once.",
           "**Quantize:** **Shift + Play** moves the notes and hits recorded off the grid in the selected track's playing pattern to the "
           "nearest step (Play yellow with Shift, green after quantizing).",
-          "*(Beta 5.56 only)* **Solo:** hold **pad 16** + pads 1-8 = only those tracks sound (pad 16 white); a tap on pad 16 brings the "
+          "*(From RC6)* **Solo:** hold **pad 16** + pads 1-8 = only those tracks sound (pad 16 white); a tap on pad 16 brings the "
           "mutes back. With no solo, a tap on pad 16 = **solo flip** (orange): only the tracks you hold sound, until you let go."],
          ["The cue mode is kept in the device; the cue sends are saved with the project; the pans come back when the mode goes off. "
           "Reverb, delay and Master FX belong to the mix: the cue hears them too.",
@@ -399,7 +399,7 @@ EXPLAIN["mixer-cue"] = dict(
           "in the cue, and the metronome's and the count-in's click sound only there.",
           "Quantize: micro steps 1-2 go to the start of their step, 3-5 to the start of the next one; on the drums a step with several "
           "hits (a roll) stays. It replaces the original's Shift + Play (another way to start playback).",
-          "Pending bar mutes are lost at power-off. *(Beta 5.56 only)* Loading another project turns solo and flip off without touching "
+          "Pending bar mutes are lost at power-off. *(From RC6)* Loading another project turns solo and flip off without touching "
           "its mutes."]),
     es=E("Tres herramientas para tocar en directo desde el Mixer: un cue por la salida derecha para escuchar pistas antes de meterlas, "
          "silencios y entradas que caen justo al empezar el compás siguiente, y cuantizar con un toque el patrón que suena.",
@@ -413,7 +413,7 @@ EXPLAIN["mixer-cue"] = dict(
           "mientras espera, otra vez lo cancela; parado, al momento.",
           "**Cuantizar:** **Shift + Play** lleva al paso más cercano las notas y golpes grabados fuera de la rejilla en el patrón que "
           "suena de la pista elegida (Play amarillo con Shift, verde después de cuantizar).",
-          "*(solo Beta 5.56)* **Solo:** **pad 16** mantenido + pads 1-8 = solo suenan esas pistas (pad 16 blanco); un toque al pad 16 "
+          "*(desde RC6)* **Solo:** **pad 16** mantenido + pads 1-8 = solo suenan esas pistas (pad 16 blanco); un toque al pad 16 "
           "devuelve los mutes de antes. Sin solo, un toque al pad 16 = **solo flip** (naranja): suenan solo las pistas que mantienes, "
           "hasta que las sueltas."],
          ["El modo cue se guarda en el aparato; los envíos al cue, con el proyecto; los paneos vuelven al apagar el modo. La reverb, el "
@@ -422,7 +422,7 @@ EXPLAIN["mixer-cue"] = dict(
           "oyen solo en el cue, y el clic del metrónomo y el de la cuenta atrás suenan solo ahí.",
           "Cuantizar: los micropasos 1-2 van al inicio de su paso y los 3-5 al del siguiente; en los drums, un paso con varios golpes (un "
           "redoble) se queda. Sustituye al Shift + Play del original (otra forma de arrancar).",
-          "Los mutes al compás pendientes se pierden al apagar. *(solo Beta 5.56)* Cargar otro proyecto apaga el solo y el flip sin tocar "
+          "Los mutes al compás pendientes se pierden al apagar. *(desde RC6)* Cargar otro proyecto apaga el solo y el flip sin tocar "
           "sus mutes."]))
 
 # A13 LFO synced to the tempo (since RC4)
@@ -438,7 +438,7 @@ EXPLAIN["lfo-sync"] = dict(
          ["Synced, each cycle starts on the bar's first beat (it is put back in place on every sequencer tick); stopped, it keeps the "
           "tempo.",
           "What was saved before with another rate may sound different.",
-          "*(Beta 5.56 only)* Bipolar knobs show their left side (the synced one) in a lighter shade of their colour, dim at the centre."]),
+          "*(From RC6)* Bipolar knobs show their left side (the synced one) in a lighter shade of their colour, dim at the centre."]),
     es=E("Ata un LFO al tempo de la canción: con su knob de velocidad a la izquierda, un wobble, un trémolo o un barrido de filtro se "
          "repite desde cada 1/16 hasta cada 8 compases y empieza en el primer tiempo del compás; a la derecha sigue siendo un LFO libre, "
          "como antes.",
@@ -450,7 +450,7 @@ EXPLAIN["lfo-sync"] = dict(
           "En la matriz, cada forma del LFO 2 de Shift + K4 es un tramo propio: su mitad izquierda a tempo y la derecha libre."],
          ["A tempo, cada ciclo empieza en el primer tiempo del compás (se recoloca en cada tick del secuenciador); parado, sigue al tempo.",
           "Lo guardado antes con otra velocidad puede sonar distinto.",
-          "*(solo Beta 5.56)* Los knobs bipolares enseñan su lado izquierdo (el de tempo) en un tono más claro de su color, tenues en el "
+          "*(desde RC6)* Los knobs bipolares enseñan su lado izquierdo (el de tempo) en un tono más claro de su color, tenues en el "
           "centro."]))
 
 # A14 Split keyboard Synth 1 + Synth 2
@@ -488,14 +488,14 @@ EXPLAIN["colores-patch"] = dict(
          "original's colours; Beta 5.56 colours each patch by its Components category (Bass, Lead, Pad…).",
          ["Select **Synth 1** or **Synth 2** and press **Preset**: the pads are the pack's patches (4 pages, 128 patches).",
           "*(since RC4.10)* As on the original: the patches in the track's colour, the chosen one white.",
-          "*(Beta 5.56 only)* Each patch in its Components category's colour: Arp teal, Bass steel blue, Bell light blue, Classic amber, "
+          "*(From RC6)* Each patch in its Components category's colour: Arp teal, Bass steel blue, Bell light blue, Classic amber, "
           "Drum orange, Keyboard pale lime, Lead yellow, Movement violet, Pad blue, Poly green, SFX red, String peach, User sand, Voc "
           "lavender; None = the track's colour; an empty slot dim white; the chosen one white.",
-          "*(Beta 5.56 only)* To give a patch a category on the device, save it: **Clear + pad**, turn **K1** while the slot asks (4 "
+          "*(From RC6)* To give a patch a category on the device, save it: **Clear + pad**, turn **K1** while the slot asks (4 "
           "clicks a category, starting at the patch's own; K1 and the slot show its colour), then **Clear + the same pad**."],
          ["From RC2 to RC4.08 the colour showed the voice mode (mono dark blue, mono with glide lavender, poly the track's colour); since "
           "RC4.10 the RCs use the original's colours, because the card reads behind them sometimes loaded the initial patch.",
-          "*(Beta 5.56 only)* The card is read on entering the view, on a new page or pack and after a save or a copy, never when you tap "
+          "*(From RC6)* The card is read on entering the view, on a new page or pack and after a save or a copy, never when you tap "
           "a patch.",
           "The categories are the ones Components gives each patch. On the computer, the **Nova synths** tab of the [card and device "
           "app](#app-sd) shows the same colours, with the colour key on top. The chart with every category: [Patch "
@@ -504,15 +504,15 @@ EXPLAIN["colores-patch"] = dict(
          "colores del original; la Beta 5.56 colorea cada patch según su categoría de Components (Bass, Lead, Pad…).",
          ["Elige **Synth 1** o **Synth 2** y pulsa **Preset**: los pads son los patches del pack (4 páginas, 128 patches).",
           "*(desde RC4.10)* Como en el original: los patches en el color de la pista y el elegido en blanco.",
-          "*(solo Beta 5.56)* Cada patch en el color de su categoría de Components: Arp verde azulado, Bass azul acero, Bell azul claro, "
+          "*(desde RC6)* Cada patch en el color de su categoría de Components: Arp verde azulado, Bass azul acero, Bell azul claro, "
           "Classic ámbar, Drum naranja, Keyboard lima claro, Lead amarillo, Movement violeta, Pad azul, Poly verde, SFX rojo, String "
           "melocotón, User arena, Voc lavanda; None = el color de la pista; hueco vacío blanco tenue; el elegido en blanco.",
-          "*(solo Beta 5.56)* Para darle categoría a un patch desde el aparato, guárdalo: **Clear + pad**, gira **K1** mientras el hueco "
+          "*(desde RC6)* Para darle categoría a un patch desde el aparato, guárdalo: **Clear + pad**, gira **K1** mientras el hueco "
           "pregunta (4 clics por categoría, empezando en la del patch; K1 y el hueco en su color) y **Clear + el mismo pad**."],
          ["De RC2 a RC4.08 el color enseñaba el modo de voz (mono azul oscuro, mono con glide lavanda, poly el color de la pista); desde "
           "RC4.10 las RC usan los colores del original, porque las lecturas de la tarjeta que había detrás a veces cargaban el patch "
           "inicial.",
-          "*(solo Beta 5.56)* La tarjeta se lee al entrar en la vista, al cambiar de página o de pack y tras guardar o copiar, nunca al "
+          "*(desde RC6)* La tarjeta se lee al entrar en la vista, al cambiar de página o de pack y tras guardar o copiar, nunca al "
           "tocar un patch.",
           "Las categorías son las que Components da a cada patch. En el ordenador, la pestaña **Sintes Nova** de la [app de la tarjeta y "
           "del aparato](#app-sd) enseña los mismos colores, con la clave de colores arriba. La tabla con todas las categorías: [Colores "
@@ -520,7 +520,7 @@ EXPLAIN["colores-patch"] = dict(
 
 
 # ---------------------------------------------------------------------------------------------------- C: New control modes
-# C1 Patch morph (Beta 5.56 only)
+# C1 Patch morph (from RC6)
 EXPLAIN["morph"] = dict(
     en=E("Hold two to four patches of the same track and one knob blends from one to the next; two LFOs, an envelope and a slow, timed "
          "morph can also move along that chain for you. It turns a few saved sounds into one evolving sound to play live, on Synth 1 / 2 "
@@ -538,7 +538,7 @@ EXPLAIN["morph"] = dict(
           "**Clear + knob** = 0; **Clear + the track button** = every knob to 0; **pad 32** (red) = out.",
           "**Preset** shows the patches, the chain's in white: a tap loads that patch and leaves, holding 0.4 s makes a new chain. On MIDI "
           "1 / 2, Preset switches between the morph and the slots. The track button brings the morph view back."],
-         ["*(Beta 5.56 only)* Nothing is saved: the morph is a performance tool.",
+         ["*(From RC6)* Nothing is saved: the morph is a performance tool.",
           "Continuous parameters blend; type parameters (wave, algorithm, mode…) take the nearest patch's. On MIDI 1 / 2 the 8-operator FM "
           "blends too.",
           "One morph at a time: holding patches for 0.4 s in another track's Preset view opens that track's morph and stops the previous "
@@ -560,7 +560,7 @@ EXPLAIN["morph"] = dict(
           "**Clear + knob** = 0; **Clear + el botón de la pista** = todos los knobs a 0; **pad 32** (rojo) = salir.",
           "**Preset** enseña los patches, los de la cadena en blanco: un toque carga ese patch y sale, mantener 0,4 s hace una cadena "
           "nueva. En MIDI 1 / 2, Preset cambia entre el morph y los huecos. El botón de la pista vuelve a la vista del morph."],
-         ["*(solo Beta 5.56)* No se guarda nada: el morph es para tocar en directo.",
+         ["*(desde RC6)* No se guarda nada: el morph es para tocar en directo.",
           "Los parámetros continuos se mezclan; los de tipo (onda, algoritmo, modo…) toman el del patch más cercano. En MIDI 1 / 2 también "
           "se mezcla el FM de 8 operadores.",
           "Un morph a la vez: mantener patches 0,4 s en la vista Preset de otra pista abre el morph de esa pista y para el anterior (su "
@@ -580,7 +580,7 @@ EXPLAIN["patches-midi"] = dict(
           "**Load:** touch a slot; while you hold it, the scale's root plays with the new patch. *(since RC4)* **Shift + slot** = load "
           "without the sound.",
           "**Save:** **Clear + slot** (it blinks white: a question), then **Clear + the same slot** within ~5 s: the sound as it is now "
-          "replaces what was there. *(Beta 5.56 only)* **Duplicate + an empty slot** = save there at once.",
+          "replaces what was there. *(From RC6)* **Duplicate + an empty slot** = save there at once.",
           "**Swap:** hold **Duplicate**, touch slot A (it blinks), then slot B; onto an empty slot the patch moves. No gesture empties a "
           "slot: overwrite it or move it.",
           "**Start from scratch:** **Clear + MIDI 1 / 2** (a view of that track on screen, CC editor closed) puts every engine value back "
@@ -590,9 +590,9 @@ EXPLAIN["patches-midi"] = dict(
           "step-drummer's and the FX sequencer's steps belong to the pattern.",
           "The slots belong to the pack and are shared by MIDI 1 and MIDI 2. Writes to the card: not in the S builds nor in the internal "
           "memory's pack (the Save LED turns red). They are hidden while the CC editor or the step-drummer is open.",
-          "Colours: dim peach = a patch, bright peach = the last one loaded or saved, violet = empty. *(Beta 5.56 only)* Each patch in its "
+          "Colours: dim peach = a patch, bright peach = the last one loaded or saved, violet = empty. *(From RC6)* Each patch in its "
           "engine's colour (FM violet, wavetable sand), empty slots dim white.",
-          "*(Beta 5.56 only)* Components' «Send patches» / «Send pack» no longer erase them (they used to be lost). A copy saved by "
+          "*(From RC6)* Components' «Send patches» / «Send pack» no longer erase them (they used to be lost). A copy saved by "
           "Components has no own-synth patches; the Snapshot of the [card and device app](#app-sd) has them, and its **Custom patches** "
           "tab copies, exports and uploads them (81 example patches are published)."]),
     es=E("Una biblioteca de sonidos para el sinte propio de las pistas MIDI: guarda el motor entero de MIDI 1 / 2 (motor, osciladores, "
@@ -605,7 +605,7 @@ EXPLAIN["patches-midi"] = dict(
           "**Cargar:** toca un hueco; mientras mantienes el pad suena la tónica de la escala con el patch nuevo. *(desde RC4)* **Shift + "
           "hueco** = cargar sin que suene.",
           "**Guardar:** **Clear + hueco** (parpadea en blanco: pregunta) y **Clear + el mismo hueco** antes de ~5 s: el sonido tal como "
-          "está sustituye lo que hubiera. *(solo Beta 5.56)* **Duplicate + un hueco vacío** = guardar ahí al momento.",
+          "está sustituye lo que hubiera. *(desde RC6)* **Duplicate + un hueco vacío** = guardar ahí al momento.",
           "**Intercambiar:** mantén **Duplicate**, toca el hueco A (parpadea) y luego el B; sobre un hueco vacío, el patch se mueve. No "
           "hay gesto para vaciar un hueco: se sobrescribe o se mueve.",
           "**Empezar de cero:** **Clear + MIDI 1 / 2** (con una vista de esa pista en pantalla y el editor de CC cerrado) devuelve todos "
@@ -615,9 +615,9 @@ EXPLAIN["patches-midi"] = dict(
           "destinos de los knobs). Los pasos del step-drummer y del secuenciador de efectos son del patrón.",
           "Los huecos son del pack y los comparten MIDI 1 y MIDI 2. Escribe en la tarjeta: no está en las versiones «S» ni en el pack de "
           "la memoria interna (el LED de Save se pone rojo). No se ven con el editor de CC o el step-drummer abiertos.",
-          "Colores: melocotón tenue = con patch, melocotón brillante = el último cargado o guardado, violeta = vacío. *(solo Beta 5.56)* "
+          "Colores: melocotón tenue = con patch, melocotón brillante = el último cargado o guardado, violeta = vacío. *(desde RC6)* "
           "Cada patch en el color de su motor (FM violeta, wavetable arena) y los vacíos en blanco tenue.",
-          "*(solo Beta 5.56)* «Send patches» / «Send pack» de Components ya no los borran (antes se perdían). Una copia guardada por "
+          "*(desde RC6)* «Send patches» / «Send pack» de Components ya no los borran (antes se perdían). Una copia guardada por "
           "Components no lleva los patches propios; la Snapshot de la [app de la tarjeta y del aparato](#app-sd) sí, y su pestaña "
           "**Parches custom** los copia, exporta y sube (hay 81 patches de ejemplo publicados)."]))
 
@@ -626,7 +626,7 @@ EXPLAIN["guardar-patch"] = dict(
     en=E("Stores the Synth 1 / 2 sound you have shaped on the device into one of the pack's 128 patch slots, so you can reuse it in other "
          "projects. On the original this was only possible from Components on a computer.",
          ["Select **Synth 1** or **Synth 2** and press **Preset**; go to the page of the slot you want (4 pages, 128 slots).",
-          "**Clear + a slot**: it blinks white (a question; nothing is written yet). *(Beta 5.56 only)* While it asks, **K1** picks the "
+          "**Clear + a slot**: it blinks white (a question; nothing is written yet). *(From RC6)* While it asks, **K1** picks the "
           "category to save (4 clicks each, starting at the patch's own; the slot blinks in its colour).",
           "**Clear + the same slot** within ~5 s: the patch as it sounds now is saved there and becomes the chosen one.",
           "Clear + another slot moves the question; a touch without Clear, or waiting, drops it."],
@@ -639,7 +639,7 @@ EXPLAIN["guardar-patch"] = dict(
     es=E("Guarda en uno de los 128 huecos de patch del pack el sonido de Synth 1 / 2 que has moldeado en el aparato, para usarlo en otros "
          "proyectos. En el original solo se podía desde Components, en el ordenador.",
          ["Elige **Synth 1** o **Synth 2** y pulsa **Preset**; ve a la página del hueco que quieras (4 páginas, 128 huecos).",
-          "**Clear + un hueco**: parpadea en blanco (pregunta; todavía no se escribe nada). *(solo Beta 5.56)* Mientras pregunta, **K1** "
+          "**Clear + un hueco**: parpadea en blanco (pregunta; todavía no se escribe nada). *(desde RC6)* Mientras pregunta, **K1** "
           "elige la categoría que se guarda (4 clics cada una, empezando en la del patch; el hueco parpadea en su color).",
           "**Clear + el mismo hueco** antes de ~5 s: el patch tal como suena se guarda ahí y queda elegido.",
           "Clear + otro hueco mueve la pregunta; un toque sin Clear, o esperar, la anula."],
@@ -738,7 +738,7 @@ EXPLAIN["patches-entre-packs"] = dict(
           "El patch que espera se olvida al apagar. Escribe en la tarjeta: no está en las versiones «S» ni en el pack de la memoria "
           "interna (el LED de Save se pone rojo)."]))
 
-# A21 Shift = a flash on every note (Beta 5.56 only)
+# A21 Shift = a flash on every note (from RC6)
 EXPLAIN["luces-disparo"] = dict(
     en=E("A quick activity monitor: while you hold Shift, each track's button flashes white every time that track plays a note, so you can "
          "see at a glance which tracks are sounding — handy in a busy project, or to check what MIDI or the arpeggiator is playing.",
@@ -746,7 +746,7 @@ EXPLAIN["luces-disparo"] = dict(
           "The eight track buttons (Synth 1 / 2, MIDI 1 / 2, Drum 1-4) flash **white** for 100 ms on every note their track plays, from "
           "the sequencer, the pads, the arpeggiator or MIDI.",
           "Let go of Shift: the buttons go back to normal."],
-         ["*Beta 5.56 only.* In the RCs, as on the original, the track buttons stay dark while Shift is held.",
+         ["*from RC6.* In the RCs, as on the original, the track buttons stay dark while Shift is held.",
           "A note tied to the next one is one note: one flash."]),
     es=E("Un monitor de actividad rápido: mientras mantienes Shift, el botón de cada pista destella en blanco cada vez que esa pista toca "
          "una nota, y ves de un vistazo qué pistas suenan; útil en un proyecto cargado o para comprobar qué tocan el MIDI o el arpegiador.",
@@ -754,10 +754,10 @@ EXPLAIN["luces-disparo"] = dict(
           "Los ocho botones de pista (Synth 1 / 2, MIDI 1 / 2, Drum 1-4) destellan en **blanco** durante 100 ms con cada nota que toca su "
           "pista, venga del secuenciador, de los pads, del arpegiador o de MIDI.",
           "Suelta Shift: los botones vuelven a lo normal."],
-         ["*Solo Beta 5.56.* En las RC, como en el original, los botones de pista se quedan apagados con Shift.",
+         ["*Desde RC6.* En las RC, como en el original, los botones de pista se quedan apagados con Shift.",
           "Una nota ligada a la siguiente es una sola nota: un destello."]))
 
-# A22 Shift + Preset = the project's sound (Beta 5.56 only)
+# A22 Shift + Preset = the project's sound (from RC6)
 EXPLAIN["proyecto-init"] = dict(
     en=E("An undo for sound tweaks: Shift + Preset throws away the knob changes made to a track and brings its sound back to the one saved "
          "in the project — the whole patch for Synth 1 / 2, the own synth for MIDI 1 / 2.",
@@ -767,7 +767,7 @@ EXPLAIN["proyecto-init"] = dict(
           "MIDI 1 / 2: the own synth goes back to the one saved with the project.",
           "A project without an own synth: MIDI 1 / 2 go back to their defaults, as with **Clear + MIDI 1 / 2**."],
          ["What was turned since is lost: if you want to keep it, save the patch or the project first.",
-          "*Beta 5.56 only.* In the RCs, as on the original, Shift + Preset does nothing on these tracks.",
+          "*from RC6.* In the RCs, as on the original, Shift + Preset does nothing on these tracks.",
           "With a drum, **Shift + Preset** still opens the chromatic view."]),
     es=E("Un deshacer para los retoques de sonido: Shift + Preset tira los cambios de knobs hechos en una pista y devuelve su sonido al "
          "guardado en el proyecto — el patch entero en Synth 1 / 2, el sinte propio en MIDI 1 / 2.",
@@ -777,7 +777,7 @@ EXPLAIN["proyecto-init"] = dict(
           "MIDI 1 / 2: el sinte propio vuelve al guardado con el proyecto.",
           "Un proyecto sin sinte propio: MIDI 1 / 2 vuelven a sus valores por defecto, como con **Clear + MIDI 1 / 2**."],
          ["Lo que se ha girado después se pierde: si quieres conservarlo, guarda antes el patch o el proyecto.",
-          "*Solo Beta 5.56.* En las RC, como en el original, Shift + Preset no hace nada en estas pistas.",
+          "*Desde RC6.* En las RC, como en el original, Shift + Preset no hace nada en estas pistas.",
           "Con un drum, **Shift + Preset** sigue abriendo la vista cromática."]))
 
 
@@ -810,7 +810,7 @@ EXPLAIN["knobs-drums"] = dict(
           "**Clear + knob to the left** erases that knob's automation in the playing pattern (the stock knobs: pitch, decay, distortion "
           "and EQ), as on the original.",
           "Everything is saved with the project, and every new knob has its own NRPN (see «MIDI tables»).",
-          "*(Beta 5.56 only)* The comb mode is gone (Shift + K5 skips it), and each drum gains an extra automation lane and state locks: "
+          "*(From RC6)* The comb mode is gone (Shift + K5 skips it), and each drum gains an extra automation lane and state locks: "
           "[Drum track view](#drum-pista)."]),
     es=E("Los ocho knobs de cada drum hacen lo que dice la serigrafía del panel (Oscillator, Osc mod, Amp envelope, Filter envelope, "
          "Filter frequency, Resonance, Modulation y FX), y con **Shift** cada uno tiene una segunda función. De un solo sample salen "
@@ -838,7 +838,7 @@ EXPLAIN["knobs-drums"] = dict(
           "**Clear + knob a la izquierda** borra la automatización de ese knob en el patrón que suena (los knobs de stock: pitch, decay, "
           "distorsión y EQ), como en el original.",
           "Todo se guarda con el proyecto, y cada knob nuevo tiene su NRPN (ver «Tablas MIDI»).",
-          "*(solo Beta 5.56)* El modo comb ya no está (Shift + K5 se lo salta), y cada drum gana un carril extra de automatización y "
+          "*(desde RC6)* El modo comb ya no está (Shift + K5 se lo salta), y cada drum gana un carril extra de automatización y "
           "bloqueos de estado: [Vista de pista de un drum](#drum-pista)."]))
 
 # B2 Reverb and delay parameters
@@ -979,7 +979,7 @@ EXPLAIN["automatizacion"] = dict(
          "**sequenceable knobs**, each tied to an automation lane, so filter sweeps, pitch moves or effect swells play back with the "
          "pattern. *(since RC4)* You also choose what each lane moves, take a snapshot of the sound into a step and mark steps where the "
          "automation lets go.",
-         ["With the engine on, open the **sequenceable knobs**: **pad 4** of the MIDI 1 / 2 Preset view (*(Beta 5.56 only)* **pad 1**). By "
+         ["With the engine on, open the **sequenceable knobs**: **pad 4** of the MIDI 1 / 2 Preset view (*(From RC6)* **pad 1**). By "
           "default: TUNE, Release, Env → level, Env → filter, Filter, Resonance, LFO speed, Effect.",
           "Press **Record** and **Play** and turn them: the moves go into the pattern's lanes and play back from there.",
           "*(since RC4)* **Shift + knob** = that lane's destination: any of the engine's 33 parameters, in the mod matrix's order and "
@@ -989,10 +989,10 @@ EXPLAIN["automatizacion"] = dict(
           "stays as it was.",
           "*(since RC4)* **Let go of the automation:** in the **Velocity** view, **Shift + a step pad** marks it (red): no lane plays "
           "there and what the automation moved goes back to the project's values; again = unmark.",
-          "*(since RC4)* **Non-sequenceable knobs:** **Shift + pad 4** (pad 4 then lights pink; *(Beta 5.56 only)* Shift + pad 1) = 8 more "
+          "*(since RC4)* **Non-sequenceable knobs:** **Shift + pad 4** (pad 4 then lights pink; *(From RC6)* Shift + pad 1) = 8 more "
           "knobs with an assignable destination (Shift + knob) that move their parameter without recording it (unless that parameter is "
           "also on a sequenceable knob).",
-          "*(Beta 5.56 only)* In the Velocity view with Shift only the steps with automation are yellow: **Shift + a yellow step** = hear "
+          "*(From RC6)* In the Velocity view with Shift only the steps with automation are yellow: **Shift + a yellow step** = hear "
           "its values until you let go of Shift (the knobs it moves light yellow); **hold a yellow step + press another** = a straight "
           "sweep between them; **Clear + a step** = erase its knob automation and keep its notes."],
          ["With the step-drummer on, its pitch row uses the TUNE lane (and its page 2 the Release lane): those two are neither played nor "
@@ -1000,14 +1000,14 @@ EXPLAIN["automatizacion"] = dict(
           "**Clear + knob to the left** erases that knob's automation in the playing pattern (both its lanes, with and without Shift).",
           "The lanes and the marks live in the pattern; the destinations are saved with the own-synth patches and *(since RC4)* with the "
           "project.",
-          "*(Beta 5.56 only)* While recording, turning an engine knob that is not one of the 8 takes the first empty lane; the snapshot "
+          "*(From RC6)* While recording, turning an engine knob that is not one of the 8 takes the first empty lane; the snapshot "
           "also works on Synth 1 / 2 (their macros) and the drums (pitch, decay, distortion, EQ). [Knob pages of the MIDI 1 / 2 "
           "engine](#midi-knobs)"]),
     es=E("El sinte propio de MIDI 1 / 2 graba movimientos de knobs en el patrón, como los macros de Synth 1 / 2: una página de knobs tiene "
          "los ocho **knobs secuenciables**, cada uno con su carril de automatización, para que barridos de filtro, cambios de tono o "
          "subidas del efecto suenen con el patrón. *(desde RC4)* Además eliges qué mueve cada carril, haces una foto del sonido en un paso "
          "y marcas pasos donde la automatización se suelta.",
-         ["Con el motor encendido, abre los **knobs secuenciables**: **pad 4** de la vista Preset de MIDI 1 / 2 (*(solo Beta 5.56)* **pad "
+         ["Con el motor encendido, abre los **knobs secuenciables**: **pad 4** de la vista Preset de MIDI 1 / 2 (*(desde RC6)* **pad "
           "1**). De fábrica: TUNE, Release, Env → nivel, Env → filtro, Filtro, Resonancia, Velocidad del LFO, Efecto.",
           "Pulsa **Record** y **Play** y gíralos: los movimientos quedan en los carriles del patrón y se reproducen desde ahí.",
           "*(desde RC4)* **Shift + knob** = el destino de ese carril: cualquiera de los 33 parámetros del motor, en el orden y los colores "
@@ -1018,10 +1018,10 @@ EXPLAIN["automatizacion"] = dict(
           "como estaba.",
           "*(desde RC4)* **Soltar la automatización:** en la vista **Velocity**, **Shift + un pad de paso** lo marca (rojo): ahí no suena "
           "ningún carril y lo que movió la automatización vuelve a los valores del proyecto; otra vez = quitar la marca.",
-          "*(desde RC4)* **Knobs no secuenciables:** **Shift + pad 4** (el pad 4 se ve entonces en rosa; *(solo Beta 5.56)* Shift + pad 1) "
+          "*(desde RC4)* **Knobs no secuenciables:** **Shift + pad 4** (el pad 4 se ve entonces en rosa; *(desde RC6)* Shift + pad 1) "
           "= 8 knobs más con destino asignable (Shift + knob) que mueven su parámetro sin grabarlo (salvo que ese parámetro esté también "
           "en un knob secuenciable).",
-          "*(solo Beta 5.56)* En la vista Velocity con Shift solo se ven en amarillo los pasos con automatización: **Shift + un paso "
+          "*(desde RC6)* En la vista Velocity con Shift solo se ven en amarillo los pasos con automatización: **Shift + un paso "
           "amarillo** = oír sus valores hasta soltar Shift (los knobs que mueve, en amarillo); **mantener un paso amarillo + pulsar otro** "
           "= un sweep en línea recta entre los dos; **Clear + un paso** = borrar la automatización de sus knobs sin tocar sus notas."],
          ["Con el step-drummer activado, su fila de pitch usa el carril de TUNE (y su página 2 el de Release): esos dos ni se reproducen "
@@ -1029,7 +1029,7 @@ EXPLAIN["automatizacion"] = dict(
           "**Clear + knob a la izquierda** borra la automatización de ese knob en el patrón que suena (sus dos carriles, con y sin Shift).",
           "Los carriles y las marcas van en el patrón; los destinos se guardan con los patches del sinte propio y *(desde RC4)* con el "
           "proyecto.",
-          "*(solo Beta 5.56)* Grabando, girar un knob del motor que no está en los 8 toma el primer carril vacío; la foto vale también en "
+          "*(desde RC6)* Grabando, girar un knob del motor que no está en los 8 toma el primer carril vacío; la foto vale también en "
           "Synth 1 / 2 (sus macros) y en los drums (pitch, decay, distorsión, EQ). [Páginas de knobs del motor de MIDI 1 / 2](#midi-knobs)"]))
 
 # B7 Setup and device MIDI
@@ -1064,7 +1064,7 @@ EXPLAIN["setup"] = dict(
           "Play cancels it; saved with the project. Click volume: Tempo/Swing + K5. *(since RC4)* With the Mixer's cue mode, the click is "
           "in the cue only.",
           "Thru mode, Program Change channels, GM mode, USB merge, velocity curve and delayed save are saved in the device settings. "
-          "*(Beta 5.56 only)* No velocity curve (Setup K1 / K2 = velocity → amplitude / filter), Setup **Preset** = knob hold, Advanced "
+          "*(From RC6)* No velocity curve (Setup K1 / K2 = velocity → amplitude / filter), Setup **Preset** = knob hold, Advanced "
           "Setup **K3** = input gain. [Setup view](#setup) · [Advanced Setup view](#advanced-setup)"]),
     es=E("Las vistas Setup y Advanced Setup ganan opciones de MIDI y de ruteo: MIDI 1 / 2 pueden compartir canal con un sinte o los drums "
          "y tocarlos por dentro (loopback interno), los retornos de reverb y delay pueden pasar por las tiras 3 / 4 del mixer, los Program "
@@ -1098,7 +1098,7 @@ EXPLAIN["setup"] = dict(
           "en rojo; Play la cancela; se guarda con el proyecto. Volumen del clic: Tempo/Swing + K5. *(desde RC4)* Con el modo cue del "
           "Mixer, el clic suena solo en el cue.",
           "El modo Thru, los canales de Program Change, el modo GM, la fusión USB, la curva de velocity y el guardado diferido se guardan "
-          "en los ajustes del aparato. *(solo Beta 5.56)* Sin curva de velocity (K1 / K2 de Setup = velocity → amplitud / filtro), "
+          "en los ajustes del aparato. *(desde RC6)* Sin curva de velocity (K1 / K2 de Setup = velocity → amplitud / filtro), "
           "**Preset** de Setup = retener knob, **K3** de Advanced Setup = ganancia de las entradas. [Vista Setup](#setup) · [Vista "
           "Advanced Setup](#advanced-setup)"]))
 
@@ -1110,7 +1110,7 @@ EXPLAIN["patch-flip"] = dict(
          ["Open the **MIDI 1 / 2 Preset view**.",
           "Tap **pad 26** to switch patch flip on or off.",
           "Play or sequence notes on the track: each one sends its Program Change on the track's channel.",
-          "*(Beta 5.56 only)* Pad 26 opens the **flip view** instead (pad 26 white while it is open): on row 3, **pad 17** = patch flip "
+          "*(From RC6)* Pad 26 opens the **flip view** instead (pad 26 white while it is open): on row 3, **pad 17** = patch flip "
           "(PGM seq), **pad 18** = step flip (the jump sequencer), one or the other; tapping the one that is on turns it off; pad 26 again "
           "closes the view."],
          ["Exclusive with the engine: turning the engine on (pad 27) switches patch flip off, and the other way round.",
@@ -1124,7 +1124,7 @@ EXPLAIN["patch-flip"] = dict(
          ["Abre la **vista Preset de MIDI 1 / 2**.",
           "Toca el **pad 26** para encender o apagar el patch flip.",
           "Toca o secuencia notas en la pista: cada una manda su Program Change por el canal de la pista.",
-          "*(solo Beta 5.56)* El pad 26 abre en su lugar la **vista de flip** (pad 26 blanco mientras está abierta): en la fila 3, **pad "
+          "*(desde RC6)* El pad 26 abre en su lugar la **vista de flip** (pad 26 blanco mientras está abierta): en la fila 3, **pad "
           "17** = patch flip (PGM seq), **pad 18** = step flip (el secuenciador de saltos), uno u otro; tocar el encendido lo apaga; el "
           "pad 26 otra vez cierra la vista."],
          ["Excluyente con el motor: encender el motor (pad 27) apaga el patch flip, y al revés.",
@@ -1145,13 +1145,13 @@ EXPLAIN["motor-midi"] = dict(
           "*(since RC4)* A tap on **pad 27** opens the engine row on pads 17-24, the current engine bright: off (white), line input "
           "(amber), oscillator (green), VA-drum (orange), granular (magenta), sample (teal), FX sequencer (blue) and FM (violet). Tap one "
           "to pick it; **pad 27** again brings the patch slots back; **Shift + pad 27** steps to the next engine.",
-          "*(Beta 5.56 only)* The row is: no voice (white), VCA / VCF / FX only (the line input), oscillator, VA-drum, wavetable (sand), "
+          "*(From RC6)* The row is: no voice (white), VCA / VCF / FX only (the line input), oscillator, VA-drum, wavetable (sand), "
           "sample, granular and FM; the FX sequencer is **pad 31** with «no voice» (dim blue; a tap turns it on).",
           "**Pads 1-5** pick the knob page: 1 VCA-VCF, 2 OSC 1 (the granular's page with that engine), 3 OSC 2, 4 sequenceable knobs "
           "(*(since RC4)* **Shift + pad 4** = non-sequenceable), 5 modulation; **pad 6** = the mod matrix *(since RC2.02)*. **Shift** "
-          "gives each page a second layer. *(Beta 5.56 only)* Pads 1 and 4 swap: pad 1 = sequenceable knobs, pad 4 = filter / VCA.",
+          "gives each page a second layer. *(From RC6)* Pads 1 and 4 swap: pad 1 = sequenceable knobs, pad 4 = filter / VCA.",
           "**Pad 28** = one / two oscillators (oscillator and VA-drum); **pad 29** = the chain's order, VCA → FX → filter or filter → VCA "
-          "→ FX (*(Beta 5.56 only)* the filter first by default); **pad 30** = step-drummer; **pad 31** = velocity → envelopes (VA-drum); "
+          "→ FX (*(From RC6)* the filter first by default); **pad 30** = step-drummer; **pad 31** = velocity → envelopes (VA-drum); "
           "**pad 32** = voice mode *(since RC4)*.",
           "*(since RC4)* Holding a page pad for ½ s shows that page only while held. **Clear + a page pad** = that page back to its "
           "initial values *(since RC2)*; **Clear + the track button** = every engine value to its default (the engine stays)."],
@@ -1172,14 +1172,14 @@ EXPLAIN["motor-midi"] = dict(
           "entrada de línea (ámbar), oscilador (verde), VA-drum (naranja), granular (magenta), muestra (verde azulado), secuenciador de "
           "efectos (azul) y FM (violeta). Toca uno para elegirlo; el **pad 27** otra vez vuelve a los huecos de patches; **Shift + pad "
           "27** pasa al motor siguiente.",
-          "*(solo Beta 5.56)* La fila es: sin voz (blanco), solo VCA / VCF / FX (la entrada de línea), oscilador, VA-drum, wavetable "
+          "*(desde RC6)* La fila es: sin voz (blanco), solo VCA / VCF / FX (la entrada de línea), oscilador, VA-drum, wavetable "
           "(arena), muestra, granular y FM; el secuenciador de efectos es el **pad 31** con «sin voz» (azul tenue; un toque lo enciende).",
           "Los **pads 1-5** eligen la página de knobs: 1 VCA-VCF, 2 OSC 1 (la del granular en ese motor), 3 OSC 2, 4 knobs secuenciables "
           "(*(desde RC4)* **Shift + pad 4** = no secuenciables), 5 modulación; el **pad 6** = la matriz de modulación *(desde RC2.02)*. "
-          "**Shift** da a cada página una segunda capa. *(solo Beta 5.56)* Los pads 1 y 4 cambian de sitio: pad 1 = knobs secuenciables, "
+          "**Shift** da a cada página una segunda capa. *(desde RC6)* Los pads 1 y 4 cambian de sitio: pad 1 = knobs secuenciables, "
           "pad 4 = filtro / VCA.",
           "**Pad 28** = uno / dos osciladores (oscilador y VA-drum); **pad 29** = el orden de la cadena, VCA → FX → filtro o filtro → VCA "
-          "→ FX (*(solo Beta 5.56)* de fábrica, el filtro primero); **pad 30** = step-drummer; **pad 31** = velocity → envolventes "
+          "→ FX (*(desde RC6)* de fábrica, el filtro primero); **pad 30** = step-drummer; **pad 31** = velocity → envolventes "
           "(VA-drum); **pad 32** = modo de voz *(desde RC4)*.",
           "*(desde RC4)* Mantener un pad de página ½ s la enseña solo mientras lo mantienes. **Clear + un pad de página** = esa página a "
           "sus valores iniciales *(desde RC2)*; **Clear + el botón de la pista** = todos los valores del motor por defecto (el motor "
@@ -1252,7 +1252,7 @@ EXPLAIN["fx-seq"] = dict(
          "bottom-row slots, and every step with a note switches that slot's effect on. It sequences performance effects (stutters, filter "
          "sweeps, the tape-stop gesture…) in time with the pattern.",
          ["First fill the Master FX bottom row: in Master FX, hold an effect of the top row and touch a slot (pads 26-30).",
-          "In the MIDI 1 / 2 Preset view pick the FX sequencer: a tap on **pad 27** and the blue engine of the row. *(Beta 5.56 only)* "
+          "In the MIDI 1 / 2 Preset view pick the FX sequencer: a tap on **pad 27** and the blue engine of the row. *(From RC6)* "
           "Pick «no voice» on the row and tap **pad 31** (dim blue → bright). The track's step-drummer switches on.",
           "Open the step-drummer with **pad 30** and put notes on the steps with **Shift + pad**.",
           "Turn each knob (a pair of steps) to pick its slot: 0 none, 1-5 = pads 26-30, 6 = pad 31 (the mechanical gesture) and, at the "
@@ -1329,7 +1329,7 @@ EXPLAIN["sample"] = dict(
           "sit before the master filter: the filter acts on the sample as it plays and the capture does not hold it.",
           "It lives in memory: it is lost at power-off, unless it replaced a drum and you saved the project; then it is written into the "
           "pack if it fits (writes to the card: not in the «S» versions nor in the internal pack).",
-          "*(Beta 5.56 only)* With the latched loop playing, loading another project or pack (stopped) does not stop it: **Play** blinks "
+          "*(From RC6)* With the latched loop playing, loading another project or pack (stopped) does not stop it: **Play** blinks "
           "green and the new project starts when the loop comes round; Play again = start now.",
           "It can also be the source of the MIDI tracks' granular and sample mode (Shift + K8 on the granular's page). Detail: [Master "
           "FX](#master-fx)."]),
@@ -1350,7 +1350,7 @@ EXPLAIN["sample"] = dict(
           "del filtro master: el filtro actúa sobre el sample al sonar y la captura no lo lleva.",
           "Vive en la memoria: se pierde al apagar, salvo que haya sustituido a un drum y hayas guardado el proyecto; entonces se escribe "
           "en el pack si cabe (escribe en la tarjeta: no en las versiones «S» ni en el pack interno).",
-          "*(solo Beta 5.56)* Con el bucle enganchado sonando, cargar otro proyecto u otro pack (parado) no lo para: **Play** parpadea en "
+          "*(desde RC6)* Con el bucle enganchado sonando, cargar otro proyecto u otro pack (parado) no lo para: **Play** parpadea en "
           "verde y el proyecto nuevo empieza cuando el bucle da la vuelta; Play otra vez = empezar ya.",
           "También puede ser la fuente del granular y del modo muestra de las pistas MIDI (Shift + K8 en la página del granular). Detalle: "
           "[Master FX](#master-fx)."]))
@@ -1428,10 +1428,10 @@ EXPLAIN["random-mutate"] = dict(
          ["On Synth 1 / 2 or MIDI 1 / 2 open **Pattern Settings** and touch **pad 25**: the probability view in mode 2.",
           "Hold a step that has notes (pads 1-16) and touch a pad of **row 4** (peach): 25 off; 26 octave 6 %; 27 scale 6 %; 28 both 6 %; "
           "29 scale 12 %; 30 octave 12 %; 31 scale 25 %; 32 octave 25 % and scale 50 %.",
-          "*(Beta 5.56 only)* Rows 3-4 are one set of pads per step: 17 no change; 18-20 another note of the scale (×1, ×2, ×4); 21 / 22 "
+          "*(From RC6)* Rows 3-4 are one set of pads per step: 17 no change; 18-20 another note of the scale (×1, ×2, ×4); 21 / 22 "
           "an octave up (low / high); 23 / 24 an octave up or down (low / high); 25 no dynamics; 26 ghost (velocity −32 to 0); 27 accent "
           "staccato (velocity up to +64, the note shorter); 28 length (a half to double); 32 micro steps on / off.",
-          "*(Beta 5.56 only)* **Octave ▼ / ▲** with this view open = the track's factor (×0, ×1, ×2, ×4, ×8; ×1 from the factory), which "
+          "*(From RC6)* **Octave ▼ / ▲** with this view open = the track's factor (×0, ×1, ×2, ×4, ×8; ×1 from the factory), which "
           "multiplies every chance: at ×1, note and octave 6 % for each ×1 of the pad, dynamics and micro steps 25 %.",
           "Play: each note of a chord is drawn separately, every time the step plays. Without **Record** the change sounds once; with "
           "Record (and this view on screen) it is written into the step."],
@@ -1439,7 +1439,7 @@ EXPLAIN["random-mutate"] = dict(
           "follows the project's scale, the custom one and Jankó too.",
           "**Clear + pad 25** in Pattern Settings clears the dynamics and the random-mutate of every step of the pattern (the frequency "
           "stays).",
-          "On the drums the same view changes the sample instead of the note (see «Step frequency and dynamics»). *(Beta 5.56 only)* The "
+          "On the drums the same view changes the sample instead of the note (see «Step frequency and dynamics»). *(From RC6)* The "
           "factor is saved with the project; at ×8, pad 24 changes every note.",
           "Detail: [Probability view](#probabilidad)."]),
     es=E("Cada paso de una pista de notas puede llevar una probabilidad de que sus notas cambien al sonar: un salto de octava u otra nota "
@@ -1448,10 +1448,10 @@ EXPLAIN["random-mutate"] = dict(
          ["En Synth 1 / 2 o MIDI 1 / 2 abre **Pattern Settings** y toca el **pad 25**: la vista de probabilidad en modo 2.",
           "Mantén un paso con notas (pads 1-16) y toca un pad de la **fila 4** (melocotón): 25 apagado; 26 octava 6 %; 27 escala 6 %; 28 "
           "las dos 6 %; 29 escala 12 %; 30 octava 12 %; 31 escala 25 %; 32 octava 25 % y escala 50 %.",
-          "*(solo Beta 5.56)* Las filas 3-4 son una sola botonera por paso: 17 sin cambios; 18-20 otra nota de la escala (×1, ×2, ×4); 21 "
+          "*(desde RC6)* Las filas 3-4 son una sola botonera por paso: 17 sin cambios; 18-20 otra nota de la escala (×1, ×2, ×4); 21 "
           "/ 22 una octava arriba (baja / alta); 23 / 24 una octava arriba o abajo (baja / alta); 25 sin dinámicas; 26 ghost (velocity de "
           "−32 a 0); 27 accent staccato (velocity hasta +64, la nota más corta); 28 longitud (de la mitad al doble); 32 micropasos sí / no.",
-          "*(solo Beta 5.56)* **Octave ▼ / ▲** con esta vista abierta = el factor de la pista (×0, ×1, ×2, ×4, ×8; de fábrica ×1), que "
+          "*(desde RC6)* **Octave ▼ / ▲** con esta vista abierta = el factor de la pista (×0, ×1, ×2, ×4, ×8; de fábrica ×1), que "
           "multiplica todas las probabilidades: con ×1, nota y octava 6 % por cada ×1 del pad, dinámicas y micropasos 25 %.",
           "Al sonar, cada nota de un acorde se sortea aparte, cada vez que suena el paso. Sin **Record** el cambio suena esa vez; con "
           "Record (y esta vista en pantalla) se escribe en el paso."],
@@ -1459,7 +1459,7 @@ EXPLAIN["random-mutate"] = dict(
           "la escala del proyecto, también la propia y Jankó.",
           "**Clear + pad 25** en Pattern Settings borra las dinámicas y el random-mutate de todos los pasos del patrón (la frecuencia se "
           "queda).",
-          "En los drums la misma vista cambia el sample en lugar de la nota (ver «Frecuencia y dinámicas por paso»). *(solo Beta 5.56)* El "
+          "En los drums la misma vista cambia el sample en lugar de la nota (ver «Frecuencia y dinámicas por paso»). *(desde RC6)* El "
           "factor se guarda con el proyecto; con ×8, el pad 24 cambia todas las notas.",
           "Detalle: [Vista de probabilidad](#probabilidad)."]))
 
@@ -1473,7 +1473,7 @@ EXPLAIN["frecuencia-dinamicas"] = dict(
           "**Dynamics:** in Pattern Settings touch **pad 25** (mode 2); hold a step and touch a pad of **row 3**, left to right: no "
           "change; drunk (±2 micro steps); drunk and accents; accents (velocity 0 to +32); dragging and accents (−1 to +3 micro steps); "
           "dragging; balanced dynamics (±32); accent dynamics (−32 to +64).",
-          "*(Beta 5.56 only)* In mode 2 the dynamics are pads 25-28 of the shared set (none, ghost, accent staccato, length) and pad 32 "
+          "*(From RC6)* In mode 2 the dynamics are pads 25-28 of the shared set (none, ghost, accent staccato, length) and pad 32 "
           "the micro steps (see «Random-mutate per step»).",
           "**Drums** *(since RC2)*: the same view for a drum (Pattern Settings twice = mode 1, the frequency on row 4; **pad 25** of its "
           "Pattern Settings = mode 2); pick a step with a hit. On the RCs, mode 2's row 3 = dynamics (they only delay the hit inside its "
@@ -1484,7 +1484,7 @@ EXPLAIN["frecuencia-dinamicas"] = dict(
           "Each pattern counts its passes from Play; the counters start again when stopped.",
           "With **Record** and mode 2 on screen, what sounds (the mutated note, the dynamics) is written into that track's pattern *(since "
           "RC4.05)*.",
-          "*(Beta 5.56 only)* A drum's mode 2 uses the shared set: pads 18-20 another sample of its row (±1), 21-24 another row (+8 or "
+          "*(From RC6)* A drum's mode 2 uses the shared set: pads 18-20 another sample of its row (±1), 21-24 another row (+8 or "
           "±8), pad 26 lowers the velocity and adds a roller at random, pad 27 raises it, pad 32 moves the whole step up to 2 micro steps. "
           "Detail: [Probability view](#probabilidad)."]),
     es=E("Dos variaciones más por paso para todas las pistas: la **frecuencia** hace que un paso suene solo en la última de cada n vueltas "
@@ -1495,7 +1495,7 @@ EXPLAIN["frecuencia-dinamicas"] = dict(
           "**Dinámicas:** en Pattern Settings toca el **pad 25** (modo 2); mantén un paso y toca un pad de la **fila 3**, de izquierda a "
           "derecha: sin cambios; drunk (±2 micropasos); drunk y acentos; acentos (velocity de 0 a +32); arrastre y acentos (de −1 a +3 "
           "micropasos); arrastre; dinámica equilibrada (±32); dinámica de acentos (de −32 a +64).",
-          "*(solo Beta 5.56)* En el modo 2 las dinámicas son los pads 25-28 de la botonera común (sin dinámicas, ghost, accent staccato, "
+          "*(desde RC6)* En el modo 2 las dinámicas son los pads 25-28 de la botonera común (sin dinámicas, ghost, accent staccato, "
           "longitud) y el pad 32 los micropasos (ver «Random-mutate por paso»).",
           "**Drums** *(desde RC2)*: la misma vista para un drum (Pattern Settings dos veces = modo 1, la frecuencia en la fila 4; **pad "
           "25** de su Pattern Settings = modo 2); elige un paso con golpe. En las RC, la fila 3 del modo 2 = dinámicas (solo retrasan el "
@@ -1507,7 +1507,7 @@ EXPLAIN["frecuencia-dinamicas"] = dict(
           "Cada patrón cuenta sus vueltas desde Play; los contadores vuelven a empezar al parar.",
           "Con **Record** y el modo 2 en pantalla, lo que suena (la nota mutada, la dinámica) se escribe en el patrón de esa pista *(desde "
           "RC4.05)*.",
-          "*(solo Beta 5.56)* El modo 2 de un drum usa la botonera común: los pads 18-20 otro sample de su fila (±1), los 21-24 otra fila "
+          "*(desde RC6)* El modo 2 de un drum usa la botonera común: los pads 18-20 otro sample de su fila (±1), los 21-24 otra fila "
           "(+8 o ±8), el pad 26 baja la velocity y añade un roller al azar, el 27 la sube y el pad 32 mueve el paso entero hasta 2 "
           "micropasos. Detalle: [Vista de probabilidad](#probabilidad)."]))
 
@@ -1556,7 +1556,7 @@ EXPLAIN["cadenas"] = dict(
           "vista Patterns.",
           "Detalle: [Vista Patterns y cadenas de patrones](#patterns), [Vista Mixer y escenas](#mixer)."]))
 
-# C12 Pattern mutate (Beta 5.56 only)
+# C12 Pattern mutate (from RC6)
 EXPLAIN["mutate-patrones"] = dict(
     en=E("Each selected track gets a short list of patterns taken from its chain, in another order, that loops instead of the chain; the "
          "patterns themselves do not change. Instant variations of an arrangement that come back with the scenes; it is ported from the "
@@ -1571,7 +1571,7 @@ EXPLAIN["mutate-patrones"] = dict(
           "On that page the **track buttons** pick the tracks (bright = selected); with lists playing, switching one on gives it its list "
           "and switching it off sends it back to its chain. **Duplicate** (or another view button) closes the page.",
           "**Clear + Duplicate**, in any view, ends every list; a pattern pad ends its track's list (and does its usual job)."],
-         ["*(Beta 5.56 only)* In the Patterns view, the patterns that are not in a mutating track's list go dark (the playing one keeps "
+         ["*(From RC6)* In the Patterns view, the patterns that are not in a mutating track's list go dark (the playing one keeps "
           "its colour). A new setting is heard at once, and going back to a value brings the same list back.",
           "With pattern chains, a mutating track plays its list and the others follow their rules; for a mutating track the chain ends "
           "with the last pattern of its list, so chained scenes move on when the lists are over.",
@@ -1592,7 +1592,7 @@ EXPLAIN["mutate-patrones"] = dict(
           "y apagarla la devuelve a su cadena. **Duplicate** (u otro botón de vista) cierra la página.",
           "**Clear + Duplicate**, en cualquier vista, termina todas las listas; un pad de patrón termina la lista de su pista (y hace lo "
           "de siempre)."],
-         ["*(solo Beta 5.56)* En la vista Patterns se apagan los patrones que no están en la lista de una pista que muta (el que suena "
+         ["*(desde RC6)* En la vista Patterns se apagan los patrones que no están en la lista de una pista que muta (el que suena "
           "conserva su color). Un ajuste nuevo se oye al momento, y volver a un valor devuelve la misma lista.",
           "Con las cadenas de patrones, una pista que muta toca su lista y las demás siguen sus reglas; para una pista que muta la cadena "
           "termina con el último patrón de su lista, así que las escenas encadenadas cambian cuando las listas terminan.",
@@ -1734,7 +1734,7 @@ EXPLAIN["escala-propia"] = dict(
          ["*(since RC2)* Saved with the project; a new project starts without a custom scale. The root is the Scales view's, picked as "
           "always.",
           "It drives playing, the lit notes of the sequence, quantising and random-mutate (another note of the same iteration).",
-          "*(Beta 5.56 only)* One Jankó layout: in the expanded Note view the upper pair repeats the lower one, and with a key held Octave "
+          "*(From RC6)* One Jankó layout: in the expanded Note view the upper pair repeats the lower one, and with a key held Octave "
           "moves only the other pair (not saved: back to 0 at power-off).",
           "Detail: [Scales view and custom scale](#escalas)."]),
     es=E("Crea tu propia escala para las pistas de notas: hasta 7 notas sobre la tónica y un periodo libre, el intervalo tras el que la "
@@ -1755,7 +1755,7 @@ EXPLAIN["escala-propia"] = dict(
           "se elige como siempre.",
           "Vale para tocar, para las notas que se iluminan en la secuencia, el cuantizado y el random-mutate (otra nota de la misma "
           "iteración).",
-          "*(solo Beta 5.56)* Una sola disposición Jankó: en la Note ampliada la pareja de arriba repite la de abajo, y con una tecla "
+          "*(desde RC6)* Una sola disposición Jankó: en la Note ampliada la pareja de arriba repite la de abajo, y con una tecla "
           "mantenida Octave mueve solo la otra pareja (no se guarda: al apagar vuelve a 0).",
           "Detalle: [Vista Scales y escala propia](#escalas)."]))
 
@@ -1769,7 +1769,7 @@ EXPLAIN["acordes"] = dict(
           "**Row 1** = the type: major, minor, 7, m7, maj7, sus4, dim, aug; **Shift + pads 1-7**: sus2, 6, m6, add9, 9, 7sus4, fifth "
           "(yellow with Shift, the chosen one white).",
           "**Row 2:** pads 9-12 the inversion (root position, 1st, 2nd, 3rd; blue), pad 13 open voicing, pad 14 the root an octave down, "
-          "pad 15 diatonic (the thirds of the project's scale), pad 16 the chord latch (*(Beta 5.56 only)* the inverse chord, mirrored "
+          "pad 15 diatonic (the thirds of the project's scale), pad 16 the chord latch (*(From RC6)* the inverse chord, mirrored "
           "downwards from the root); pads 13-16 green when on.",
           "**Rows 3-4** = the roots, the same notes as the Note view's keyboard: hold one and its chord sounds (up to 6 notes, with the "
           "pad's velocity).",
@@ -1791,7 +1791,7 @@ EXPLAIN["acordes"] = dict(
           "**Fila 1** = el tipo: mayor, menor, 7, m7, maj7, sus4, dim, aum; **Shift + pads 1-7**: sus2, 6, m6, add9, 9, 7sus4, quinta "
           "(amarillos con Shift, el elegido blanco).",
           "**Fila 2:** pads 9-12 la inversión (fundamental, 1.ª, 2.ª, 3.ª; azul), pad 13 voicing abierto, pad 14 la fundamental una octava "
-          "abajo, pad 15 diatónico (las terceras de la escala del proyecto), pad 16 el latch del acorde (*(solo Beta 5.56)* el acorde "
+          "abajo, pad 15 diatónico (las terceras de la escala del proyecto), pad 16 el latch del acorde (*(desde RC6)* el acorde "
           "inverso, reflejado hacia abajo desde la fundamental); los pads 13-16 en verde encendidos.",
           "**Filas 3-4** = las fundamentales, las mismas notas que el teclado de la vista Note: mantén una y suena su acorde (hasta 6 "
           "notas, con la velocity del pad).",
@@ -1844,7 +1844,7 @@ EXPLAIN["pareja-estereo"] = dict(
           "Se guarda con el proyecto (encendida, distancia, apertura y desviaciones).",
           "Todos los knobs de la pareja: [Vista de pista de un drum](#drum-pista)."]))
 
-# C19 The drums' extra lane (Beta 5.56 only)
+# C19 The drums' extra lane (from RC6)
 EXPLAIN["carril-extra"] = dict(
     en=E("Each drum gets one more automation lane, stored inside its pattern: from the factory it holds the chromatic pitch of the "
          "chromatic view's pads, and it can carry one of the drum's new knobs instead or switch to state locks (all 14 new knob values per "
@@ -1862,7 +1862,7 @@ EXPLAIN["carril-extra"] = dict(
           "There, **Shift + a yellow step** = its values on the knobs (yellow) and in the sound until you let go of Shift; **Shift + a "
           "step without automation** = a mark (red: the project's values come back on it); **Clear + a step** = its automation erased, the "
           "hit kept; in state locks, hold a step and tap another = a ramp."],
-         ["*(Beta 5.56 only)* The assignment (lane or state locks) is saved with the project, the values with the pattern; up to 80 states "
+         ["*(From RC6)* The assignment (lane or state locks) is saved with the project, the values with the pattern; up to 80 states "
           "per project. The lane travels with Duplicate, Nudge and Shift + Play.",
           "On the drums fixed velocity stays on Shift + Velocity (Velocity twice latches the automation view).",
           "*(since RC4.02)* With Record + Play, each chromatic view pad records a hit with its pitch on its own step (its micro step and "
@@ -1884,7 +1884,7 @@ EXPLAIN["carril-extra"] = dict(
           "Ahí, **Shift + un paso amarillo** = sus valores en los knobs (en amarillo) y en el sonido hasta soltar Shift; **Shift + un paso "
           "sin automatización** = una marca (rojo: ahí vuelven los valores del proyecto); **Clear + un paso** = borra su automatización y "
           "deja el golpe; en bloqueos de estado, mantén un paso y toca otro = una rampa."],
-         ["*(solo Beta 5.56)* La asignación (carril o bloqueos de estado) se guarda con el proyecto, los valores con el patrón; hasta 80 "
+         ["*(desde RC6)* La asignación (carril o bloqueos de estado) se guarda con el proyecto, los valores con el patrón; hasta 80 "
           "estados por proyecto. El carril viaja con Duplicate, Nudge y Shift + Play.",
           "En los drums la velocity fija queda en Shift + Velocity (Velocity dos veces fija la vista de automatización).",
           "*(desde RC4.02)* Con Record + Play, cada pad de la vista cromática graba un golpe con su tono en su propio paso (su micropaso y "
@@ -1904,7 +1904,7 @@ EXPLAIN["modo-muestra"] = dict(
           "Play notes from the Note view, the step-drummer or incoming MIDI: C3 (note 60) = as recorded, an octave up = twice as fast; "
           "every note restarts the sample, which plays to its end.",
           "With **Record + Play**, touching a sample records a note 60 on the playing step, with its flip.",
-          "*(since RC4)* **Stereo:** K7 of the OSC 1 page (WAVE; *(Beta 5.56 only)* K3) = the width: the chosen sample on the left, the "
+          "*(since RC4)* **Stereo:** K7 of the OSC 1 page (WAVE; *(From RC6)* K3) = the width: the chosen sample on the left, the "
           "second on the right (the next one at first); **Shift + the chosen sample** in the picker switches to picking the second."],
          ["The VCA stays open (the envelope does not close it; gain, velocity and LFO → level still work). *(since RC4)* In the poly voice "
           "mode up to 4 notes sound at once.",
@@ -1925,7 +1925,7 @@ EXPLAIN["modo-muestra"] = dict(
           "Toca notas desde la vista Note, el step-drummer o el MIDI de entrada: C3 (nota 60) = como se grabó, una octava arriba = el "
           "doble de rápido; cada nota vuelve a empezar el sample, que suena hasta el final.",
           "Con **Record + Play**, tocar un sample graba una nota 60 en el paso que suena, con su flip.",
-          "*(desde RC4)* **Estéreo:** el K7 de la página OSC 1 (WAVE; *(solo Beta 5.56)* K3) = la anchura: el sample elegido a la "
+          "*(desde RC4)* **Estéreo:** el K7 de la página OSC 1 (WAVE; *(desde RC6)* K3) = la anchura: el sample elegido a la "
           "izquierda y el segundo a la derecha (de entrada, el siguiente); **Shift + el sample elegido** en el selector pasa a elegir el "
           "segundo."],
          ["El VCA se queda abierto (la envolvente no lo cierra; la ganancia, la velocity y el LFO → nivel siguen). *(desde RC4)* Con el "
@@ -1978,7 +1978,7 @@ EXPLAIN["matriz-mod"] = dict(
           "Las modulaciones llegan al motor unas 100-250 veces por segundo, repartidas entre todo lo que se mueve en la pista.",
           "Detalle: [Matriz de modulación](#midi-matriz)."]))
 
-# C22 Jump sequencer of MIDI 1 / 2 (Beta 5.56 only)
+# C22 Jump sequencer of MIDI 1 / 2 (from RC6)
 EXPLAIN["saltos"] = dict(
     en=E("A MIDI track can stop sounding and move another track's pattern instead: each of its notes makes that track jump to the step the "
          "note stands for, on the very same step. A way to rearrange or stutter a drum loop or a phrase from a sequence of notes.",
@@ -1989,7 +1989,7 @@ EXPLAIN["saltos"] = dict(
           "Write or play the track's notes: in its Note view **pads 17-32 = steps 1-16** and **Octave ▲** = steps 17-32; in the expanded "
           "Note view the 32 pads = steps 1-32. Each note makes the target jump to that step.",
           "Stopped, a pad sounds that step of the target while you hold it, without jumping."],
-         ["*(Beta 5.56 only)* While pointing, the track plays no notes (no engine, no MIDI); pointing turns the engine off, and turning an "
+         ["*(From RC6)* While pointing, the track plays no notes (no engine, no MIDI); pointing turns the engine off, and turning an "
           "engine on stops pointing.",
           "A step's probability, 1 in N and random-mutate still apply; a track muted in the Mixer makes no jump. MIDI 1 and MIDI 2 can "
           "point at the same time.",
@@ -2005,7 +2005,7 @@ EXPLAIN["saltos"] = dict(
           "Escribe o toca las notas de la pista: en su vista Note **pads 17-32 = pasos 1-16** y **Octave ▲** = pasos 17-32; en la Note "
           "ampliada los 32 pads = pasos 1-32. Cada nota hace saltar al destino a ese paso.",
           "Parado, un pad hace sonar ese paso del destino mientras lo mantienes, sin saltar."],
-         ["*(solo Beta 5.56)* Mientras apunta, la pista no toca notas (ni motor ni MIDI); apuntar apaga el motor, y encender un motor deja "
+         ["*(desde RC6)* Mientras apunta, la pista no toca notas (ni motor ni MIDI); apuntar apaga el motor, y encender un motor deja "
           "de apuntar.",
           "Valen la probabilidad, el 1 de cada N y el random-mutate del paso; una pista silenciada en el Mixer no hace saltar. MIDI 1 y "
           "MIDI 2 pueden apuntar a la vez.",
@@ -2033,7 +2033,7 @@ EXPLAIN["fm4"] = dict(
           "*(since RC4)* In the poly voice mode up to 6 FM voices, shared by MIDI 1 and MIDI 2 (3 each with both in FM poly); *(Beta 5.56 "
           "only)* 6 each, computed apart from the rest of the sound. See [Own-synth voices](#midi-voces).",
           "Saved with the own-synth patches and with the project; no CC / NRPN.",
-          "*(Beta 5.56 only)* Replaced by the 8-operator FM: 4-operator patches load into it with the same sound. Detail: [4-operator "
+          "*(From RC6)* Replaced by the 8-operator FM: 4-operator patches load into it with the same sound. Detail: [4-operator "
           "FM](#midi-fm)."]),
     es=E("Un sinte FM de 4 operadores como variante del oscilador del sinte propio, con 16 algoritmos (clásicos, percusivos, campanas y "
          "cuerdas) para pianos eléctricos, bajos, campanas, golpes metálicos y percusión. Cada operador tiene una envolvente de ataque / "
@@ -2054,12 +2054,12 @@ EXPLAIN["fm4"] = dict(
           "1 marcan el brillo, así que la ADSR, el LFO, la matriz y los carriles mueven el timbre. La velocity y las notas agudas también "
           "lo cambian.",
           "*(desde RC4)* Con el modo de voz poly, hasta 6 voces FM repartidas entre MIDI 1 y MIDI 2 (3 cada una con las dos en FM poly); "
-          "*(solo Beta 5.56)* 6 cada una, calculadas aparte del resto del sonido. Ver [Voces del sinte propio](#midi-voces).",
+          "*(desde RC6)* 6 cada una, calculadas aparte del resto del sonido. Ver [Voces del sinte propio](#midi-voces).",
           "Se guarda con los patches del sinte propio y con el proyecto; no tiene CC / NRPN.",
-          "*(solo Beta 5.56)* Lo sustituye el FM de 8 operadores: los patches de 4 operadores se cargan en él con el mismo sonido. "
+          "*(desde RC6)* Lo sustituye el FM de 8 operadores: los patches de 4 operadores se cargan en él con el mismo sonido. "
           "Detalle: [FM de 4 operadores](#midi-fm)."]))
 
-# C24 8-operator FM (Beta 5.56 only)
+# C24 8-operator FM (from RC6)
 EXPLAIN["fm8"] = dict(
     en=E("In the beta the FM engine grows to up to 8 operators, each with a DX7-style envelope (4 rates and 4 levels), and 56 algorithms: "
          "the 4-operator FM's 16, the DX7's 32 and 8 with eight operators. 4-operator patches load with the same sound, DX7 voices can be "
@@ -2077,7 +2077,7 @@ EXPLAIN["fm8"] = dict(
           "dark gap = no interaction; the colour tells the ratio (green integer, teal x.5, orange inharmonic, red fixed; violet the "
           "feedback). Tap = pick, **Shift + operator** = silence it while the map shows, **hold one and tap another** = link or unlink "
           "them (an own algorithm)."],
-         ["*(Beta 5.56 only)* Only the algorithm's operators take DSP time: about 10 voices with 4 operators, 6-7 with 6, 5 with 8.",
+         ["*(From RC6)* Only the algorithm's operators take DSP time: about 10 voices with 4 operators, 6-7 with 6, 5 with 8.",
           "Saved with the own-synth patches (an extra slot of the same bank on the card, which grows up to 8 KB) and with the project; "
           "swapping or copying patches between packs takes the FM along. Components' «Send patches» / «Send pack» no longer erase them "
           "(not on the internal pack).",
@@ -2102,7 +2102,7 @@ EXPLAIN["fm8"] = dict(
           "(moduladora) a derecha (portadora), un hueco oscuro = no interactúan; el color dice el ratio (verde entero, verde azulado x,5, "
           "naranja inarmónico, rojo fijo; violeta el feedback). Toque = elegir, **Shift + operador** = callarlo mientras ves el mapa, "
           "**mantén uno y toca otro** = enlazarlos o desenlazarlos (un algoritmo propio)."],
-         ["*(solo Beta 5.56)* Solo los operadores del algoritmo gastan tiempo del DSP: unas 10 voces con 4 operadores, 6-7 con 6, 5 con 8.",
+         ["*(desde RC6)* Solo los operadores del algoritmo gastan tiempo del DSP: unas 10 voces con 4 operadores, 6-7 con 6, 5 con 8.",
           "Se guarda con los patches del sinte propio (una ranura extra del mismo banco de la tarjeta, que crece hasta 8 KB) y con el "
           "proyecto; intercambiar o copiar patches entre packs lleva el FM. «Send patches» / «Send pack» de Components ya no los borran "
           "(no en el pack interno).",
@@ -2111,7 +2111,7 @@ EXPLAIN["fm8"] = dict(
           "No tiene CC / NRPN. Voces del DX7: la app de la tarjeta convierte un .syx de 32 voces o de una en parches custom con este FM "
           "([App de la tarjeta y del aparato](#app-sd)). Detalle: [FM de 8 operadores](#midi-fm8)."]))
 
-# C25 Wavetable (Beta 5.56 only)
+# C25 Wavetable (from RC6)
 EXPLAIN["wavetable"] = dict(
     en=E("A wavetable engine for the own synth: the oscillator reads a table of up to 9 frames per patch and moves through it with a "
          "position knob, an LFO or the envelope, while both oscillators, FM / ring / sync, the filter, the VCA and polyphony work as "
@@ -2124,7 +2124,7 @@ EXPLAIN["wavetable"] = dict(
           "**Hold pad 8:** the pack's samples on pads 9-32 (**Octave ▼ / ▲** = page): a tap puts one cycle of that sample into the frame "
           "the position points at (it takes a moment).",
           "**Clear + pad 7** = that frame back to its table's. Every tap on a list sounds the tonic until you let go of the pad."],
-         ["*(Beta 5.56 only)* One table per patch, for both oscillators: saved with the own-synth patches and with the project; wavetable "
+         ["*(From RC6)* One table per patch, for both oscillators: saved with the own-synth patches and with the project; wavetable "
           "patches show sand in the patch list.",
           "Every frame has 18 band-limited versions, so high notes do not alias; with the warp away from the centre the ends sound a "
           "little duller.",
@@ -2143,7 +2143,7 @@ EXPLAIN["wavetable"] = dict(
           "**Mantén el pad 8:** los samples del pack en los pads 9-32 (**Octave ▼ / ▲** = página): un toque pone un ciclo de ese sample en "
           "el cuadro que señala la posición (tarda un momento).",
           "**Clear + pad 7** = ese cuadro vuelve al de su tabla. Cada toque en una lista suena la tónica hasta soltar el pad."],
-         ["*(solo Beta 5.56)* Una tabla por patch, para los dos osciladores: se guarda con los patches del sinte propio y con el proyecto; "
+         ["*(desde RC6)* Una tabla por patch, para los dos osciladores: se guarda con los patches del sinte propio y con el proyecto; "
           "los patches de wavetable se ven en arena en la lista de patches.",
           "Cada cuadro tiene 18 versiones de banda limitada, así que los agudos no hacen aliasing; con el warp lejos del centro, los "
           "extremos suenan algo más apagados.",
@@ -2236,7 +2236,7 @@ EXPLAIN["vca-vcf"] = dict(
     en=E("Every engine of the MIDI 1 / 2 own synth goes through the same shaping section: an amplifier (VCA) with an ADSR envelope and "
          "velocity, a filter (VCF) with seven types and an effect stage with seven types, all moved by the envelope and an LFO. With the "
          "**line input** engine it shapes an outside instrument plugged into the track's audio input, opened by the track's notes.",
-         ["Turn the engine on (MIDI 1 / 2 Preset view, **pad 27**) and open page 1, **VCA-VCF** (**pad 1**; *(Beta 5.56 only)* **pad 4**, "
+         ["Turn the engine on (MIDI 1 / 2 Preset view, **pad 27**) and open page 1, **VCA-VCF** (**pad 1**; *(From RC6)* **pad 4**, "
           "Filter / VCA).",
           "**K1** attack · **K2** release · **Shift + K1** sustain · **Shift + K2** decay.",
           "**K3 / K4** envelope → level / → filter · **Shift + K3 / K4** LFO → level / → filter.",
@@ -2251,7 +2251,7 @@ EXPLAIN["vca-vcf"] = dict(
           "row.",
           "Type knobs: colour = the type, brightness = the position inside it. **Clear + the page's pad** *(since RC2)* = the page back to "
           "its initial values.",
-          "*(Beta 5.56 only)* The factory order is filter → VCA → effect (pad 29 on = VCA → effect → filter); a project or patch saved "
+          "*(From RC6)* The factory order is filter → VCA → effect (pad 29 on = VCA → effect → filter); a project or patch saved "
           "before keeps its pad, so its order swaps.",
           "*(since RC2.02)* With no shape saved, the LFO is a triangle; the LFO also moves pitch, shape and morph from page 2. [Knob pages "
           "of the MIDI 1 / 2 engine](#midi-knobs)"]),
@@ -2259,7 +2259,7 @@ EXPLAIN["vca-vcf"] = dict(
          "velocity, un filtro (VCF) de siete tipos y una etapa de efecto de siete tipos, movidos por la envolvente y un LFO. Con el motor "
          "**entrada de línea** procesa un instrumento externo conectado a la entrada de audio de la pista, abierto por las notas de la "
          "pista.",
-         ["Enciende el motor (vista Preset de MIDI 1 / 2, **pad 27**) y abre la página 1, **VCA-VCF** (**pad 1**; *(solo Beta 5.56)* **pad "
+         ["Enciende el motor (vista Preset de MIDI 1 / 2, **pad 27**) y abre la página 1, **VCA-VCF** (**pad 1**; *(desde RC6)* **pad "
           "4**, Filtro / VCA).",
           "**K1** ataque · **K2** release · **Shift + K1** sustain · **Shift + K2** decay.",
           "**K3 / K4** envolvente → nivel / → filtro · **Shift + K3 / K4** LFO → nivel / → filtro.",
@@ -2273,7 +2273,7 @@ EXPLAIN["vca-vcf"] = dict(
          ["Los valores por defecto dejan pasar la entrada limpia; el filtro sigue la nota y los tipos de 24 dB son dos etapas seguidas.",
           "Knobs de tipo: color = el tipo, brillo = la posición dentro de él. **Clear + el pad de la página** *(desde RC2)* = la página a "
           "sus valores iniciales.",
-          "*(solo Beta 5.56)* El orden de fábrica es filtro → VCA → efecto (pad 29 encendido = VCA → efecto → filtro); un proyecto o patch "
+          "*(desde RC6)* El orden de fábrica es filtro → VCA → efecto (pad 29 encendido = VCA → efecto → filtro); un proyecto o patch "
           "guardado antes conserva el pad, así que su orden se invierte.",
           "*(desde RC2.02)* Sin forma guardada, el LFO es un triángulo; el LFO también mueve tono, forma y morph desde la página 2. "
           "[Páginas de knobs del motor de MIDI 1 / 2](#midi-knobs)"]))
@@ -2285,8 +2285,8 @@ EXPLAIN["osciladores"] = dict(
          "second oscillator that modulates the first with FM, ring, sync or bitwise modes. With two oscillators, two notes at once go one "
          "to each oscillator (paraphony).",
          ["MIDI 1 / 2 Preset view: tap **pad 27** and pick the **oscillator** (green) on the engine row; page 2 (**pad 2**) = OSC 1.",
-          "**K7 WAVE** = the morph: 0 sine, 42 triangle, 84 saw, 126 square (*(Beta 5.56 only)* K3). **K1 TUNE**, **Shift + K1** FINE.",
-          "**K2 SHAPE** (*(Beta 5.56 only)* K4): on the sine and the triangle, right of the centre = **wavefold** (more harmonics); on the "
+          "**K7 WAVE** = the morph: 0 sine, 42 triangle, 84 saw, 126 square (*(From RC6)* K3). **K1 TUNE**, **Shift + K1** FINE.",
+          "**K2 SHAPE** (*(From RC6)* K4): on the sine and the triangle, right of the centre = **wavefold** (more harmonics); on the "
           "triangle, left = exponential ramps *(since RC4)*; on the saw, from a plain saw fully left to a 7-saw **supersaw** fully right "
           "*(since RC4)*; on the square, the pulse width, 3 % to 97 %.",
           "Envelope and LFO move pitch, shape and morph: **K3** env → pitch, **K4** env → shape, **K5** LFO → pitch, **K6** LFO → shape, "
@@ -2301,7 +2301,7 @@ EXPLAIN["osciladores"] = dict(
           "*(since RC2)* With one oscillator the last note has priority; releasing it brings the previous one back. *(since RC4)* The "
           "oscillator also plays in poly (up to 4 voices; the mode of a project that never chose another) and in the unison modes: voice "
           "mode, pad 32.",
-          "*(Beta 5.56 only)* Page 2 is rearranged (K1 TUNE, K2 FINE, K3 WAVE, K4 SHAPE; K5 / K6 / K8 = LFO / envelope → FM, ring, mix); "
+          "*(From RC6)* Page 2 is rearranged (K1 TUNE, K2 FINE, K3 WAVE, K4 SHAPE; K5 / K6 / K8 = LFO / envelope → FM, ring, mix); "
           "page 3 gives K1 = OSC 2's ratio (¼ … 31), K2 detune, K5 FM with a centre (right OSC 2 → OSC 1, left the other way), K7 classic "
           "sync + bitwise; with one oscillator, a sub-oscillator and noise; a 4-sample BLEP.",
           "[Knob pages of the MIDI 1 / 2 engine](#midi-knobs)"]),
@@ -2311,8 +2311,8 @@ EXPLAIN["osciladores"] = dict(
          "notas a la vez van una a cada oscilador (parafonía).",
          ["Vista Preset de MIDI 1 / 2: toca el **pad 27** y elige el **oscilador** (verde) en la fila de motores; la página 2 (**pad 2**) "
           "= OSC 1.",
-          "**K7 WAVE** = el morph: 0 seno, 42 triángulo, 84 sierra, 126 cuadrada (*(solo Beta 5.56)* K3). **K1 TUNE**, **Shift + K1** FINE.",
-          "**K2 SHAPE** (*(solo Beta 5.56)* K4): en el seno y el triángulo, a la derecha del centro = **wavefold** (más armónicos); en el "
+          "**K7 WAVE** = el morph: 0 seno, 42 triángulo, 84 sierra, 126 cuadrada (*(desde RC6)* K3). **K1 TUNE**, **Shift + K1** FINE.",
+          "**K2 SHAPE** (*(desde RC6)* K4): en el seno y el triángulo, a la derecha del centro = **wavefold** (más armónicos); en el "
           "triángulo, a la izquierda = rampas exponenciales *(desde RC4)*; en la sierra, de una sierra normal a la izquierda del todo a "
           "una **supersaw** de 7 sierras a la derecha del todo *(desde RC4)*; en la cuadrada, el ancho del pulso, del 3 % al 97 %.",
           "La envolvente y el LFO mueven tono, forma y morph: **K3** env → tono, **K4** env → forma, **K5** LFO → tono, **K6** LFO → "
@@ -2327,7 +2327,7 @@ EXPLAIN["osciladores"] = dict(
           "nota en las notas agudas), y el wavefold limita su amplificación en las notas agudas.",
           "*(desde RC2)* Con un oscilador la última nota manda; al soltarla vuelve la anterior. *(desde RC4)* El oscilador también toca en "
           "poly (hasta 4 voces; el modo de un proyecto que nunca eligió otro) y en los modos unísono: modo de voz, pad 32.",
-          "*(solo Beta 5.56)* La página 2 cambia (K1 TUNE, K2 FINE, K3 WAVE, K4 SHAPE; K5 / K6 / K8 = LFO / envolvente → FM, ring, mix); "
+          "*(desde RC6)* La página 2 cambia (K1 TUNE, K2 FINE, K3 WAVE, K4 SHAPE; K5 / K6 / K8 = LFO / envolvente → FM, ring, mix); "
           "la página 3 da K1 = ratio de OSC 2 (¼ … 31), K2 detune, K5 FM con centro (derecha OSC 2 → OSC 1, izquierda al revés), K7 sync "
           "clásico + bitwise; con un oscilador, sub-oscilador y ruido; BLEP de 4 muestras.",
           "[Páginas de knobs del motor de MIDI 1 / 2](#midi-knobs)"]))
@@ -2338,7 +2338,7 @@ EXPLAIN["va-drum"] = dict(
          "own decaying pitch and filter envelopes and a dose of white noise, instead of a held sound. The page-1 knobs keep their places, "
          "but some take a percussive job.",
          ["MIDI 1 / 2 Preset view: tap **pad 27** and pick **VA-drum** (orange) on the engine row.",
-          "On the VCA-VCF page (pad 1; *(Beta 5.56 only)* pad 4): **Attack** (K1) and **Decay** (Shift + K2) = the one-shot VCA's attack "
+          "On the VCA-VCF page (pad 1; *(From RC6)* pad 4): **Attack** (K1) and **Decay** (Shift + K2) = the one-shot VCA's attack "
           "and decay; **Sustain** (Shift + K1) = the decay of the **pitch** envelope; **Release** (K2) = the decay of the **filter** "
           "envelope.",
           "**LFO speed** (K7) = the **white noise** level; each **LFO → …** knob sends a random value to its destination instead of the "
@@ -2354,7 +2354,7 @@ EXPLAIN["va-drum"] = dict(
          "disparo con sus propias envolventes de tono y de filtro que caen y una dosis de ruido blanco, en lugar de un sonido sostenido. "
          "Los knobs de la página 1 siguen en su sitio, pero algunos pasan a tener una función percusiva.",
          ["Vista Preset de MIDI 1 / 2: toca el **pad 27** y elige **VA-drum** (naranja) en la fila de motores.",
-          "En la página VCA-VCF (pad 1; *(solo Beta 5.56)* pad 4): **Ataque** (K1) y **Decay** (Shift + K2) = ataque y decay del VCA de un "
+          "En la página VCA-VCF (pad 1; *(desde RC6)* pad 4): **Ataque** (K1) y **Decay** (Shift + K2) = ataque y decay del VCA de un "
           "disparo; **Sustain** (Shift + K1) = el decay de la envolvente de **tono**; **Release** (K2) = el decay de la envolvente de "
           "**filtro**.",
           "**Velocidad del LFO** (K7) = el nivel de **ruido blanco**; cada knob **LFO → …** manda un valor aleatorio a su destino en lugar "
@@ -2501,7 +2501,7 @@ EXPLAIN["entradas"] = dict(
           "is that input.",
           "The MIDI tracks' **line input** engine (pad 27, amber) runs the track's audio input (line 1 on MIDI 1, line 2 on MIDI 2) "
           "through the VCA-VCF, opened by the track's notes.",
-          "The synths' noise source is saved with the project. *(Beta 5.56 only)* Advanced Setup **K3** raises the external inputs' gain "
+          "The synths' noise source is saved with the project. *(From RC6)* Advanced Setup **K3** raises the external inputs' gain "
           "up to +24 dB (also what reaches the own synth and the granular).",
           "[Synth source view](#synth-fuente) · [Setup view](#setup)"]),
     es=E("Dos formas de meter audio externo o de los efectos en el sonido del mod. Synth 1 / 2 pueden usar la entrada de audio 1 o 2 "
@@ -2519,7 +2519,7 @@ EXPLAIN["entradas"] = dict(
           "cuya fuente es esa entrada.",
           "El motor **entrada de línea** de las pistas MIDI (pad 27, ámbar) pasa la entrada de audio de la pista (línea 1 en MIDI 1, línea "
           "2 en MIDI 2) por el VCA-VCF, abierto por las notas de la pista.",
-          "La fuente del ruido de los sintes se guarda con el proyecto. *(solo Beta 5.56)* **K3** de Advanced Setup sube la ganancia de "
+          "La fuente del ruido de los sintes se guarda con el proyecto. *(desde RC6)* **K3** de Advanced Setup sube la ganancia de "
           "las entradas externas hasta +24 dB (también lo que llega al sinte propio y al granular).",
           "[Vista de la fuente del sinte](#synth-fuente) · [Vista Setup](#setup)"]))
 
@@ -2628,7 +2628,7 @@ EXPLAIN["instalar"] = dict(
          ["The **«S»** build is the RC with everything the mod would write or delete on the card or in the internal memory refused (Save "
           "turns red): saving the capture with the project, swaps and copies between packs, own-synth patches, saving the synth patch, "
           "copying projects and deleting packs. The original's saves work.",
-          "The **RC** has everything marked «since RCx» in the docs; the **beta** adds what is marked «Beta 5.56 only».",
+          "The **RC** has everything marked «since RCx» in the docs; the **beta** adds what is marked «from RC6».",
           "Installing restarts the device: what was not saved is lost; projects, packs and settings stay. Projects and packs saved with "
           "the mod also open on the official firmware, which ignores the mod's data.",
           "The **card and device app** organises the card and the device from a computer: open it "
@@ -2650,7 +2650,7 @@ EXPLAIN["instalar"] = dict(
          ["La versión **«S»** es la RC con todo lo que el mod escribiría o borraría en la tarjeta o en la memoria interna rechazado (Save "
           "se pone rojo): guardar la captura con el proyecto, intercambios y copias entre packs, los patches del sinte propio, guardar el "
           "patch del sinte, copiar proyectos y borrar packs. Los guardados del original funcionan.",
-          "La **RC** tiene todo lo marcado «desde RCx» en la documentación; la **beta** añade lo marcado «solo Beta 5.56».",
+          "La **RC** tiene todo lo marcado «desde RCx» en la documentación; la **beta** añade lo marcado «desde RC6».",
           "Instalar reinicia el aparato: lo que no se guardó se pierde; proyectos, packs y ajustes se quedan. Los proyectos y packs "
           "guardados con el mod también se abren en el firmware oficial, que no lee los datos del mod.",
           "La **app de la tarjeta y del aparato** organiza la tarjeta y el aparato desde el ordenador: ábrela "
@@ -2678,7 +2678,7 @@ EXPLAIN["tablas-midi"] = dict(
           "distortion type: 0 stock, 1 soft, 2 hard, 3 fold; bitcrush 0-15; start and cut 0-120.",
           "In the granular engine, page 2's numbers mean other things (TUNE = pitch, FINE = size, WAVE = position…). The drums' stock "
           "knobs and the device's own parameters keep the numbers of Novation's Programmer's Reference Guide.",
-          "*(Beta 5.56 only)* The page and knob of several engine numbers change, and TUNE 2 (CC 37) becomes OSC 2's ratio, ¼ … 31.",
+          "*(From RC6)* The page and knob of several engine numbers change, and TUNE 2 (CC 37) becomes OSC 2's ratio, ¼ … 31.",
           "The full table, with the page and knob of every number: [MIDI: own behaviours, new CCs and NRPNs](#midi)."]),
     es=E("La referencia de los números MIDI que añade el mod, para mapear un controlador externo o un DAW a los parámetros nuevos: el "
          "motor de las pistas MIDI por el canal de la pista (los CC de stock donde encajan, NRPN MSB 4 para el resto), los knobs nuevos de "
@@ -2699,7 +2699,7 @@ EXPLAIN["tablas-midi"] = dict(
           "En el motor granular, los números de la página 2 significan otras cosas (TUNE = tono, FINE = tamaño, WAVE = posición…). Los "
           "knobs de stock de los drums y los parámetros propios del aparato siguen con los números de la Programmer's Reference Guide de "
           "Novation.",
-          "*(solo Beta 5.56)* Cambian la página y el knob de varios números del motor, y TUNE 2 (CC 37) pasa a ser el ratio de OSC 2, ¼ … "
+          "*(desde RC6)* Cambian la página y el knob de varios números del motor, y TUNE 2 (CC 37) pasa a ser el ratio de OSC 2, ¼ … "
           "31.",
           "La tabla completa, con la página y el knob de cada número: [MIDI: comportamientos propios, CC y NRPN nuevos](#midi)."]))
 

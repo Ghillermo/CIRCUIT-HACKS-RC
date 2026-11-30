@@ -21,13 +21,13 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 ### Setup view
 
-*How to get there:* Open it as on the original. MIDI channels and device options as always, plus:
+*How to get there:* Open it as on the original. MIDI channels and device options as always (*(from RC6)* no Easy Start: since Alpha 7.22 the device is always USB MIDI and its pad does nothing, dark), plus:
 
 - **Shared channels (internal loopback)** — a MIDI track plays a synth or the drums of the unit itself.
 - **Returns through strips 3 / 4** — the reverb and the delay as mixer channels.
 - **Program Change channels** *(since RC2)* — listens to and sends program changes on channels of their own.
 - **Record the internal routings** *(since RC2)* — what the MIDI track plays on a synth is recorded into it too.
-- **Knob hold** *(Beta 5.64 only)* — a knob you are turning keeps doing what it did when you change view or press Shift, until you leave it still for a second.
+- **Knob hold** *(from RC6)* — a knob you are turning keeps doing what it did when you change view or press Shift, until you leave it still for a second.
 
 → [Full details in the guide](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#setup)
 
@@ -149,12 +149,16 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *[Step by step: Edit the macro knobs' destinations (since RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#edit-the-macro-knobs-destinations-since-rc2)*
 
+<img src="img/anim-macro-ranuras-en.svg" width="640" alt="Step by step: Put a synth parameter on a macro (since RC6)">
+
+*[Step by step: Put a synth parameter on a macro (since RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#put-a-synth-parameter-on-a-macro-since-rc6)*
+
 ### Synth 1 / 2 Preset view
 
 *How to get there:* Press **Preset** with Synth 1 / 2 selected. The pads pick a patch as always (4 pages, the pack's 128 patches).
 
-- **Patches by category** *(Beta 5.64 only)* — each patch in the colour of its Components category; the category is picked when saving.
-- **Patch morph** *(Beta 5.64 only)* — hold several patches and move between them with a knob, LFOs and an envelope.
+- **Patches by category** *(from RC6)* — each patch in the colour of its Components category; the category is picked when saving.
+- **Patch morph** *(from RC6)* — hold several patches and move between them with a knob, LFOs and an envelope.
 - **Save the patch** *(since RC2)* — stores the sound as you left it into the pack (the original only saves patches from Components).
 - **Swap and copy** — reorder the pack's patches or take one to another pack.
 
@@ -164,11 +168,11 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *Synth 1's Preset view (since RC4.10 the original's colours: the patches in the track colour, the chosen one white): Clear + pad, then Clear + the same pad within 5 s = save the patch as it sounds into that slot (it blinks white while asking; since RC2); Duplicate + pad A + pad B = swap two patches; Duplicate + A, another pack, Duplicate + B = copy A there. Not in the internal memory's pack.*
 
-<img src="img/view-synth-preset-2-en.svg" width="640" alt="Synth 1 / 2 Preset view: Patch categories (Beta 5.56 only)">
+<img src="img/view-synth-preset-2-en.svg" width="640" alt="Synth 1 / 2 Preset view: Patch categories">
 
 *Beta 5.56 only: each patch in the colour of its Components category (here one of each; pad 1 = None, the track colour; pad 16 = an empty slot, dim white; the chosen one white). While a save asks (Clear + pad), K1 picks the category to save, in its colour.*
 
-<img src="img/view-synth-preset-3-en.svg" width="640" alt="Synth 1 / 2 Preset view: Morph (Beta 5.56 only)">
+<img src="img/view-synth-preset-3-en.svg" width="640" alt="Synth 1 / 2 Preset view: Morph">
 
 *Beta 5.56 only: the morph view (hold two to four patches for 0.4 s): K1 = the position along the chain (red, yellow, green, blue = patches 1-4); K2 = square LFO, K3 = both LFOs' rate, K4 = random-step LFO; K5 / K6 = the slow morph's destination / length; K7 / K8 = envelope amount / time. Pads 1 / 8 = the envelope (held = sustained); pad 32 (red) = out; Preset = the patches; Clear + knob = 0.*
 
@@ -184,9 +188,9 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *[Step by step: Copy a Synth 1 / 2 patch to another pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#copy-a-synth-1--2-patch-to-another-pack)*
 
-<img src="img/anim-morph-en.svg" width="640" alt="Step by step: Morph between patches (Beta 5.56 only)">
+<img src="img/anim-morph-en.svg" width="640" alt="Step by step: Morph between patches (since RC6)">
 
-*[Step by step: Morph between patches (Beta 5.56 only)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#morph-between-patches-beta-556-only)*
+*[Step by step: Morph between patches (since RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#morph-between-patches-since-rc6)*
 
 ## MIDI tracks (MIDI 1 / 2)
 
@@ -199,7 +203,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 - **Own-synth patches** *(since RC2)* — 64 sounds a pack for those engines, one touch away.
 - **Mod matrix** *(since RC2.02)* — eight sources (velocity, note, random, LFO 2, envelope 2, a drum hit, the pattern position, stepped random) that move any parameter of the engine.
 - **Patch flip** — every note sends a program change: the outside gear changes sound step by step.
-- **Jump sequencer** *(Beta 5.64 only)* — the track's notes make another track's pattern jump to the step they indicate.
+- **Jump sequencer** *(from RC6)* — the track's notes make another track's pattern jump to the step they indicate.
 - **CC editor** — changes which CC each knob of the template sends, without Components.
 
 → [Full details in the guide](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#midi-preset)
@@ -208,7 +212,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *MIDI 1's Preset view with the oscillator engine, in the RCs: pads 1-5 = the engine's knob pages (1 VCA-VCF, 2 OSC 1, 3 OSC 2, 4 sequenceable knobs — Shift + 4 non-sequenceable —, 5 modulation; held ½ s = only while held), 6 = the mod matrix; 9-24 = own-synth patches (dim peach = saved, bright = the last used, violet = empty; Octave = 8 pages; a tap loads, Clear + pad twice saves); 26 = patch flip; 27 = the engine (a tap opens the engine row); 28 = one / two oscillators; 29 = chain order; 30 = step-drummer; 32 = voice mode. Pad 31 lights with the VA-drum (velocity → its envelopes).*
 
-<img src="img/view-midi-preset-2-en.svg" width="640" alt="MIDI 1 / 2 Preset view: MIDI 1 Preset (Beta 5.56 only)">
+<img src="img/view-midi-preset-2-en.svg" width="640" alt="MIDI 1 / 2 Preset view: MIDI 1 Preset">
 
 *Beta 5.56 only, the same view: pad 1 = sequenceable knobs (Shift + 1 = non-sequenceable) and pad 4 = filter / VCA swap places; the patches show their engine's colour (empty = dim white; Duplicate + an empty slot saves there); pad 3 lights with two oscillators; pad 26 opens the flip view; with «no voice» pad 31 = the FX sequencer; filter → VCA → FX is the default order (pad 29).*
 
@@ -216,7 +220,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *The engine row in the RCs (since RC4; a tap on pad 27): pads 17-24 = off, line input, oscillator, VA-drum, granular, sample, FX sequencer and FM, the current one bright; a tap picks one, pad 27 again closes the row (meanwhile pads 9-24 load no patches). Shift + pad 27 steps to the next engine.*
 
-<img src="img/view-midi-preset-4-en.svg" width="640" alt="MIDI 1 / 2 Preset view: Engine row (Beta 5.56 only)">
+<img src="img/view-midi-preset-4-en.svg" width="640" alt="MIDI 1 / 2 Preset view: Engine row">
 
 *Beta 5.56 only, the engine row: no voice, VCA / VCF / FX only (the line input), oscillator, VA-drum, wavetable (sand), sample, granular and FM; the FX sequencer is pad 31 once «no voice» is chosen (dim blue; a tap turns it on).*
 
@@ -224,7 +228,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *Voice modes (since RC4; a tap on pad 32 with the engine on): pads 17-24 = retrigger, legato, glide, uni retrig, uni legato, uni glide, uni always-glide and poly (modes with the same name share a colour; the current one bright); K1 = the glide's time (teal), K2 = the unison's detune (blue). Saved with the patch and the project.*
 
-<img src="img/view-midi-preset-6-en.svg" width="640" alt="MIDI 1 / 2 Preset view: Flip view (Beta 5.56 only)">
+<img src="img/view-midi-preset-6-en.svg" width="640" alt="MIDI 1 / 2 Preset view: Flip view">
 
 *Beta 5.56 only: the flip view (pad 26, white while open), MIDI 1 pointing at Drum 1: row 3 = the mode, pad 17 patch flip (PGM seq) or pad 18 step flip (in the target's colour; the one on bright, a tap on it turns it off); row 2 = the eight tracks in their colours, the target bright, the track itself dark. While pointing, each note of the track makes Drum 1 jump to the note's step, and the engine is off (pad 27 grey; pads 1-8 = the stock templates).*
 
@@ -278,11 +282,11 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *Page 2, OSC 1 (oscillator and VA-drum), in the RCs: K1 TUNE, K2 SHAPE, K3 / K4 envelope → pitch / → shape, K5 / K6 LFO → pitch / → shape, K7 WAVE (the morph sine → triangle → saw → square; since RC4 in the sample mode, the stereo width), K8 LFO → morph. With Shift: K1 FINE, K2 MIX OSC 1 ↔ OSC 2, K3 BITSYNC, K8 envelope → morph.*
 
-<img src="img/view-midi-knobs-4-en.svg" width="640" alt="Knob pages of the MIDI 1 / 2 engine: OSC 1 (Beta 5.56 only)">
+<img src="img/view-midi-knobs-4-en.svg" width="640" alt="Knob pages of the MIDI 1 / 2 engine: OSC 1">
 
 *Beta 5.56 only, page 2 with the oscillator, the VA-drum and the wavetable: K1 TUNE, K2 FINE, K3 WAVE (the wavetable's position; the sample mode's stereo width), K4 SHAPE (the wavetable's warp), K5 / K6 / K8 = LFO → FM / → ring / → mix (centre = none), K7 LFO → morph. With a single oscillator K5 = the sub-oscillator's level, K6 = the noise level, K8 = LFO → sub.*
 
-<img src="img/view-midi-knobs-5-en.svg" width="640" alt="Knob pages of the MIDI 1 / 2 engine: OSC 1 + Shift (Beta 5.56 only)">
+<img src="img/view-midi-knobs-5-en.svg" width="640" alt="Knob pages of the MIDI 1 / 2 engine: OSC 1 + Shift">
 
 *Beta 5.56 only, page 2 with Shift: K1 / K2 envelope / LFO → pitch, K3 envelope → morph, K4 envelope → shape, K5 / K6 / K8 envelope → FM / → ring / → mix, K7 LFO → shape. With a single oscillator: Shift + K5 / K6 = envelope → sub / → noise, Shift + K8 = LFO → noise.*
 
@@ -298,7 +302,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *Page 3, OSC 2, in the RCs (since RC2 the eight values without Shift): K1 TUNE 2, K2 SHAPE 2, K3 MIX OSC 1 ↔ OSC 2, K4 FM, K5 FINE 2, K6 BITSYNC (sync and the bitwise modes), K7 WAVE 2, K8 RING.*
 
-<img src="img/view-midi-knobs-9-en.svg" width="640" alt="Knob pages of the MIDI 1 / 2 engine: OSC 2 (Beta 5.56 only)">
+<img src="img/view-midi-knobs-9-en.svg" width="640" alt="Knob pages of the MIDI 1 / 2 engine: OSC 2">
 
 *Beta 5.56 only, page 3 with the oscillator, the VA-drum and the wavetable: K1 = OSC 2's ratio to its note (centre = 1), K2 detune (±50 cents), K3 WAVE 2, K4 SHAPE 2, K5 FM (centre = none; right OSC 2 → OSC 1, left the other way), K6 RING, K7 sync + bitwise, K8 MIX OSC 1 ↔ OSC 2.*
 
@@ -372,31 +376,31 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 ### 8-operator FM
 
-*How to get there:* *(Beta 5.64 only)* MIDI 1 / 2: Preset view, a tap on **pad 27** and **pad 24** of the engine row (violet); close the row (pad 27) and **pad 7** opens its page.
+*How to get there:* *(from RC6)* MIDI 1 / 2: Preset view, a tap on **pad 27** and **pad 24** of the engine row (violet); close the row (pad 27) and **pad 7** opens its page.
 
 → [Full details in the guide](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#midi-fm8)
 
-<img src="img/view-midi-fm8-1-en.svg" width="640" alt="8-operator FM: 8-op FM (Beta 5.56 only)">
+<img src="img/view-midi-fm8-1-en.svg" width="640" alt="8-operator FM: 8-op FM">
 
 *Beta 5.56 only: the 8-operator FM page (pad 7 with the engine row closed): pads 9-16 = operators 1-8 (carriers green, modulators light blue, the picked one bright; here the four-operator stack), pad 3 = the pitch envelope, pads 17-24 = the engine row; K1 ratio, K2 fine, K3 output level, K4 velocity sensitivity, K5-K8 the envelope's rates R1-R4. Pad 7 = the algorithm map, Shift + pad 7 held = the 56 algorithms, pad 8 held = the instruments.*
 
-<img src="img/view-midi-fm8-2-en.svg" width="640" alt="8-operator FM: 8-op FM + Shift (Beta 5.56 only)">
+<img src="img/view-midi-fm8-2-en.svg" width="640" alt="8-operator FM: 8-op FM + Shift">
 
 *Beta 5.56 only, the FM page with Shift: K1 = the algorithm (56, for the whole engine; the pads show them for 1.5 s), K2 = feedback, K3 = rate scaling (higher notes faster), K4 = level scaling (centre = none), K5-K8 = the envelope's levels L1-L4. The envelope rises at R1 to L1, R2 to L2, R3 to L3, stays at L3 while the note is held and on release goes at R4 to L4.*
 
-<img src="img/view-midi-fm8-3-en.svg" width="640" alt="8-operator FM: Pitch envelope (Beta 5.56 only)">
+<img src="img/view-midi-fm8-3-en.svg" width="640" alt="8-operator FM: Pitch envelope">
 
 *Beta 5.56 only, the pitch envelope (pad 3, violet, bright while edited — like a ninth operator): K1 transpose (24 = none), K3 noise, K4 the noise's operator, K5-K8 rates R1-R4; with Shift K1 / K2 = algorithm / feedback and K5-K8 = levels L1-L4 (50 = no shift).*
 
-<img src="img/view-midi-fm8-4-en.svg" width="640" alt="8-operator FM: Algorithm map (Beta 5.56 only)">
+<img src="img/view-midi-fm8-4-en.svg" width="640" alt="8-operator FM: Algorithm map">
 
 *Beta 5.56 only: the algorithm map (a tap on pad 7), here of the Tubular Bell instrument (the DX7's algorithm 5): each row reads left to right — a wave modulates the one on its right and the last on the right is a carrier, the one you hear; a dark gap = no interaction. Colour = the ratio (green whole, teal x.5, orange other, red fixed), violet = the feedback operator; dim = level under half. A tap picks an operator, Shift + operator mutes it, one held + a tap on another = link or unlink them (an own algorithm).*
 
-<img src="img/view-midi-fm8-5-en.svg" width="640" alt="8-operator FM: Instruments 1 (Beta 5.56 only)">
+<img src="img/view-midi-fm8-5-en.svg" width="640" alt="8-operator FM: Instruments 1">
 
 *Beta 5.56 only, pad 8 held: 24 instruments in their type's colour (keys orange, basses blue, leads and brass red, pads and strings green, plucks yellow, percussion white, bells and fx violet), the loaded one bright; press one = loaded, and it sounds. Loading one also sets page 4 and Shift + pad 4 to the knobs that suit its family.*
 
-<img src="img/view-midi-fm8-6-en.svg" width="640" alt="8-operator FM: Instruments 2 (Beta 5.56 only)">
+<img src="img/view-midi-fm8-6-en.svg" width="640" alt="8-operator FM: Instruments 2">
 
 *Beta 5.56 only, pad 8 held + Octave ▼ = the second page: pianos orange, strings green (Pizzicato yellow), winds teal and four long sounds; Octave ▲ goes back.*
 
@@ -528,7 +532,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *Mode 2 in the RCs (pad 25 of Pattern Settings): row 3 = dynamics (since RC2, green: random micro-step and velocity changes in 8 levels), row 4 = random-mutate (since RC2, peach: the chance that the step's notes jump an octave or to another note of the scale). With Record and this view on screen, what sounds is written into the pattern. On the drums, row 4's pads 25-28 mutate the sample.*
 
-<img src="img/view-probabilidad-3-en.svg" width="640" alt="Probability view (note tracks and drums): Mode 2 (Beta) (Beta 5.56 only)">
+<img src="img/view-probabilidad-3-en.svg" width="640" alt="Probability view (note tracks and drums): Mode 2 (Beta)">
 
 *Beta 5.56 only, mode 2: one set of pads per step — 17 no note change (white), 18-20 another note of the scale (×1, ×2, ×4; peach), 21 / 22 an octave up (low / high; sand), 23 / 24 an octave up or down (sand), 25 no dynamics (white), 26 ghost, 27 accent staccato, 28 length (green), 32 micro steps (teal). Octave ▼ / ▲ = the track's factor (×0, ×1, ×2, ×4, ×8), which multiplies every chance. On the drums: another sample instead of another note.*
 
@@ -565,7 +569,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *Stereo pair (since RC4; hold Drum 1 and press Drum 2, the same to undo): Drum 1 plays the left side and drives both — knobs, pattern, level, sends; Drum 2 plays the next sample on the right and its knobs become deviations: K1 detune (±100 cents), K2 stereo width (white), K3 decay, K4 envelope → cutoff, K5 filter / EQ, K6 resonance, K7 LFO amount. Drum 2's button pulses in Drum 1's colour; saved with the project.*
 
-<img src="img/view-drum-pista-4-en.svg" width="640" alt="Drum track view (knobs): Automation (Beta 5.56 only)">
+<img src="img/view-drum-pista-4-en.svg" width="640" alt="Drum track view (knobs): Automation">
 
 *Beta 5.56 only: the drum's automation view (its Velocity view with Shift held, or Velocity again to latch it): steps with automation yellow, ramp steps dim yellow, marked steps red, the others their colour. Shift + a yellow step = its values on the knobs until Shift is let go; Shift + another step = mark it (there the pitch, decay, distortion and EQ go back to the project's values); Clear + a step = erase its automation, keeping the hit.*
 
@@ -703,7 +707,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 *How to get there:* The **Patterns** button. Columns = tracks, rows = patterns. With the **chain mode** *(since RC2)*, each pattern can carry a rule «play n times, jump to B; next time, to C».
 
 - **Pattern chains** *(since RC2)* — a pattern plays n times and jumps to another, and the next time to a third: A A A B structures without chaining by hand.
-- **Pattern mutate** *(Beta 5.64 only)* — Shift + Duplicate: each track plays its patterns in another order, and the scene brings the same list back.
+- **Pattern mutate** *(from RC6)* — Shift + Duplicate: each track plays its patterns in another order, and the scene brings the same list back.
 
 → [Full details in the guide](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#patterns)
 
@@ -711,7 +715,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 
 *Patterns view (columns = tracks, rows = patterns) in chain mode (since RC2; Shift + Octave ▲, Octave ▲ green; Shift + Octave ▼ = off): in Synth 1's column, A (yellow) plays n times (A again = one more, up to 8; the knob LEDs count them), then jumps to B (green), the next time to C (red): A A A B A A A C. Clear + pattern removes the rule. The mode is saved with the project and each scene. Beta 5.56 only: Shift + a Duplicate tap = pattern mutate.*
 
-<img src="img/view-patterns-2-en.svg" width="640" alt="Patterns view and pattern chains: Mutate settings (Beta 5.56 only)">
+<img src="img/view-patterns-2-en.svg" width="640" alt="Patterns view and pattern chains: Mutate settings">
 
 *Beta 5.56 only: pattern mutate's settings (Shift + Duplicate held in Patterns; peach, the chosen value bright): column 1 Length 4 to 1 and column 2 Length 8 to 5 (from the top), 3 the length type (as the chain / exact / random), 4-5 Amount (all, 7/8 … 1/8 of the chain's slots change), 6 Repeats on / off, 7 Keep slot 1 off / on; the track buttons bright = selected. Duplicate closes.*
 
@@ -727,6 +731,7 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 - **Scenes with chains and repeats** *(since RC2)* — a scene can repeat n times and remember chain mode.
 - **Drop-ins on the bar** *(since RC2)* — Shift + a track pad mutes or unmutes the track right as the next bar starts.
 - **Cue mode** *(since RC2)* — the mix in mono on the left and, on the right, the tracks you want to hear before bringing them in.
+- **Global macro view** *(from RC6)* — Mixer + Patterns: each knob moves the same knob, the level and the sends of the tracks you pick.
 
 → [Full details in the guide](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#mixer)
 
@@ -753,6 +758,10 @@ Every view of the device and what it offers, with a map of its pads and knobs an
 <img src="img/anim-modo-cue-en.svg" width="640" alt="Step by step: Prepare tracks in the cue (since RC2)">
 
 *[Step by step: Prepare tracks in the cue (since RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#prepare-tracks-in-the-cue-since-rc2)*
+
+<img src="img/anim-macros-global-en.svg" width="640" alt="Step by step: Move one knob on several tracks (since RC6)">
+
+*[Step by step: Move one knob on several tracks (since RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#move-one-knob-on-several-tracks-since-rc6)*
 
 ## Projects and packs
 

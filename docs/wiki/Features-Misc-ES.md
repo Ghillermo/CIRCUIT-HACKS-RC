@@ -71,7 +71,7 @@ Nada del mod escribe ni borra en el pack de la memoria interna del Circuit (el p
 **A tener en cuenta:**
 
 - La versión **«S»** es la RC con todo lo que el mod escribiría o borraría en la tarjeta o en la memoria interna rechazado (Save se pone rojo): guardar la captura con el proyecto, intercambios y copias entre packs, los patches del sinte propio, guardar el patch del sinte, copiar proyectos y borrar packs. Los guardados del original funcionan.
-- La **RC** tiene todo lo marcado «desde RCx» en la documentación; la **beta** añade lo marcado «solo Beta 5.56».
+- La **RC** tiene todo lo marcado «desde RCx» en la documentación; la **beta** añade lo marcado «desde RC6».
 - Instalar reinicia el aparato: lo que no se guardó se pierde; proyectos, packs y ajustes se quedan. Los proyectos y packs guardados con el mod también se abren en el firmware oficial, que no lee los datos del mod.
 - La **app de la tarjeta y del aparato** organiza la tarjeta y el aparato desde el ordenador: ábrela [en línea](https://ghillermo.github.io/CIRCUIT-HACKS-RC/app.html) en Chrome o Edge, o descarga [`hr_app.zip`](https://ghillermo.github.io/CIRCUIT-HACKS-RC/hr_app.zip) (también pasa samples, patrones y parches FM a un Circuit Rhythm). [App de la tarjeta y del aparato](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#app-sd) · [Instalar y volver atrás](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#instalar)
 
@@ -93,5 +93,5 @@ Motor MIDI: CC 74/71/79/73/75/70/72/91/59/26/27/20/21/37/39/30/31/52/54 + NRPN 0
 
 - Valores 0-127; los parámetros bipolares tienen el 64 en el centro. Modo de filtro: 0 EQ tilt de stock, 1 paso banda, 2 notch, 3 comb, 4 DJ; tipo de distorsión: 0 stock, 1 suave, 2 dura, 3 plegada; bitcrush 0-15; inicio y corte 0-120.
 - En el motor granular, los números de la página 2 significan otras cosas (TUNE = tono, FINE = tamaño, WAVE = posición…). Los knobs de stock de los drums y los parámetros propios del aparato siguen con los números de la Programmer's Reference Guide de Novation.
-- *(solo Beta 5.56)* Cambian la página y el knob de varios números del motor, y TUNE 2 (CC 37) pasa a ser el ratio de OSC 2, ¼ … 31.
+- *(desde RC6)* Cambian la página y el knob de varios números del motor, y TUNE 2 (CC 37) pasa a ser el ratio de OSC 2, ¼ … 31.
 - La tabla completa, con la página y el knob de cada número: [MIDI: comportamientos propios, CC y NRPN nuevos](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#midi).

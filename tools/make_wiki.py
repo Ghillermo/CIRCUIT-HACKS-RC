@@ -149,7 +149,7 @@ def full(v, lang, level="##"):
 
 IMG_DIR = ROOT / "docs/wiki/img"
 # (2026-11-06, the user: «Añade imágenes a la wiki»): the voices document's panels (the LEDs as the device shows them) where no view map shows the
-# same (the wavetable lists, Beta 5.56 only), the voices document's diagrams, and the feature list's figures under their features; SVG files in
+# same (the wavetable lists, from RC6), the voices document's diagrams, and the feature list's figures under their features; SVG files in
 # the wiki's img/ (relative links: the wiki repository serves them)
 VIEW_PANELS = {"midi-preset": ("wt", "wtnova", "wtsmp")}
 BETA_PANELS = {"wt", "wtnova", "wtsmp"}
@@ -189,7 +189,7 @@ def export_images(lang):
             if n not in MV.PANELS or n not in MV.DATA: continue
             f = f"panel-{n}-{lang}.svg"; (IMG_DIR / f).write_text(for_wiki(svg_of(MV.panel(n, lang))), encoding="utf-8")
             cap = MV.PANELS[n]["cap"][k]
-            if n in BETA_PANELS: cap = f'{"Beta 5.56 only" if lang == "en" else "Solo Beta 5.56"}: {cap}'
+            if n in BETA_PANELS: cap = f'{"from RC6" if lang == "en" else "Desde RC6"}: {cap}'
             L += img(f, cap)
         views[vid] = L
     for vid, names in VIEW_FIGS.items():
@@ -213,14 +213,14 @@ def view_maps(v, lang, vmaps):
     maps, L = vmaps.get(v["id"], []), []
     for i, m in enumerate(maps):
         alt = v["title"] if len(maps) == 1 else f'{v["title"]}: {WV.VIEW_MAPS[v["id"]][i]["title"][lang]}'
-        if m[2 + k].startswith(("Beta 5.56 only", "Solo Beta 5.56")): alt += f' ({A.MARK[lang]["beta"]})'
+        if m[2 + k].startswith(("from RC6", "Desde RC6")): alt += f' ({A.MARK[lang]["beta"]})'
         L += img(m[k], m[2 + k], alt)
     return L
 
 
 # ---------------------------------------------------------------------------------------------------- the animations and the anchors
 def mark(p, lang):
-    """a process's version mark, as the guide writes it («since RC2», «Beta 5.56 only»)"""
+    """a process's version mark, as the guide writes it («since RC2», «from RC6»)"""
     m = A.MARK[lang]
     return m["beta"] if p["beta"] else (f'{m["since"]} {p["since"]}' if p["since"] else "")
 

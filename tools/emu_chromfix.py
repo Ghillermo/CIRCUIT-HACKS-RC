@@ -5,7 +5,7 @@
     four pads pressed at steps 1, 5, 9, 13: each step gets the hit (the micro step of the engine's tick, 6 ticks a step here; the pad's velocity
     100 and probability 7 on an empty step; step 9 keeps its velocity and gets one more micro step) and the pad's pitch (the extra lane's code
     S + 1, or lane 0's 0x80 | S without lanex); the drum's edit store synced;
-  * quantize (Shift + Play on Drum 1): a hit at micro step 4 of step 3 with its pitch, step 4 empty: hit and pitch (the extra lane's code and lane 0's
+  * quantize (Shift + Play on Drum 1; with qz32 (Alpha 7.56) twice, Shift held: the 16th): a hit at micro step 4 of step 3 with its pitch, step 4 empty: hit and pitch (the extra lane's code and lane 0's
     0x80 | S) on step 4, none left on step 3; a hit at micro step 1 of step 6: stays with its pitch; a hit at micro step 5 of step 10 when step 11
     has a hit with its own pitch: step 11's pitch kept, step 10's left (the hit merged as before).
 """
@@ -101,7 +101,9 @@ def quant_tests(img, man, check):
     if lanex:
         for st, c in ((3, 5), (6, 9), (10, 12), (11, 20)): e.call(lab("lanex", "c_xlwr"), 0, st, c, base)
     for st, sv in ((3, 7), (10, 12), (11, 20)): e.uc.mem_write(base + 0xA8 + 6 * st, bytes([0x80 | sv] * 6))
-    e.set_p0(e.r32(MGR + 0xC), 1); e.press(17); e.release(17); e.set_p0(e.r32(MGR + 0xC), 0)
+    e.set_p0(e.r32(MGR + 0xC), 1); e.press(17); e.release(17)
+    if "qz32" in R: e.press(17); e.release(17)                       # (Alpha 7.56: the first press = the 32nd, the second = the 16th)
+    e.set_p0(e.r32(MGR + 0xC), 0)
     rd = (lambda st: r0(lab("lanex", "c_xlrd"), base, st)) if lanex else (lambda st: None)
     v, m = list(e.uc.mem_read(base, 16)), list(e.uc.mem_read(base + 0x60, 16))
     l0 = lambda st: bytes(e.uc.mem_read(base + 0xA8 + 6 * st, 6)).hex()

@@ -90,6 +90,9 @@ CAP_BASE, X_LEN = 0xE80000, 0x3D09               # SC34.1+: the captured sample 
 def req_dspr(seq, space, addr, n): return build(3, seq, [space] + nib32(addr) + [min(n, NR)])
 def req_dspx(seq, src, n): return build(8, seq, nib32(src) + [min(n, NX)])
 def dec_delpack(p): return dict(status=un32(p[:8]), reselect_exists=un32(p[8:16]) if len(p) >= 16 else None, current=un32(p[16:24]) if len(p) >= 24 else None)
+def req_dcopy(seq, src, dst, n): return build(21, seq, nib32(src) + nib32(dst) + [min(n, NCOPY)])   # S752D2: Y:src -> Y:dst
+
+
 def req_dspw(seq, addr, v): return build(9, seq, nib32(addr) + nib32(v))
 def req_itfill(seq, key): return build(13, seq, nib32(key))
 def req_itchk(seq, key): return build(14, seq, nib32(key))
@@ -101,6 +104,9 @@ def dec_itexec(p): return dict(zip(("status", "itcmcr", "result"), [un32(p[i:i +
 def dec_itchk(p): return dict(zip(("status", "itcmcr", "bad", "first", "value"), [un32(p[i:i + 8]) for i in range(0, min(len(p), 40), 8)]))
 def dec_dspr(p): return dict(status=un32(p[:8]), words=[un32([0, 0] + p[i:i + 6]) for i in range(8, len(p), 6)])
 def dec_dspx(p): return dict(status=un32(p[:8]), samples=[un32([0] * 4 + p[i:i + 4]) for i in range(8, len(p), 4)])
+NCOPY = 127                                       # S752D2 (rdiag.DSPCOPY): words per dcopy (a SysEx data byte: <= 127)
+NX24 = 32                                         # S752D (rdiag.DSPX24): whole 24-bit words per dspx
+def dec_dspx24(p): return dict(status=un32(p[:8]), words=[un32([0, 0] + p[i:i + 6]) for i in range(8, len(p), 6)])
 
 
 def wav16(samples, rate=48000):

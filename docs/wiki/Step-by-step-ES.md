@@ -8,13 +8,13 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 
 **Contenido**
 
-- **[Botones que funcionan en todas las vistas](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#botones-que-funcionan-en-todas-las-vistas)** — [Grabar con la cuenta atrás (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#grabar-con-la-cuenta-atrás-desde-rc2) · [Cuantizar un patrón (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#cuantizar-un-patrón-desde-rc2)
+- **[Botones que funcionan en todas las vistas](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#botones-que-funcionan-en-todas-las-vistas)** — [Recargar de la tarjeta una parte del proyecto (desde RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#recargar-de-la-tarjeta-una-parte-del-proyecto-desde-rc6) · [Deshacer un cambio del patrón (desde RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#deshacer-un-cambio-del-patrón-desde-rc6) · [Grabar con la cuenta atrás (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#grabar-con-la-cuenta-atrás-desde-rc2) · [Cuantizar un patrón (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#cuantizar-un-patrón-desde-rc2)
 - **[Vista Setup](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-setup)** — [Mandar los drums como notas General MIDI (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#mandar-los-drums-como-notas-general-midi-desde-rc4) · [Elegir los canales de Program Change (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#elegir-los-canales-de-program-change-desde-rc2)
 - **[Vista Advanced Setup](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-advanced-setup)** — [Elegir el modo del jack MIDI Thru (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#elegir-el-modo-del-jack-midi-thru-desde-rc2) · [Guardar mientras suena sin tropiezos (desde RC4.05)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#guardar-mientras-suena-sin-tropiezos-desde-rc405)
 - **[Vista de pista de Synth 1 / 2 (Note, Velocity, Gate)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-de-pista-de-synth-1--2-note-velocity-gate)** — [Partir el teclado entre dos pistas (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#partir-el-teclado-entre-dos-pistas-desde-rc2) · [Fijar notas (latch) y escribirlas en un paso (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#fijar-notas-latch-y-escribirlas-en-un-paso-desde-rc4) · [Tocar acordes con un pad (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#tocar-acordes-con-un-pad-desde-rc4) · [Hacer que un paso suelte la automatización (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#hacer-que-un-paso-suelte-la-automatización-desde-rc4)
 - **[Vista Scales y escala propia](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-scales-y-escala-propia)** — [Hacer una escala propia (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#hacer-una-escala-propia-desde-rc2) · [Encender la disposición Jankó (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#encender-la-disposición-jankó-desde-rc4)
-- **[Vista de la fuente del sinte](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-de-la-fuente-del-sinte)** — [Editar los destinos de los macro knobs (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#editar-los-destinos-de-los-macro-knobs-desde-rc2)
-- **[Vista Preset de Synth 1 / 2](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-preset-de-synth-1--2)** — [Guardar un patch de Synth 1 / 2 (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#guardar-un-patch-de-synth-1--2-desde-rc2) · [Intercambiar dos patches de Synth 1 / 2](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#intercambiar-dos-patches-de-synth-1--2) · [Copiar un patch de Synth 1 / 2 a otro pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#copiar-un-patch-de-synth-1--2-a-otro-pack) · [Hacer morph entre patches (solo Beta 5.56)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#hacer-morph-entre-patches-solo-beta-556)
+- **[Vista de la fuente del sinte](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-de-la-fuente-del-sinte)** — [Editar los destinos de los macro knobs (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#editar-los-destinos-de-los-macro-knobs-desde-rc2) · [Poner un parámetro del sinte en un macro (desde RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#poner-un-parámetro-del-sinte-en-un-macro-desde-rc6)
+- **[Vista Preset de Synth 1 / 2](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-preset-de-synth-1--2)** — [Guardar un patch de Synth 1 / 2 (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#guardar-un-patch-de-synth-1--2-desde-rc2) · [Intercambiar dos patches de Synth 1 / 2](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#intercambiar-dos-patches-de-synth-1--2) · [Copiar un patch de Synth 1 / 2 a otro pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#copiar-un-patch-de-synth-1--2-a-otro-pack) · [Hacer morph entre patches (desde RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#hacer-morph-entre-patches-desde-rc6)
 - **[Vista Preset de MIDI 1 / 2](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-preset-de-midi-1--2)** — [Cargar, guardar e intercambiar patches del sinte propio (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#cargar-guardar-e-intercambiar-patches-del-sinte-propio-desde-rc2) · [Copiar un patch del sinte propio a otro pack (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#copiar-un-patch-del-sinte-propio-a-otro-pack-desde-rc2) · [Elegir un motor en la fila de motores (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#elegir-un-motor-en-la-fila-de-motores-desde-rc4) · [Elegir el modo de voz del sinte propio (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#elegir-el-modo-de-voz-del-sinte-propio-desde-rc4)
 - **[Páginas de knobs del motor de MIDI 1 / 2](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#páginas-de-knobs-del-motor-de-midi-1--2)** — [Hacer una foto del sonido en un paso (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#hacer-una-foto-del-sonido-en-un-paso-desde-rc4)
 - **[Matriz de modulación](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#matriz-de-modulación)** — [Llevar una fuente de la matriz a un destino (desde RC2.02)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#llevar-una-fuente-de-la-matriz-a-un-destino-desde-rc202)
@@ -30,11 +30,29 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 - **[Master FX](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#master-fx)** — [Poner un efecto en un hueco de Master FX](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#poner-un-efecto-en-un-hueco-de-master-fx) · [Repetir pasos en directo con el song pointer](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#repetir-pasos-en-directo-con-el-song-pointer) · [Repetir una frase con el modo frase](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#repetir-una-frase-con-el-modo-frase)
 - **[Vista Sidechain](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-sidechain)** — [Sidechain de una pista con el patrón de otra (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#sidechain-de-una-pista-con-el-patrón-de-otra-desde-rc2)
 - **[Vista Patterns y cadenas de patrones](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-patterns-y-cadenas-de-patrones)** — [Encadenar patrones: A A A B A A A C (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#encadenar-patrones-a-a-a-b-a-a-a-c-desde-rc2)
-- **[Vista Mixer y escenas](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-mixer-y-escenas)** — [Repetir una escena (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#repetir-una-escena-desde-rc2) · [Silenciar una pista en el compás siguiente (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#silenciar-una-pista-en-el-compás-siguiente-desde-rc2) · [Preparar pistas en el cue (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#preparar-pistas-en-el-cue-desde-rc2)
+- **[Vista Mixer y escenas](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-mixer-y-escenas)** — [Repetir una escena (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#repetir-una-escena-desde-rc2) · [Silenciar una pista en el compás siguiente (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#silenciar-una-pista-en-el-compás-siguiente-desde-rc2) · [Preparar pistas en el cue (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#preparar-pistas-en-el-cue-desde-rc2) · [Mover un knob en varias pistas (desde RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#mover-un-knob-en-varias-pistas-desde-rc6)
 - **[Vista Projects](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-projects)** — [Copiar un proyecto (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#copiar-un-proyecto-desde-rc2)
 - **[Vista de packs](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#vista-de-packs)** — [Borrar un pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step-ES#borrar-un-pack)
 
 ## Botones que funcionan en todas las vistas
+
+### Recargar de la tarjeta una parte del proyecto (desde RC6)
+
+<img src="img/anim-recargar-es.svg" width="640" alt="Recargar de la tarjeta una parte del proyecto (desde RC6)">
+
+1. Mantén Clear y pulsa Patterns (o Mixer, FX, Projects): pregunta. El botón parpadea en blanco unos 5 s; aún no ha cambiado nada.
+2. Clear + Patterns otra vez en ese tiempo: los 64 patrones vuelven a como están en la tarjeta. Mixer = niveles, panoramas, mutes; FX = envíos, reverb / delay, sidechain, Master FX; Projects = el proyecto guardado. Save en rojo = no se ha hecho nada (un proyecto nuevo sin guardar).
+
+→ Guía: [Botones que funcionan en todas las vistas](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#botones)
+
+### Deshacer un cambio del patrón (desde RC6)
+
+<img src="img/anim-deshacer-es.svg" width="640" alt="Deshacer un cambio del patrón (desde RC6)">
+
+1. En una vista de una pista, un cambio destructivo: aquí Clear + Note dos veces vacía el patrón que editas (Note parpadea en blanco la primera vez).
+2. Clear + Duplicate: el cambio se deshace, el patrón vuelve a como estaba. Clear + Duplicate otra vez (dos veces, pregunta) = el patrón como está guardado en la tarjeta.
+
+→ Guía: [Botones que funcionan en todas las vistas](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#botones)
 
 ### Grabar con la cuenta atrás (desde RC2)
 
@@ -129,7 +147,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 1. La vista Note de Synth 1. Mantén Shift y pulsa una tecla (pad 27): la nota suena y sigue sonando al soltarla (un latch).
 2. Shift + otra tecla (pad 29): también fijada. Con Shift mantenido, las teclas fijadas se ven verde azulado brillante y, con notas fijadas, los pads de paso en amarillo.
 3. Suelta Shift: las dos notas siguen sonando (la nota que suena se ve blanca). Con el arpegiador encendido, las notas fijadas se arpegian.
-4. Shift + un paso (pad 5): las notas fijadas se escriben en ese paso (hasta 6, un paso de largo, velocity 100). Solo Beta 5.56: los pasos no cambian de color y el que se escribe se ve verde azulado mientras lo mantienes.
+4. Shift + un paso (pad 5): las notas fijadas se escriben en ese paso (hasta 6, un paso de largo, velocity 100). Desde RC6: los pasos no cambian de color y el que se escribe se ve verde azulado mientras lo mantienes.
 5. Pulsa otra vez una tecla fijada (pad 27): se para, y esa pulsación no hace nada más. Clear + Synth 1 suelta todas las notas fijadas. No se guarda.
 
 → Guía: [Vista de pista de Synth 1 / 2 (Note, Velocity, Gate)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-nota) · Funciones: [Arpegiador (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#arpegiador-desde-rc2) · [Mapa de atajos](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts-ES#mapa-de-atajos)
@@ -152,7 +170,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 
 1. Synth 1 (o Synth 2, MIDI 1 / 2), la vista Velocity. Mantén Shift: los pads de paso se ven amarillos y los marcados en rojo.
 2. Shift + un paso (pad 9): marcado, en rojo: en ese paso no suena ningún carril, y lo que la automatización había movido vuelve a los valores del proyecto (desde RC4.01). Un knob girado a mano después se queda donde lo dejes.
-3. Shift + el mismo paso otra vez = desmarcado. Se guarda con el patrón; en la página 17-32, los pasos 17-32. Solo Beta 5.56: con Shift solo se ven amarillos los pasos con automatización, y Shift + un paso amarillo escucha sus valores.
+3. Shift + el mismo paso otra vez = desmarcado. Se guarda con el patrón; en la página 17-32, los pasos 17-32. Desde RC6: con Shift solo se ven amarillos los pasos con automatización, y Shift + un paso amarillo escucha sus valores.
 
 → Guía: [Vista de pista de Synth 1 / 2 (Note, Velocity, Gate)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-nota) · Funciones: [Automatización del motor MIDI](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Controls-ES#automatización-del-motor-midi)
 
@@ -178,7 +196,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 1. En el editor de la escala propia (Shift + Scales), mantén Shift: el pad 8, arriba a la derecha, se ve amarillo.
 2. Shift + pad 8: la disposición isomórfica Jankó se enciende (el pad 8 en verde azulado mientras está encendida). El mismo pad otra vez, una tecla del editor o una escala de stock la apagan.
 3. En las pistas de notas las filas van por parejas: la de abajo empieza en la tónica y sube por tonos, la de encima es medio tono más grave. Cada tipo de acorde tiene la misma forma en cualquier tono; las tónicas en el color de la tónica.
-4. Octave ▼ / ▲: un toque = medio tono, mantenido casi medio segundo = una octava (Shift + Octave sigue transponiendo el patrón). En las RC la pareja de arriba es la de abajo una octava más aguda; Shift + pad 24 = la disposición anterior. Solo Beta 5.56: una disposición, la pareja de arriba repite.
+4. Octave ▼ / ▲: un toque = medio tono, mantenido casi medio segundo = una octava (Shift + Octave sigue transponiendo el patrón). En las RC la pareja de arriba es la de abajo una octava más aguda; Shift + pad 24 = la disposición anterior. Desde RC6: una disposición, la pareja de arriba repite.
 
 → Guía: [Vista Scales y escala propia](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#escalas) · Funciones: [Escala propia (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#escala-propia-desde-rc2)
 
@@ -188,12 +206,25 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 
 <img src="img/anim-editor-macros-es.svg" width="640" alt="Editar los destinos de los macro knobs (desde RC2)">
 
-1. Con la vista de Synth 1 en pantalla, pulsa Synth 1 otra vez: la vista de la fuente. El pad 32 (verde azulado) enciende el editor de destinos: los knobs ya no mueven los macros.
+1. Con la vista de Synth 1 en pantalla, pulsa Synth 1 otra vez: la vista de la fuente. El pad 32 (verde azulado) enciende el editor de destinos: los knobs ya no mueven los macros. Desde RC6: el editor está en el pad 26.
 2. Gira un knob (K4) para elegir su macro: su LED se pone blanco; el primer giro no cambia nada. Los pads dibujan el número del campo actual: la ranura, 1-4, en amarillo.
 3. El knob cambia el campo; Octave ▼ = el campo siguiente, Octave ▲ = el anterior: ranura → inicio (verde) → fin (ámbar) → destino → profundidad. El inicio, aquí 0.
 4. Destino: su número de CC en blanco (74 = corte del filtro), o un NRPN en azul claro, magenta o violeta (bancos 0, 1, 2). El knob recorre los 31 parámetros con CC por número y luego los 39 que solo tienen NRPN.
 5. Profundidad: verde azulado = positiva, rojo = negativa (aquí +40). Los cambios suenan al momento.
 6. Cualquier pad suelta el macro; el pad 32 apaga el editor. Para dejar los destinos en el pack, guarda el patch (vista Preset: Clear + pad, dos veces).
+
+→ Guía: [Vista de la fuente del sinte](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-fuente) · Funciones: [Destinos de los macro knobs](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts-ES#destinos-de-los-macro-knobs)
+
+### Poner un parámetro del sinte en un macro (desde RC6)
+
+<img src="img/anim-macro-ranuras-es.svg" width="640" alt="Poner un parámetro del sinte en un macro (desde RC6)">
+
+1. La vista de la fuente de Synth 1 (pulsa Synth 1 otra vez). Pads 1-8 = qué mueven los knobs: Macros (pad 1, el color del sinte), OSC 1, OSC 2, VCA, VCF, FX, fuentes de modulación, matriz.
+2. Mueve el knob del macro K3: durante 2 s los pads 1 / 9 / 17 / 25 enseñan sus cuatro ranuras: brillante = en uso, tenue = libre.
+3. Mantén el pad 9 y gira K3: la ranura 2 del macro 3 queda elegida (pad 9 en blanco). El knob no mueve nada.
+4. Pad 2 = la página OSC 1: los knobs fijan ahora el oscilador 1 (K1 semitonos, K2 cents, K3 onda...).
+5. Duplicate + K1: los semitonos pasan a ser el destino de esa ranura, con todo su recorrido. K3 (el macro) parpadea en blanco. Sin ranura elegida, o con un parámetro que un macro no puede mover, va al primer knob libre de Macros 2 (Shift + pad 1); sin sitio, el knob girado parpadea en naranja.
+6. Pad 1 = Macros otra vez: K3 mueve ahora también los semitonos del oscilador 1. Clear + un pad de ranura (con las ranuras a la vista) la libera; pad 26 = el editor de macros, para el inicio, el fin y la profundidad de una ranura.
 
 → Guía: [Vista de la fuente del sinte](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-fuente) · Funciones: [Destinos de los macro knobs](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts-ES#destinos-de-los-macro-knobs)
 
@@ -204,7 +235,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 <img src="img/anim-guardar-patch-es.svg" width="640" alt="Guardar un patch de Synth 1 / 2 (desde RC2)">
 
 1. Con Synth 1 elegido, pulsa Preset: los pads son los patches del pack (4 páginas), el elegido en blanco. Ajusta antes el sonido: se guarda el patch tal como suena (knobs, MIDI recibido, destinos de macro).
-2. Mantén Clear y toca el hueco donde guardar (pad 6): pregunta, y el pad parpadea en blanco. Aún no se escribe nada; Clear + otro pad mueve la pregunta. (Solo Beta 5.56: mientras, K1 elige la categoría del patch.)
+2. Mantén Clear y toca el hueco donde guardar (pad 6): pregunta, y el pad parpadea en blanco. Aún no se escribe nada; Clear + otro pad mueve la pregunta. (Desde RC6: mientras, K1 elige la categoría del patch.)
 3. Clear + el mismo pad otra vez antes de unos 5 s: guardado en ese hueco, que queda elegido (escribe en la tarjeta). Un toque sin Clear, o que pase el tiempo, lo anula. No en el pack de la memoria interna: ahí el LED de Save se pone rojo.
 
 → Guía: [Vista Preset de Synth 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-preset) · Funciones: [Guardar el patch del sinte en el pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts-ES#guardar-el-patch-del-sinte-en-el-pack)
@@ -230,9 +261,9 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 
 → Guía: [Vista Preset de Synth 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-preset) · Funciones: [Gestión del pack desde el aparato](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts-ES#gestión-del-pack-desde-el-aparato)
 
-### Hacer morph entre patches (solo Beta 5.56)
+### Hacer morph entre patches (desde RC6)
 
-<img src="img/anim-morph-es.svg" width="640" alt="Hacer morph entre patches (solo Beta 5.56)">
+<img src="img/anim-morph-es.svg" width="640" alt="Hacer morph entre patches (desde RC6)">
 
 1. La vista Preset de Synth 1: mantén de dos a cuatro patches (aquí los pads 2, 5 y 11) 0,4 s …
 2. … se abre la vista del morph: K1 = la posición en la cadena, en el color del patch (1 rojo, 2 amarillo, 3 verde, 4 azul); K2 LFO cuadrado, K3 velocidad de los LFO, K4 LFO de pasos al azar.
@@ -241,7 +272,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 5. Pad 32 (rojo) = salir. El morph sigue en las otras vistas; el botón de la pista vuelve a su vista. Un morph a la vez; no se guarda nada.
 6. Preset = los patches, los de la cadena en blanco: un toque carga ese patch y sale; mantener patches 0,4 s = una cadena nueva.
 
-→ Guía: [Vista Preset de Synth 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-preset) · Funciones: [Morph de patches (solo Beta 5.64)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#morph-de-patches-solo-beta-564)
+→ Guía: [Vista Preset de Synth 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-preset) · Funciones: [Morph de patches (desde RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#morph-de-patches-desde-rc6)
 
 ## Vista Preset de MIDI 1 / 2
 
@@ -252,7 +283,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 1. MIDI 1, Preset, con su motor encendido (pad 27): los pads 9-24 son 16 huecos de patches del sinte propio: melocotón tenue = con patch, brillante = el último usado, violeta = vacío. Octave ▼ / ▲ = las páginas (desde RC4, 8 páginas: 128 huecos por pack, de MIDI 1 y 2).
 2. Tocar un hueco = cargarlo: suena la tónica mientras mantienes el pad (desde RC4, Shift + pad = cargarlo sin que suene).
 3. Para guardar el sonido: mantén Clear y toca un hueco (pad 15): pregunta, y parpadea en blanco.
-4. Clear + el mismo hueco otra vez antes de unos 5 s: guardado, sustituyendo lo que hubiera: el motor, sus valores, la matriz y el ajuste del step-drummer (escribe en la tarjeta). Solo Beta 5.56: Duplicate + un hueco vacío guarda ahí al momento.
+4. Clear + el mismo hueco otra vez antes de unos 5 s: guardado, sustituyendo lo que hubiera: el motor, sus valores, la matriz y el ajuste del step-drummer (escribe en la tarjeta). Desde RC6: Duplicate + un hueco vacío guarda ahí al momento.
 5. Para intercambiar dos: mantén Duplicate y toca el hueco A (pad 9): parpadea.
 6. Después el hueco B (pad 18): los dos cambian de sitio (sobre un hueco vacío, el patch se mueve). No hay gesto para vaciar un hueco: se sobrescribe o se mueve.
 
@@ -276,7 +307,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 1. La vista Preset de MIDI 1: un toque al pad 27 (el motor) abre la fila de motores, cada uno en su color, el actual brillante: apagado, entrada de línea, oscilador, VA-drum, granular, muestra, secuenciador de efectos y, en el pad 24, FM.
 2. Toca uno para elegirlo (pad 20, el VA-drum, naranja): la fila sigue abierta y el pad 27 toma su color.
 3. El pad 24 = el FM (violeta): un motor FM de 4 operadores, con su página de knobs en el pad 7.
-4. El pad 27 otra vez cierra la fila y vuelve la lista de patches (con la fila abierta, los pads 9-24 no cargan nada). Shift + pad 27 sigue pasando al motor siguiente. Solo Beta 5.56: otra fila, y el secuenciador de efectos en el pad 31.
+4. El pad 27 otra vez cierra la fila y vuelve la lista de patches (con la fila abierta, los pads 9-24 no cargan nada). Shift + pad 27 sigue pasando al motor siguiente. Desde RC6: otra fila, y el secuenciador de efectos en el pad 31.
 
 → Guía: [Vista Preset de MIDI 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#midi-preset) · Funciones: [Motor de las pistas MIDI (pad 27)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#motor-de-las-pistas-midi-pad-27) · [FM de 4 operadores (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#fm-de-4-operadores-desde-rc4)
 
@@ -326,7 +357,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 1. MIDI 1 con el motor FM (pad 27 violeta): el pad 7 abre su página de knobs (violeta brillante): K1-K4 la ratio de los operadores, K5-K8 su nivel.
 2. Mantén el pad 7: los pads 9-24 enseñan los 16 algoritmos en el color de su familia (clásicos blanco, percusivos rojo, campanas verde azulado, cuerdas verde), el actual brillante.
 3. Sin soltarlo, pulsa uno (pad 21 = algoritmo 13, una campana): queda elegido y suena la tónica mientras lo mantienes (Shift + pad: sin sonido).
-4. Suelta el pad 7: vuelven los patches. Clear + pad 7 = una voz tocable del algoritmo elegido. Solo Beta 5.56: el FM de 8 operadores, sus 56 algoritmos con Shift + pad 7 mantenido.
+4. Suelta el pad 7: vuelven los patches. Clear + pad 7 = una voz tocable del algoritmo elegido. Desde RC6: el FM de 8 operadores, sus 56 algoritmos con Shift + pad 7 mantenido (Alpha 7.09: pad 8 mantenido).
 
 → Guía: [FM de 4 operadores](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#midi-fm) · Funciones: [FM de 4 operadores (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#fm-de-4-operadores-desde-rc4)
 
@@ -336,7 +367,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 
 1. MIDI 1 con el motor FM: mantén el pad 8 (brillante mientras lo mantienes): los pads 9-24 = 16 instrumentos listos para tocar en el color de su familia: teclados blanco, punteados violeta, bajo ámbar, campana verde azulado, cuerdas y pad verde, vientos azul claro, percusión naranja.
 2. Sin soltarlo, pulsa uno (pad 16, la campana): se carga entero (algoritmo, ratios, niveles, envolventes, feedback, ruido, release) y suena la tónica mientras lo mantienes; se ve brillante.
-3. Son puntos de partida: retócalos con los knobs y guárdalos como cualquier patch del sinte propio (Clear + pad, dos veces). Solo Beta 5.56: 24 instrumentos del FM de 8 operadores, en dos páginas.
+3. Son puntos de partida: retócalos con los knobs y guárdalos como cualquier patch del sinte propio (Clear + pad, dos veces). Desde RC6: 24 instrumentos del FM de 8 operadores, en dos páginas.
 
 → Guía: [FM de 4 operadores](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#midi-fm) · Funciones: [FM de 4 operadores (desde RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#fm-de-4-operadores-desde-rc4)
 
@@ -443,7 +474,7 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 2. Mantén un paso con notas (pad 3) y toca un pad de la fila 4 (pad 28): el nivel de random-mutate del paso, una barra melocotón. Pad 28 = 6 % octava y 6 % escala.
 3. Fila 4: nada, octava 6 %, escala 6 %, las dos 6 %, escala 12 %, octava 12 %, escala 25 %, octava 25 % + escala 50 %. Octava = una arriba o abajo; escala = otra nota de la escala en su octava. Cada nota de un acorde se sortea aparte.
 4. Fila 3 = las dinámicas del paso (la elegida en verde): pad 17 nada … pad 24 acentos (velocity −32 a +64); algunas mueven también los micropasos.
-5. Sin Record el cambio suena solo esa vez; con Record y esta vista en pantalla se escribe (la secuencia va derivando). Clear + pad 25 en Pattern Settings borra los del patrón. Solo Beta 5.56: las filas 3-4 son un solo juego de pads, con un factor en Octave.
+5. Sin Record el cambio suena solo esa vez; con Record y esta vista en pantalla se escribe (la secuencia va derivando). Clear + pad 25 en Pattern Settings borra los del patrón. Desde RC6: las filas 3-4 son un solo juego de pads, con un factor en Octave.
 
 → Guía: [Vista de probabilidad (pistas de notas y drums)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#probabilidad) · Funciones: [Random-mutate por paso](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#random-mutate-por-paso) · [Frecuencia y dinámicas por paso](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Modes-ES#frecuencia-y-dinámicas-por-paso)
 
@@ -615,6 +646,18 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 
 → Guía: [Vista Mixer y escenas](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#mixer) · Funciones: [Modo cue, mutes al compás y cuantizar (desde RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts-ES#modo-cue-mutes-al-compás-y-cuantizar-desde-rc2)
 
+### Mover un knob en varias pistas (desde RC6)
+
+<img src="img/anim-macros-global-es.svg" width="640" alt="Mover un knob en varias pistas (desde RC6)">
+
+1. Mantén Mixer y pulsa Patterns: la vista de macros global (Mixer y Patterns en blanco). Pads 1-8 = los knobs de las ocho pistas, tenues = sin enlazar.
+2. Gira K3: pasa a ser el knob elegido (blanco tenue: aún sin pistas, no mueve nada).
+3. Toca los pads 1 y 3: Synth 1 y MIDI 1, enlazadas a K3 (brillantes). Otro toque las suelta.
+4. Ahora K3 mueve a la vez el macro 3 de Synth 1 y el knob 3 de la página 4 de MIDI 1, como si los giraras en sus vistas. Cada knob tiene sus pistas, que se guardan con el proyecto. Mixer o Patterns solos cierran la vista.
+5. Las filas de abajo son el nivel del Mixer (pads 9-16), el envío de reverb (17-24) y el de delay (25-32) de cada pista. Toca los pads 9 y 25: ahora K3 mueve también el nivel de Synth 1 y su envío de delay.
+
+→ Guía: [Vista Mixer y escenas](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#mixer)
+
 ## Vista Projects
 
 ### Copiar un proyecto (desde RC2)
@@ -637,6 +680,6 @@ Todo lo que lleva varios gestos seguidos, como una animación del panel con un t
 1. Shift + Projects: la vista de packs (aquí el primero, el de la memoria interna, es el cargado, en blanco). En esta vista Clear se ve blanco fijo.
 2. Toca Clear (sin Shift: Shift + Clear es el metrónomo): durante unos 5 s parpadean los packs que se pueden borrar, nunca el cargado.
 3. Toca el pack que quieres borrar (pad 4): solo ese parpadea; no se carga.
-4. Clear otra vez antes de 5 s: borrado; el hueco se reutiliza tras reiniciar. El pack de la memoria interna (el primero) es de solo lectura para el mod: nunca se borra (escribe en la tarjeta).
+4. Clear otra vez antes de 5 s: borrado; el hueco se reutiliza tras reiniciar. El pack de la memoria interna (el primero) es de solo lectura para el mod: nunca se borra (escribe en la tarjeta). Desde RC4.19 el pad del pack borrado se apaga al momento.
 
 → Guía: [Vista de packs](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#packs) · Funciones: [Gestión del pack desde el aparato](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts-ES#gestión-del-pack-desde-el-aparato) · [El pack de la memoria interna: solo lectura](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Misc-ES#el-pack-de-la-memoria-interna-solo-lectura)

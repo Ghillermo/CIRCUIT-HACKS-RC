@@ -121,9 +121,10 @@ async function main() {
   A.state.view = "both"; A.state.tab = "fm"; await A.renderAll();
   check(pT.items[3].rgb === "#00ff00" && pT.items[2].rgb === "#9865ff" && pT.el.querySelectorAll(".row .c1 .sw").length >= 4, `custom patch colours by engine: VA green, FM violet, drawn in the list (${pT.items[3].rgb}, ${pT.items[2].rgb})`);
   await A.openDemos(pR);
-  const nd = (W.HR_DEMOS || []).length;
-  check(pR.kind === "demos" && nd === 81 && pR.items.length === nd && pR.items.every(x => x.rgb) && pR.el.querySelector('[data-act="demos"]'), `the demo patches as a source: ${pR.items.length} of ${nd}, each with its colour`);
-  pR.sel = new Set([0]); pT.sel = new Set([20]); await A.copyAct(pR); await sleep(200);
+  const nd = (W.HR_DEMOS || []).length, nb = (W.HR_BANK || []).length;
+  check(pR.kind === "demos" && nd === 81 && nb === 64 && pR.items.length === nb + nd && pR.items.every(x => x.rgb) && /^(Banco|Bank) · Round Mono/.test(pR.items[0].name) && pR.el.querySelector('[data-act="demos"]'),
+        `the bank and the demo patches as a source: ${pR.items.length} = ${nb} + ${nd}, each with its colour, the bank first («${pR.items[0].name}»)`);
+  pR.sel = new Set([nb]); pT.sel = new Set([20]); await A.copyAct(pR); await sleep(200);
   const d0 = Uint8Array.from(atob(W.HR_DEMOS[0].b64), c => c.charCodeAt(0)), t20 = await SDT.Custom.get({pack: pT.card.pack(4)}, 20);
   check(t20 && eq(t20.subarray(0, SDT.PADN), d0.subarray(0, SDT.PADN)), `a demo patch copied into Hacks custom 20 (${t20 ? SDT.ctmName(t20) : "none"})`);
   pT.sel = new Set([2]); pR.sel = new Set([5]); const ro2 = A.copyAct(pT); await sleep(150);
@@ -136,7 +137,7 @@ async function main() {
   check(L5 === 48 && /E\.?Piano/i.test(await nm(5, 0)) && /Long Bell/i.test(await nm(5, 47)), `«Sonidos de partida»: the 48 FM starters into pack 05, slots 0-47 (${L5}; «${await nm(5, 0)}» … «${await nm(5, 47)}»)`);
   await A.loadDemosAct(pT, {set: "classic", packs: [4, 5], start: 20}); await sleep(100);
   check(/Ladder/i.test(await nm(4, 20)) && /Noise Sweep/i.test(await nm(4, 52)) && /Ladder/i.test(await nm(5, 20)) && /E\.?Piano/i.test(await nm(5, 0)), `the 33 classics into packs 04 and 05 at once, from slot 20 (04·20 «${await nm(4, 20)}», 04·52 «${await nm(4, 52)}», 05·20 «${await nm(5, 20)}»; 05·0 kept)`);
-  pR.sel = new Set([1, 2]); await A.multiCopyAct(pR, {packs: [4, 5], start: 60}); await sleep(100);
+  pR.sel = new Set([nb + 1, nb + 2]); await A.multiCopyAct(pR, {packs: [4, 5], start: 60}); await sleep(100);
   check(/Acid/i.test(await nm(4, 60)) && /Reese/i.test(await nm(4, 61)) && /Acid/i.test(await nm(5, 60)) && /Reese/i.test(await nm(5, 61)), `«A varios packs…»: demos 2-3 into slots 60-61 of packs 04 and 05 («${await nm(4, 60)}», «${await nm(5, 61)}»)`);
   await A.renderAll(); pT.sel = new Set([3]); await A.editAct(pT);
   const EW = W.HRFRAMES.editor && W.HRFRAMES.editor.contentWindow, PE = EW && EW.PE, sb = EW && EW.document.getElementById("saveback");
@@ -145,9 +146,33 @@ async function main() {
   let t3 = null; for (let k = 0; k < 30; k++) { await sleep(100); t3 = await SDT.Custom.get({pack: pT.card.pack(4)}, 3); if (t3 && SDT.ctmName(t3) === "TESTVA2") break; }
   check(t3 && SDT.ctmCode(t3, 1) === 33 && SDT.ctmCode(t3, 27) === -7 && SDT.ctmName(t3) === "TESTVA2" && SDT.ctmState(t3.subarray(0, SDT.PADN)) === "ok" && t3[4] === vaPatch[4],
         `«Guardar en …» writes the edit back to the slot (filter ${t3 && SDT.ctmCode(t3, 1)}, name ${t3 && SDT.ctmName(t3)}, the sum ok, the engine kept)`);
-  A.state.view = "both"; await A.renderAll(); pR.sel = new Set([4]); await A.editAct(pR);
+  A.state.view = "both"; await A.renderAll(); pR.sel = new Set([nb + 4]); await A.editAct(pR);
   check(sb.hidden && PE.val[1] !== 33, "«Editar» on a demo patch: no «Guardar en …» (read-only), its own values");
   A.state.view = "both"; try { W.localStorage.setItem("hrapp.view", "both"); } catch (_) { /* none */ } await A.renderAll();
+  // (2026-11-25) the Hacks bank: without overwriting (skip the slots in use / only free slots in order), into all the packs
+  const bn = i => SDT.ctmName(Uint8Array.from(atob(W.HR_BANK[i].b64), c => c.charCodeAt(0)));
+  const used5 = new Set((await SDT.Custom.list({pack: pT.card.pack(5)})).map((x, i) => !x.empty && !x.bad ? i : -1).filter(i => i >= 0));
+  await A.loadDemosAct(pT, {set: "bank", packs: [5], start: 0, mode: "skip"}); await sleep(100);
+  const f5 = [...Array(64).keys()].filter(i => !used5.has(i));
+  check(/E\.?Piano/i.test(await nm(5, 0)) && /Ladder/i.test(await nm(5, 20)) && /Acid/i.test(await nm(5, 60)) && f5.length && (await Promise.all(f5.map(async i => (await nm(5, i)) === bn(i)))).every(Boolean),
+        `bank, «skip the slots in use» into pack 05: the ${used5.size} slots in use kept, the ${f5.length} free ones = the bank's patch of that slot (05·${SDT.pad2(f5[0])} «${await nm(5, f5[0])}»)`);
+  const used4 = new Set((await SDT.Custom.list({pack: pT.card.pack(4)})).map((x, i) => !x.empty && !x.bad ? i : -1).filter(i => i >= 0));
+  const keep4 = await Promise.all([...used4].map(i => nm(4, i)));
+  await A.loadDemosAct(pT, {set: "bank", packs: [4], start: 0, mode: "free"}); await sleep(100);
+  const f4 = [...Array(64).keys()].filter(i => !used4.has(i));
+  check((await Promise.all([...used4].map(i => nm(4, i)))).every((x, k) => x === keep4[k]) && (await Promise.all(f4.map(async (i, k) => (await nm(4, i)) === bn(k)))).every(Boolean),
+        `bank, «only free slots, in order» into pack 04: the ${used4.size} slots in use kept, the bank from its first patch into the ${f4.length} free ones (04·${SDT.pad2(f4[0])} «${await nm(4, f4[0])}»)`);
+  const all = pT.card.packs.map(x => x.slot);
+  await A.loadDemosAct(pT, {set: "bank", packs: "all", start: 0, mode: "replace"}); await sleep(100);
+  const firsts = await Promise.all(all.map(pk => nm(pk, 0))), lasts = await Promise.all(all.map(pk => nm(pk, 63)));
+  check(all.length >= 2 && firsts.every(x => x === bn(0)) && lasts.every(x => x === bn(63)), `bank, «replace», all the packs (${all.length}): slot 00 «${firsts[0]}», 63 «${lasts[0]}» in each`);
+  A.state.tab = "fm"; await A.renderAll(); const dpr = A.loadDemosAct(pT); await sleep(50);
+  const dg = W.document.getElementById("dlg"), pm = dg.querySelector("[data-pm]"), pa = dg.querySelector("[data-pkall]");
+  pa.checked = true; pa.dispatchEvent(new Event("change", {bubbles: true}));
+  const nchk = dg.querySelectorAll("[data-pk]:checked").length, ntot = dg.querySelectorAll("[data-pk]").length, ds0 = dg.querySelector("[data-ds]").value;
+  pm.value = "skip"; pm.dispatchEvent(new Event("change", {bubbles: true})); const msg = dg.querySelector("[data-dw]").textContent;
+  dg.querySelectorAll("button")[1].click(); await dpr;
+  check(ds0 === "bank" && pm.options.length === 3 && nchk === ntot && ntot === all.length && /respetan|kept/.test(msg), `the dialog: the bank first, 3 modes, «All the packs» ticks ${nchk} of ${ntot} («${msg}»)`);
   // (2026-11-13) the Projects and Packs tabs: a new pack, a duplicate, an empty project, projects copied between cards
   {
     const dlg = W.document.getElementById("dlg");
@@ -180,6 +205,49 @@ async function main() {
     const ref = A.copyAct(pT); await sleep(150); const rtxt = dlg.open ? dlg.textContent : ""; if (dlg.open) dlg.querySelector("button").click(); await ref;
     check(/libre|free/.test(rtxt), "a pack does not go onto a pack");
     A.state.tab = "samples"; await A.renderAll();
+  }
+  // (Alpha 7.59) sample colours: the tag rule, the guesses, «Colores…» on a pack (keep / overwrite / remove), a long name cut
+  {
+    const G = n => SDT.smpGuessName(n);
+    check(G("HouseKickA3") === "K" && G("HouseOHHA1") === "O" && G("HouseHHA3") === "H" && G("SW0HHB2") === "H" && G("TechnoClapA3") === "C" && G("Laser Snare") === "S" &&
+          G("Bass Note 2") === "M" && G("Hi Tom") === "T" && G("Chip Kick") === "K" && G("Shaker_D3") === "P" && G("FX Alien") === "X" && G("Bass Drum") === "K" && G("Weird") === "",
+          "the guesses: kick, open / closed hat (camelCase, digits), clap, snare before FX, bass, tom, perc, FX, «bass drum» = kick, none");
+    check(SDT.smpTagOf("Deep Kick~k").cat === "K" && SDT.smpTagSet("Deep Kick~K", "S") === "Deep Kick~S" && SDT.smpTagSet("Deep Kick~K", "") === "Deep Kick" &&
+          SDT.smpTagSet("Very Long Kick Name 123", "K") === "Very Long Kick Name 1~K", "the tag: read (any case), changed, removed, a long name cut to 23");
+    const hT = await op.getDirectoryHandle("hrT"); await A.openPane(pT, hT); A.state.tab = "samples"; pT.packSlot = 4; await A.renderAll();
+    for (const n of ["01_Kick 808.wav", "02_HouseOHHA1.wav", "03_Snare~K.wav", "04_Weird.wav", "05_Very Long Kick Name 123.wav"]) await SDT.writeFile(tP, n, wav(480, 220));
+    pT.card.pack(4)._samples = null; await A.renderAll();
+    const names = async () => [...(await SDT.samplesOf(pT.card.pack(4))).values()].map(e => e.file).sort().join(" | ");
+    check(pT.el.querySelector('[data-act="colours"]'), "the Samples tab of a Tracks card: «Colores…»");
+    await A.colourAct(pT, {packs: [4], map: {}}); await sleep(150); pT.card.pack(4)._samples = null;
+    const n1 = await names();
+    check(n1 === "00_Sine.wav | 01_Kick 808~K.wav | 02_HouseOHHA1~O.wav | 03_Snare~K.wav | 04_Weird.wav | 05_Very Long Kick Name 1~K.wav", `guesses written, a tagged one kept, none for no guess: ${n1}`);
+    await A.renderAll();
+    check(pT.items[1].rgb === "#ff0000" && pT.items[2].rgb === "#5e84cc" && !pT.items[0].rgb, "the list shows each sample's colour");
+    await A.colourAct(pT, {packs: [4], map: {}, overwrite: true}); await sleep(150); pT.card.pack(4)._samples = null;
+    check((await names()).includes("03_Snare~S.wav"), "«change those with a colour too»: the snare's wrong tag replaced");
+    await A.colourAct(pT, {packs: [4], remove: true}); await sleep(150); pT.card.pack(4)._samples = null;
+    const n3 = await names();
+    check(!n3.includes("~") && n3.includes("01_Kick 808.wav"), `«remove»: no tags left (${n3})`);
+    const busySeen = [], ob = new W.MutationObserver(() => busySeen.push(W.document.body.classList.contains("busy"))); ob.observe(W.document.body, {attributes: true});
+    await A.colourAct(pT, {chosen: {slots: [4, 2], cat: "X"}}); await sleep(150); pT.card.pack(4)._samples = null; ob.disconnect();
+    const n4 = await names();
+    check(n4.includes("04_Weird~X.wav") && n4.includes("02_HouseOHHA1~X.wav") && n4.includes("01_Kick 808.wav") && busySeen.includes(true), `the chosen samples' colour (FX on 02 and 04, the rest untouched), the page busy meanwhile: ${n4}`);
+    await A.colourAct(pT, {chosen: {slots: [4], cat: ""}}); await sleep(150); pT.card.pack(4)._samples = null;
+    check((await names()).includes("04_Weird.wav"), "a chosen sample's colour taken away");
+  }
+  // (2026-11-30) «Aparato…» in «Entre los dos»: each pane on a device connected in its own view (Hacks / Remix); a stand-in connection
+  {
+    const ready = async v => { A.state.view = v; A.showView(); await sleep(1500); const F = W.HRFRAMES[v].contentWindow; for (let i = 0; i < 60 && !F.SDAPP; i++) await sleep(200); return F.SDAPP; };
+    const HT = await ready("hacks"); await HT.openRoot(await op.getDirectoryHandle("hrT"), HT.panes[0]); HT.state.dev = {card: HT.panes[0].card};
+    const HR2 = await ready("remix"); await HR2.openRoot(await op.getDirectoryHandle("hrR"), HR2.panes[0]); HR2.state.dev = {card: HR2.panes[0].card};
+    A.state.view = "both"; A.showView(); A.state.tab = "samples"; await A.renderAll();
+    await A.deviceAct(pT, "tracks"); await A.deviceAct(pR, "rhythm"); await sleep(200);
+    check(pT.usb === "tracks" && pT.card === HT.state.dev.card && pR.usb === "rhythm" && pR.card === HR2.state.dev.card && pT.items.some(x => !x.empty) && pR.items.some(x => !x.empty) && pT.el.querySelector('[data-act="device"]'),
+          "«Aparato…»: the Tracks of the Hacks view on one side, the Rhythm of the Remix view on the other, their samples listed");
+    HR2.state.dev = null; await A.renderAll();
+    check(pR.kind === null && pR.card === null && pT.usb === "tracks", "the Rhythm disconnected in its view: that side empties, the other stays");
+    HT.state.dev = null; await A.renderAll();
   }
   check(!W.document.body.classList.contains("appmode") && W.HRFRAMES.hacks.hidden && W.HRFRAMES.remix.hidden && W.HRFRAMES.editor.hidden && W.document.getElementById("pane0").offsetHeight > 0, "back to «Entre los dos»: the panes, the frames kept hidden");
   window.RESULT = {pass, fail, lines};

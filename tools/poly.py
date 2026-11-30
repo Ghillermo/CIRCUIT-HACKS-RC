@@ -139,6 +139,20 @@ GN0 = 1                                                                         
 DEFMODE = 0                                                                     # (V4) the voice mode of a project that never set one (use_polydef: poly)
 V8 = False                                                                      # SC48.5 (use_v8)
 V9 = False                                                                      # SC48.5 (use_v9)
+RELNEW = False                                                                  # RC6 (use_relnew)
+
+
+def use_relnew():
+    """RC6 (a fix; the user, 2026-11-30: «latch is active, played poly sequence for a while. now the voice is mono, the latch keeps active and the
+    note changes with the pad, on midi 1», «latched note should stay, but not be changed», «the gate stays active with the last selected pitch even
+    after i let go off the pad»): with two voices on the same note, a note-off let go of the OLDEST (c_pyrel: the held voice of that note with the
+    most age).  A note latched with Shift + key and the same note in the sequence: the sequence's note-off let go of the latched voice; its gate
+    stayed open (the engine still holds the latched note) and every next note took that ringing voice (poly's «no note held» rule): one voice,
+    the last pitch held.  Read on the device (S759D, 2026-11-30): the latched C (48) sounding but not held, the other voices off.  Now the newest
+    held voice of that note is let go (the same size: 255 - age instead of age + 1)."""
+    global RELNEW
+    RELNEW = True
+
 
 
 def use_v7():
@@ -510,7 +524,8 @@ def arm_code(base, L, prev, head_on, head_off):
     E(ldrb_imm, 3, 5, O_CNT); E(movs_imm, 0, 0); E(mov_reg, 11, 0); E(movs_imm, 6, 0)
     a.label("rl_f"); vptr(1, 6); E(ldrb_imm, 2, 1, VS); E(lsrs_imm, 2, 2, 2); E(b_cond, "rl_f2", "lo")
     E(ldrb_imm, 2, 1, VN); E(cmp_reg, 2, 4); E(b_cond, "rl_f2", "ne")
-    E(ldrb_imm, 2, 1, VA); E(subs_reg, 2, 3, 2); E(lsls_imm, 2, 2, 24); E(lsrs_imm, 2, 2, 24); E(adds_imm8, 2, 1)
+    if RELNEW: E(ldrb_imm, 2, 1, VA); E(subs_reg, 2, 3, 2); E(raw, h(0x43D2)); E(lsls_imm, 2, 2, 24); E(lsrs_imm, 2, 2, 24)   # (RELNEW) 255 - age: the newest   (mvns r2, r2)
+    else: E(ldrb_imm, 2, 1, VA); E(subs_reg, 2, 3, 2); E(lsls_imm, 2, 2, 24); E(lsrs_imm, 2, 2, 24); E(adds_imm8, 2, 1)
     E(cmp_reg, 2, 0); E(b_cond, "rl_f2", "ls"); E(mov_reg, 0, 2); E(mov_reg, 11, 1)
     a.label("rl_f2"); E(adds_imm8, 6, 1); E(cmp_imm, 6, NV); E(b_cond, "rl_f", "lo")
     E(mov_reg, 1, 11); E(cmp_imm, 1, 0); E(b_cond, "rl_x", "eq")

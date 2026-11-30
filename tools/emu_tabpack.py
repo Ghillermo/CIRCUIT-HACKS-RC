@@ -77,6 +77,8 @@ def main(img, man, prev, pman):
     mfx = [n for n in info["tables"] if n in want]
     # the Master FX tables: found by content in RAM (their addresses are in build_sc17's code, not in the report)
     ram = bytes(uc.mem_read(TP.RAM[0], TP.RAM[1] - TP.RAM[0]))
+    if "AFTAB" in info["tables"]:                                         # (Alpha 7.53, tabpack.use_more) AFTAB in the backup SRAM
+        ram += bytes(uc.mem_read(TP.BKP[0], TP.BKP[1] - TP.BKP[0]))
     found = [n for n in mfx if ram.find(struct.pack("<128I", *[v & 0xFFFFFFFF for v in want[n]])) >= 0]
     check(len(found) == len(mfx), f"Master FX tables rebuilt: {found}")
     check(info["saved"] > 2000, f"saved {info['saved']} B")

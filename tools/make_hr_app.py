@@ -62,6 +62,9 @@ def main():
         PE.main()
     a_editor = js_string(PE.page())
     demos = json.dumps(PE.data()["examples"], separators=(",", ":"))
+    import base64                                      # (2026-11-25) the Hacks bank (docs/bank, tools/make_bank.py) as window.HR_BANK
+    bank = json.dumps([dict(name=f.stem[:2] + " " + f.read_bytes()[44:60].decode("ascii").rstrip(), b64=base64.b64encode(f.read_bytes()).decode())
+                       for f in sorted((HERE.parent / "docs" / "bank").glob("*.ctm"))], separators=(",", ":"))
     page = f"""<!doctype html>
 <html lang="es">
 <head>
@@ -74,6 +77,7 @@ def main():
   #views {{ display:flex; gap:6px; padding:6px 12px 0; }} #views button.on {{ background:var(--acc, #1f6feb); color:#fff; }}
   body.appmode {{ display:flex; flex-direction:column; height:100vh; margin:0; overflow:hidden; }}
   body.appmode #tabs, body.appmode #notice, body.appmode main, body.appmode footer, body.appmode #bBackup, body.appmode #sub, body.appmode header .lang, body.appmode header .fw {{ display:none; }}
+  body.appmode.busy footer {{ display:block; flex:none; padding:6px 12px; }}   /* (2026-11-30) a task of this page from the Hacks / Remix views: its progress and log */
   #appview:not([hidden]) {{ flex:1; min-height:0; display:flex; flex-direction:column; }} #appview iframe {{ flex:1; min-height:0; width:100%; border:0; display:block; }} #appview iframe[hidden] {{ display:none; }}
   #fwnav {{ display:flex; gap:6px; padding:6px 12px; }} #fwnav[hidden] {{ display:none; }} #fwnav button.on {{ background:var(--acc, #1f6feb); color:#fff; }}
   header .fw {{ display:flex; gap:6px; }}
@@ -100,6 +104,7 @@ def main():
 <script id="core-rhythm">{r_js}</script>
 <script id="apps">window.HR_APPS = {{hacks: {a_hacks}, remix: {a_remix}, editor: {a_editor}, hinst: {a_hinst}}};</script>
 <script id="demos">window.HR_DEMOS = {demos};</script>
+<script id="bank">window.HR_BANK = {bank};</script>
 <script id="ui">
 {ui}
 </script>
@@ -113,10 +118,10 @@ def main():
     if CHECK:
         old = (HERE / "hr_app.html").read_text(encoding="utf-8")
         if old == page:
-            print("hr_app.html: up to date (Hacks app, Remix app, installer, patch editor, demo patches, hr_ui.js)")
+            print("hr_app.html: up to date (Hacks app, Remix app, installer, patch editor, demo patches, the bank, hr_ui.js)")
             return 0
         parts = {"tools/sd_app.html (the Hacks view and SDT)": a_hacks, "the Remix app (" + str(RM_PUB if RM_PUB.exists() else RM_APP) + ")": a_remix,
-                 "tools/rc_uploader.html": a_hinst, "the patch editor": a_editor, "docs/patches": demos, "tools/hr_ui.js": ui, "the Rhythm core": r_js}
+                 "tools/rc_uploader.html": a_hinst, "the patch editor": a_editor, "docs/patches": demos, "docs/bank": bank, "tools/hr_ui.js": ui, "the Rhythm core": r_js}
         stale = [k for k, v in parts.items() if v not in old]
         print("hr_app.html: OUT OF DATE, rebuild with python tools/make_hr_app.py; changed: " + (", ".join(stale) or "the page around them"))
         return 1

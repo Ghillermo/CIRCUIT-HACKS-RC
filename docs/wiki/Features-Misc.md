@@ -71,7 +71,7 @@ Nothing of the mod writes or deletes in the pack of the Circuit’s internal mem
 **Keep in mind:**
 
 - The **«S»** build is the RC with everything the mod would write or delete on the card or in the internal memory refused (Save turns red): saving the capture with the project, swaps and copies between packs, own-synth patches, saving the synth patch, copying projects and deleting packs. The original's saves work.
-- The **RC** has everything marked «since RCx» in the docs; the **beta** adds what is marked «Beta 5.56 only».
+- The **RC** has everything marked «since RCx» in the docs; the **beta** adds what is marked «from RC6».
 - Installing restarts the device: what was not saved is lost; projects, packs and settings stay. Projects and packs saved with the mod also open on the official firmware, which ignores the mod's data.
 - The **card and device app** organises the card and the device from a computer: open it [online](https://ghillermo.github.io/CIRCUIT-HACKS-RC/app.html) in Chrome or Edge, or download [`hr_app.zip`](https://ghillermo.github.io/CIRCUIT-HACKS-RC/hr_app.zip) (it also moves samples, patterns and FM patches to a Circuit Rhythm). [Card and device app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#app-sd) · [Installing and going back](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#instalar)
 
@@ -93,5 +93,5 @@ MIDI engine: CC 74/71/79/73/75/70/72/91/59/26/27/20/21/37/39/30/31/52/54 + NRPN 
 
 - Values 0-127; bipolar parameters have 64 at the centre. Filter mode: 0 stock EQ tilt, 1 band pass, 2 notch, 3 comb, 4 DJ; distortion type: 0 stock, 1 soft, 2 hard, 3 fold; bitcrush 0-15; start and cut 0-120.
 - In the granular engine, page 2's numbers mean other things (TUNE = pitch, FINE = size, WAVE = position…). The drums' stock knobs and the device's own parameters keep the numbers of Novation's Programmer's Reference Guide.
-- *(Beta 5.56 only)* The page and knob of several engine numbers change, and TUNE 2 (CC 37) becomes OSC 2's ratio, ¼ … 31.
+- *(From RC6)* The page and knob of several engine numbers change, and TUNE 2 (CC 37) becomes OSC 2's ratio, ¼ … 31.
 - The full table, with the page and knob of every number: [MIDI: own behaviours, new CCs and NRPNs](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#midi).

@@ -735,6 +735,27 @@ def use_vadrum():
     VADRUM = True
 
 
+VDPERC = False                                  # Alpha 7.55 (use_vdperc)
+VD_CK = 40                                      # (VDPERC) the OSC2 block's word (free in every mode: no code, no ARM writes it) with the click's level
+MT_W, MT_I, MT_PH = 34, 35, 28                  # (VDPERC) OSC2 block words, free with one oscillator: the metallic weight / 3, 4 x OSC1's increment, the six
+                                                #   phases (OSC2's supersaw phases: poly already exchanges them per voice through the Y extension)
+MT_R = (1.0, 1.4827, 1.8003, 2.5460, 2.6303, 3.8967)   # (VDPERC) the six squares' ratios (the classic analogue cymbal / hi-hat oscillator bank)
+
+
+def use_vdperc():
+    """Alpha 7.55 (the user, 2026-11-29: «I want the VA-drum to allow more percussive sounds: kicks, hats, snares»; chose «Fuente metálica»,
+    «Bombo: barrido y clic», metallic on «WAVE's square end», the click by «Velocity», the sweep «Double, re-tune the bank»):
+      * the pitch envelope reaches twice as far in the VA-drum (about 4 octaves): modterm(5)'s scale is 0x300000 and the other engines put ENV / 2
+        in OSC1 + 23 (VD_EP), so the oscillator's envelope -> pitch is as before;
+      * a click at each hit, from the velocity: a new note sets the click level (OS2 + VD_CK) = (velocity / 128)^2; each block of a VA-drum the
+        noise level gets it and it falls to 0.45 (a burst of about 2 ms, through the track's filter like the noise);
+      * the metallic source: with the VA-drum and one oscillator, the square's morph weight goes to six squares at fixed inharmonic ratios
+        (MT_R) of the note's increment, added per sample after the four waves (WAVE's square end = metallic; sine, triangle, saw as before);
+        phases at OS2 + 28..33, 4 x the increment at OS2 + 35, the weight / 3 at OS2 + 34 (0 = off)."""
+    global VDPERC
+    VDPERC = True                                # (the chain switches VADRUM / POLY2 / OSCSUB on later: checked where the code is made)
+
+
 def use_stglide():
     global STGLIDE
     STGLIDE = True
@@ -849,6 +870,7 @@ def code(base, tabs, premix, ret_old):
             e("move a,x:(r7+%d)" % (SM_N - DFLAGS_OFF))
             L(p + "nsn")
         if VADRUM:                                                               # a new note: the two extra envelopes start from the top (DFLAGS bit 3: from the velocity)
+            if VDPERC: e("move %s,a" % X(VEL), "asl #16,a,a", "move a,x0", "mpy x0,x0,a", "move a,x:(r7+%d)" % (OS2B0 - OSB0 + VD_CK - DFLAGS_OFF))   # (VDPERC) the click
             e("move #>$7fffff,x0", "move x:(r7),a", "and #>8,a"); a.emit(J("eq"), p + "vt")
             e("move %s,a" % X(VEL), "asl #16,a,a", "move a,x0")
             L(p + "vt"); e("move x0,x:(r7+1)", "move x0,x:(r7+2)")
@@ -938,12 +960,19 @@ def code(base, tabs, premix, ret_old):
             e("move a,x:(r7+4)")
         if VADRUM:
             e("move x:(r7),a", "and #>4,a"); a.emit(J("ne"), p + "vd")
-            if OSC1X: e("move %s,x0" % X(ENV), "move x0,x:(r7+1)", "move x0,x:(r7+2)"); a.emit(J("al"), p + "vx2")
+            if VDPERC:                                                           # (VDPERC) the pitch's ENV / 2 (the scale doubled)
+                e("move %s,b" % X(ENV), "move b,x:(r7+1)", "asr b", "move b,x:(r7+2)")
+                if not OSC1X: e("move #>0,x0", "move x0,x:(r7+4)")
+                a.emit(J("al"), p + "vx2")
+            elif OSC1X: e("move %s,x0" % X(ENV), "move x0,x:(r7+1)", "move x0,x:(r7+2)"); a.emit(J("al"), p + "vx2")
             else: e("move %s,x0" % X(ENV), "move x0,x:(r7+1)", "move x0,x:(r7+2)", "move #>0,x0", "move x0,x:(r7+4)"); a.emit(J("al"), p + "vx2")    # the other engines: one envelope for everything, no noise
             L(p + "vd")
             for par, off in ((P_SUS, 2), (P_REL, 1)):                            # the decays of the pitch and the filter envelopes
                 e("move %s,b" % X(par), "asr b", "add #>64,b"); ld_tab("TDEC", "b", "x0"); e("mpy x0,x0,a", "move a,x0", "move x:(r7+%d),y0" % off, "mpy y0,x0,a", "move a,x:(r7+%d)" % off)   # (the coefficient squared: twice as fast as the VCA table, 20 ms at 0)
             e("move %s,a" % X(P_LRATE), *(("add #>64,a",) if LFOSYNC else ()), "asl #15,a,a", "move a,x:(r7+4)")        # the noise level (LRATE 127 = 0.5, the level of the oscillator; LFOSYNC: v + 64)
+            if VDPERC:                                                           # (VDPERC) + the click, which falls to 0.45 each block
+                ck = "x:(r7+%d)" % (OS2B0 - OSB0 + VD_CK - DFLAGS_OFF)
+                e("move %s,x0" % ck, "add x0,a", "move a,x:(r7+4)", "move #>$39999a,y0", "mpy y0,x0,b", "move b,%s" % ck)
             e("move x:(r7+3),x0", "move #>$%x,y0" % LCG_K, "mpy y0,x0,a", "asr a", "move a0,b", "add #>$%x,b" % LCG_C, "move b1,x:(r7+3)", "move b1,%s" % X(LV))   # LV = a random value per block
             L(p + "vx2")
         # ---- filter: type 0 (DJ) = FILT bipolar, low-pass left / high-pass right, centre off; types 1 band-pass, 2 notch, 3 tilt EQ: FILT = the cutoff (tilt: the direction),
@@ -1074,7 +1103,7 @@ def code(base, tabs, premix, ret_old):
                 if GLIDE: e("move x:(r3+%d),x0" % GO_OFF, "add x0,a")                     # the glide / the unison's detune (OSC1's word for both oscillators)
                 if GLIDE2: e("move x:(r3+%d),x0" % (OS2B0 - OSB0 + GT_OFF), "add x0,a")    # (GLIDE2) the track's glide
                 e("move %s,b" % ox(OW, 1), "asl #9,b,b", "add b,a")
-                modterm(5, "x:(r3+%d)" % VD_EP if VADRUM else X(ENV), 0x180000); e("add b,a")
+                modterm(5, "x:(r3+%d)" % VD_EP if VADRUM else X(ENV), 0x300000 if VDPERC else 0x180000); e("add b,a")
                 modterm(4, X(LV), 0x060000); e("add b,a")
                 e("tst a"); a.emit(J("ge"), p + "s1" + lab); e("clr a")
                 L(p + "s1" + lab); e("cmp #>$7effff,a"); a.emit(J("le"), p + "s2" + lab); e("move #>$7effff,a")
@@ -1145,6 +1174,14 @@ def code(base, tabs, premix, ret_old):
                     e("move %s,x0" % ox(OW, SS_W), "move %s,y0" % ox(OW, 17), "mpy y0,x0,b", "move y0,a", "asr b", "sub b,a", "asr a", "move a,%s" % ox(OW, 17),
                       "asr #3,b,b", "move b,%s" % ox(OW, SS_W))
                 if WT: L(p + "we" + lab)
+                if VDPERC:                                                            # (VDPERC) the VA-drum with one oscillator: the square's weight -> the metallic bank
+                    M2 = OS2B0 - OSB0
+                    e("move x:(r3+%d),b" % DFLAGS_OFF, "and #>6,b", "cmp #>4,b"); a.emit(J("ne"), p + "mtn" + lab)
+                    if WT: e("move x:>$%x,b" % WT_F, "tst b"); a.emit(J("ne"), p + "mtn" + lab)
+                    e("move %s,x0" % ox(OW, 18), "move #>$2aaaab,y0", "mpy y0,x0,b", "move b,x:(r3+%d)" % (M2 + MT_W), "clr b", "move b,%s" % ox(OW, 18))
+                    e("move %s,b" % ox(OW, inc_off), "asl #2,b,b", "move b,x:(r3+%d)" % (M2 + MT_I)); a.emit(J("al"), p + "mtx" + lab)
+                    L(p + "mtn" + lab); e("clr b", "move b,x:(r3+%d)" % (M2 + MT_W))
+                    L(p + "mtx" + lab)
             if OSC4 and not any(getattr(f_, "om", 0) for f_ in subs):
                 def om_subs():
                     L("om_mm")                                                        # a += LFO x x:(r0)+ + env x x:(r0)+ (depths -64..63 = +-1); clobbers b, x0, y0
@@ -1444,6 +1481,16 @@ def code(base, tabs, premix, ret_old):
             e("move x:(r3+11),x0", "move x:(r3+10),a", "add x0,a", "move a1,x:(r3+10)", "move a1,x1", "clr a")
             if SUPERSAW: a.emit(lambda t: [0x0BF080, t], p + "wv")
             else: waves("r3")
+            if VDPERC:                                                            # (VDPERC) the metallic bank: six squares, +-0.5 x the weight / 3 each
+                assert VADRUM and POLY2 and OSCSUB and SUPERSAW
+                M2 = OS2B0 - OSB0
+                e("move x:(r3+%d),y1" % (M2 + MT_W), "move y1,b", "tst b"); a.emit(J("eq"), p + "mts")
+                e("move x:(r3+%d),x0" % (M2 + MT_I))
+                for k, r in enumerate(MT_R):
+                    ph = "x:(r3+%d)" % (M2 + MT_PH + k)
+                    e("move %s,b" % ph, "move #>$%x,y0" % min(0x7fffff, int(round(r / 4 * (1 << 23)))), "mac y0,x0,b", "move b1,%s" % ph,
+                      "move b1,b", "asr #23,b,b", "and #>$800000,b", "eor #>$c00000,b", "move b1,y0", "mac y1,y0,a")
+                L(p + "mts")
             if OSC1X:                                                             # (OSC1X) the sub: its phase at half the increment, a square with soft edges, x level
                 e("move x:(r3+11),b", "asr b", "move x:(r3+%d),y0" % SX_PH, "add y0,b", "move b1,x:(r3+%d)" % SX_PH,
                   "move b1,b", "asl #5,b,b", "move b,y0", "move x:(r6+$%x),x0" % (OM_T - VB0 + SX_OFF + 3), "mpy y0,x0,b", "add b,a")

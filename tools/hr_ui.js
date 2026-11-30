@@ -164,7 +164,7 @@ function showView() {
   for (const [k, f] of Object.entries(frames)) f.hidden = k !== key;
   if (app && !frames[key] && window.HR_APPS) {
     const f = document.createElement("iframe");
-    f.setAttribute("allow", "midi; clipboard-write");
+    f.setAttribute("allow", "midi *; clipboard-write *");   // (2026-11-30) «*»: opened as a file (file://) the page has an opaque origin, which the default «self / src» never matches: MIDI was refused in the frames
     f.title = ({hacks: "Hacks", remix: "Remix", editor: T("Editor de patches", "Patch editor"), fwhacks: T("Instalador de Hacks", "Hacks installer"), fwremix: T("Instalador de Remix", "Remix installer")})[key];
     if (key === "fwremix") f.onload = () => { try { const b = f.contentDocument.querySelector('[data-tab="firmware"]'); if (b) b.click(); } catch (_) { /* not reachable */ } };
     f.srcdoc = window.HR_APPS[key === "fwhacks" ? "hinst" : key === "fwremix" ? "remix" : key]; box.append(f); frames[key] = f;
@@ -185,12 +185,43 @@ function ask(title, html, buttons) {
   return new Promise(res => { d.onclick = e => { const i = e.target.dataset ? e.target.dataset.i : undefined; if (i === undefined) return; d.close(); res(buttons[+i][1]); }; d.oncancel = () => res(null); d.showModal(); });
 }
 const say = (t, h) => ask(t, h, [["OK", true, "pri"]]);
+/* (2026-11-30, the user: «I couldn't see any signal that the app was working … Add progress bar to all bulk operations») every task of this page:
+   the bar, «done / total · bytes · speed · time left · the item» (as the Hacks app's run), the device's bytes counted over USB; from the Hacks /
+   Remix views (the footer hidden there) the footer shows while it runs and 4 s after */
+const mbOf = x => (x / 1048576).toFixed(x < 10485760 ? 2 : 1) + " MB";
+let runEnd = 0;
+async function reading(title, fn) {                         // a read before a dialog (not a task: no log, no redraw): the bar and its text only
+  clearTimeout(runEnd); document.body.classList.add("busy");
+  const prog = $("prog"), txt = $("progtxt"); prog.hidden = false; prog.removeAttribute("value");
+  try { await fn((name, i, n) => { prog.max = n; prog.value = i; txt.textContent = `${title} · ${i + 1} / ${n} · ${name}`; txt.hidden = false; }); }
+  finally { prog.hidden = true; txt.hidden = true; if (!state.busy) runEnd = setTimeout(() => document.body.classList.remove("busy"), 400); }
+}
 async function run(title, fn) {
   if (state.busy) return; state.busy = true; log(title + " …");
-  const prog = $("prog"); prog.hidden = false; prog.removeAttribute("value");
-  const ctx = {backup: state.backup, progress: (name, i, n) => { prog.max = n; prog.value = i; }};
+  clearTimeout(runEnd); document.body.classList.add("busy");
+  const prog = $("prog"), txt = $("progtxt"); prog.hidden = false; prog.removeAttribute("value");
+  const m = {total: 0, done: 0, t0: Date.now(), name: "", i: 0, n: 0};
+  const show = () => {
+    const s = (Date.now() - m.t0) / 1000, rate = s > 0.5 ? m.done / s : 0, parts = [];
+    if (m.total) {
+      prog.max = m.total; prog.value = Math.min(m.done, m.total);
+      parts.push(`${Math.min(100, Math.floor(100 * m.done / m.total))} %`, `${mbOf(m.done)} / ${mbOf(m.total)}`);
+      if (rate) { const left = Math.ceil(Math.max(0, m.total - m.done) / rate); parts.push(`${Math.round(rate / 1024)} KB/s`, `${T("quedan", "left")} ${Math.floor(left / 60)}:${SDT.pad2(left % 60)}`); }
+    } else {
+      if (m.n) { prog.max = m.n; prog.value = m.i; parts.push(`${m.i} / ${m.n}`); }
+      if (m.done) parts.push(mbOf(m.done) + (rate ? ` · ${Math.round(rate / 1024)} KB/s` : ""));
+    }
+    if (m.name) parts.push(m.name);
+    txt.textContent = parts.join(" · "); txt.hidden = !parts.length;
+  };
+  const ctx = {backup: state.backup, progress: (name, i, n) => { m.name = name; m.i = i; m.n = n; show(); },
+               total: n => { m.total = n; m.done = 0; m.t0 = Date.now(); show(); }, add: n => { m.done += n; show(); }};
+  const devs = ["tracks", "rhythm"].map(devApp).filter(H => H && H.state.dev && H.state.dev.dev);
+  for (const H of devs) H.state.dev.dev.meter = ctx.add;
   try { await fn(ctx); log(title + ": " + T("hecho", "done"), "ok"); } catch (e) { log(title + ": " + (e && e.message || e), "bad"); console.error(e); }
-  prog.hidden = true; state.busy = false;
+  for (const H of devs) if (H.state.dev && H.state.dev.dev) H.state.dev.dev.meter = null;
+  prog.hidden = true; txt.hidden = true; state.busy = false;
+  runEnd = setTimeout(() => document.body.classList.remove("busy"), 4000);
   await renderAll();
 }
 
@@ -208,19 +239,22 @@ async function kindOf(dir) {
 }
 async function openPane(p, dir) {
   const k = await kindOf(dir);
-  p.kind = k; p.dir = dir; p.card = null; p.packSlot = null; p.sess = null; p.sel.clear();
+  p.kind = k; p.dir = dir; p.card = null; p.usb = false; p.packSlot = null; p.sess = null; p.sel.clear();
   if (k !== "folder") { p.card = await (k === "rhythm" ? SDR : SDT).Card.open(dir); p.packSlot = p.card.packs.length ? p.card.packs[0].slot : null; }
   log(`${T("Abierta", "Opened")}: ${dir.name} (${kindLabel(k)})`);
   await renderAll();
 }
-const kindLabel = k => ({tracks: "Hacks · Circuit Tracks", rhythm: "Remix · Circuit Rhythm", folder: T("carpeta", "folder"), demos: T("parches demo", "demo patches")})[k] || "";
+const kindLabel = k => ({tracks: "Hacks · Circuit Tracks", rhythm: "Remix · Circuit Rhythm", folder: T("carpeta", "folder"), demos: T("banco y parches demo", "bank and demo patches")})[k] || "";
 /* (2026-11-10) the demo patches (docs/patches, tools/make_examples.py: 33 classic sounds + the 48 FM instruments; window.HR_DEMOS from make_hr_app.py)
    as a read-only source of the Patches tab: copy them into a Tracks or Rhythm card, a folder, or open them in the editor */
+/* (2026-11-25, the user: «prepara un banco de patches de alta calidad … inclúyelos en la app sd») the Hacks bank (docs/bank, tools/make_bank.py:
+   64 patches = a pack's 4 pages, a category per row; window.HR_BANK) before the demo patches */
+const DEMO_ALL = () => [...(window.HR_BANK || []).map(d => ({...d, bank: true})), ...(window.HR_DEMOS || [])];
 const demoBytes = d => { const t = atob(d.b64), u = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) u[i] = t.charCodeAt(i); return u; };
 async function openDemos(p) {
-  p.kind = "demos"; p.dir = {name: T("Parches demo", "Demo patches")}; p.card = null; p.packSlot = null; p.sess = null; p.sel.clear();
+  p.kind = "demos"; p.dir = {name: T("Banco Hacks y parches demo", "Hacks bank and demo patches")}; p.card = null; p.usb = false; p.packSlot = null; p.sess = null; p.sel.clear();
   if (state.tab !== "fm") state.tab = "fm";
-  log(T("Abiertos los parches demo", "Demo patches opened") + ` (${(window.HR_DEMOS || []).length})`);
+  log(T("Abiertos el banco Hacks y los parches demo", "The Hacks bank and the demo patches opened") + ` (${DEMO_ALL().length})`);
   await renderAll();
 }
 /* the colour the device shows a custom patch in (its engine: MIDI 1 / 2's Preset slots), SDT.customColour */
@@ -239,7 +273,7 @@ async function folderFiles(p) {
 }
 async function loadItems(p) {
   const tab = state.tab;
-  if (p.kind === "demos") return tab !== "fm" ? [] : (window.HR_DEMOS || []).map((d, i) => { const pad = demoBytes(d); return {slot: i, empty: false, name: d.name.slice(3), extra: engineOf(pad), rgb: patchRgb(pad), demo: d}; });
+  if (p.kind === "demos") return tab !== "fm" ? [] : DEMO_ALL().map((d, i) => { const pad = demoBytes(d); return {slot: i, empty: false, name: (d.bank ? T("Banco · ", "Bank · ") : "") + d.name.slice(3), extra: engineOf(pad), rgb: patchRgb(pad), demo: d}; });
   if (p.kind === "folder") {
     const F = (await folderFiles(p)).map((f, i) => ({slot: i, empty: false, name: f.n, file: f}));
     if (tab === "fm") for (const x of F) if (/\.ctm$/i.test(x.name)) { try { const pad = new Uint8Array(await (await x.file.h.getFile()).arrayBuffer()); x.rgb = patchRgb(pad); if (x.rgb) x.extra = engineOf(pad); } catch (_) { /* unreadable */ } }
@@ -259,7 +293,11 @@ async function loadItems(p) {
     return out;
   }
   const pl = place(p); if (!pl) return [];
-  if (tab === "samples") return (p.kind === "rhythm" ? SDR.Samples : SDT.Drums).list(pl);
+  if (tab === "samples") {
+    const L = await (p.kind === "rhythm" ? SDR.Samples : SDT.Drums).list(pl);
+    if (p.kind === "tracks") for (const x of L) { const c = !x.empty && smpCat(SDT.smpTagOf(x.name).cat); if (c) x.rgb = c[3]; }   // (Alpha 7.59) its colour tag
+    return L;
+  }
   if (tab === "projects") return core(p).Projects.list(pl);
   if (tab === "patterns") {
     const m = await core(p).sessionsOf(pl.pack);
@@ -359,20 +397,35 @@ async function copyAct(p) {
    carries since Beta 5.58, the 33 classics, or all 81) into the custom-patch slots of one or several packs of that card from a start slot;
    «A varios packs…» next to Copy (Patches and Samples): the chosen rows into the same slots of several packs of the other side's card.
    opts = {set, packs, start} (the tests) skips the dialog. */
-const DEMO_SETS = () => { const n = (window.HR_DEMOS || []).length; return [["fm", T("Sonidos de partida del FM (48)", "FM starter sounds (48)"), 33, n], ["classic", T("Sonidos clásicos (33)", "Classic sounds (33)"), 0, 33], ["all", T("Todos los parches demo", "All the demo patches") + ` (${n})`, 0, n]]; };
+const DEMO_SETS = () => {
+  const d = window.HR_DEMOS || [], b = window.HR_BANK || [];
+  return [["bank", T("Banco Hacks", "Hacks bank") + ` (${b.length}: ${T("4 páginas, una categoría por fila", "4 pages, a category per row")})`, b],
+          ["fm", T("Sonidos de partida del FM (48)", "FM starter sounds (48)"), d.slice(33)], ["classic", T("Sonidos clásicos (33)", "Classic sounds (33)"), d.slice(0, 33)],
+          ["all", T("Todos los parches demo", "All the demo patches") + ` (${d.length})`, d]];
+};
+/* (2026-11-25, the user: «incluye opciones para instalar en todos los packs, sobreescribiendo y sin sobreescribir otros parches guardados»):
+   the mode of an upload into packs: replace = the slots in use replaced; skip = the slots in use kept (that patch not written there);
+   free = only into free slots (from the start slot on, in order, the slots in use passed over) */
+const PUT_MODES = () => [["replace", T("Sustituir los huecos ocupados", "Replace the slots in use")], ["skip", T("No sobrescribir: saltar los huecos ocupados", "Do not overwrite: skip the slots in use")],
+                         ["free", T("No sobrescribir: solo en los huecos libres, seguidos", "Do not overwrite: only into free slots, in order")]];
+const modeSelect = () => `<p><label>${T("Huecos ocupados", "Slots in use")} <select data-pm>${PUT_MODES().map(m => `<option value="${m[0]}">${esc(m[1])}</option>`).join("")}</select></label></p>`;
 function packChecks(card, chosen) {
-  return `<p class="dim" style="margin-bottom:4px">${T("Packs de destino", "Target packs")}</p><div style="max-height:150px;overflow:auto;margin-bottom:8px">` +
+  return `<p class="dim" style="margin-bottom:4px">${T("Packs de destino", "Target packs")} · <label><input type="checkbox" data-pkall> ${T("Todos los packs", "All the packs")} (${card.packs.length})</label></p><div style="max-height:150px;overflow:auto;margin-bottom:8px">` +
     card.packs.map(x => `<label style="display:block"><input type="checkbox" data-pk="${x.slot}"${x.slot === chosen ? " checked" : ""}> ${SDT.pad2(x.slot)} ${esc(x.name)}</label>`).join("") + "</div>";
 }
-async function toPacks(q, packs, start, items, title) {        // items: getters -> {name, pad / rec / bytes}; into each pack's slots start.. (the current tab)
-  const was = q.packSlot; let done = 0, skipped = 0;
+async function toPacks(q, packs, start, items, title, mode = "replace") {   // items: getters -> {name, pad / rec / bytes}; into each pack's slots start.. (the current tab)
+  const was = q.packSlot; let done = 0, skipped = 0, kept = 0;
   await run(title, async ctx => {
     for (const pk of packs) {
-      q.packSlot = pk; let cap = 64;
-      try { cap = (await loadItems(q)).length || cap; } catch (_) { /* keep 64 */ }
+      q.packSlot = pk; let cap = 64, cur = [];
+      try { cur = await loadItems(q); cap = cur.length || cap; } catch (_) { /* keep 64 */ }
+      const used = n => !!(cur[n] && !cur[n].empty);
+      let at = start;                                          // (free) the next free slot
       for (let i = 0; i < items.length; i++) {
-        const n = start + i;
+        let n = start + i;
+        if (mode === "free") { while (at < cap && used(at)) at++; n = at++; }
         if (n >= cap) { skipped++; continue; }
+        if (mode === "skip" && used(n)) { kept++; continue; }
         const x = await items[i]();
         if (!x) { skipped++; continue; }
         try { await putItem(q, n, x, ctx); done++; } catch (e) { log(`${SDT.pad2(pk)} · ${SDT.pad2(n)} ${x.name}: ${e.message || e}`, "bad"); skipped++; }
@@ -382,59 +435,204 @@ async function toPacks(q, packs, start, items, title) {        // items: getters
     }
   });
   q.packSlot = was; q.sel.clear();
-  const msg = T(`${done} escritos en ${packs.length} pack(s)`, `${done} written into ${packs.length} pack(s)`) + (skipped ? T(`, ${skipped} saltados (sin hueco o con error)`, `, ${skipped} skipped (no slot or an error)`) : "");
+  const msg = T(`${done} escritos en ${packs.length} pack(s)`, `${done} written into ${packs.length} pack(s)`) + (kept ? T(`, ${kept} huecos ocupados respetados`, `, ${kept} slots in use kept`) : "") +
+              (skipped ? T(`, ${skipped} saltados (sin hueco libre o con error)`, `, ${skipped} skipped (no free slot or an error)`) : "");
   if (skipped) log(msg, "bad"); else log(msg);
   await renderAll();
 }
 async function loadDemosAct(p, opts) {
   if (!p.card || !fwOK(p.kind)) return say(T("Sin tarjeta", "No card"), T("Abre una tarjeta del Tracks o del Rhythm (con el firmware Hacks / Remix: los parches custom).", "Open a Tracks or Rhythm card (with the Hacks / Remix firmware: the custom patches)."));
-  const sets = DEMO_SETS(); let set = "fm", packs = [p.packSlot], start = 0;
+  const sets = DEMO_SETS(); let set = "bank", packs = [p.packSlot], start = 0, mode = "replace";
   if (!opts) {
-    const pr = ask(T("Sonidos de partida", "Starter sounds"),
-      `<p>${T("Los parches demo de la app en los huecos de parches custom de los packs elegidos: los sonidos de partida del FM ya no van en el firmware (desde la Beta 5.58).", "The app's demo patches into the custom-patch slots of the chosen packs: the FM starter sounds are no longer in the firmware (since Beta 5.58).")}</p>` +
+    const pr = ask(T("Banco y sonidos de partida", "Bank and starter sounds"),
+      `<p>${T("El banco Hacks o los parches demo de la app en los huecos de parches custom de los packs elegidos (los sonidos de partida del FM ya no van en el firmware desde la Beta 5.58). El banco ocupa los 64 huecos de un pack: desde el hueco 00, cada fila de 8 de la vista Preset es una categoría.", "The Hacks bank or the app's demo patches into the custom-patch slots of the chosen packs (the FM starter sounds are no longer in the firmware since Beta 5.58). The bank fills a pack's 64 slots: from slot 00, each row of 8 of the Preset view is a category.")}</p>` +
       `<p><label>${T("Juego", "Set")} <select data-ds>${sets.map(s => `<option value="${s[0]}">${esc(s[1])}</option>`).join("")}</select></label></p>` +
       `<p><label>${T("Desde el hueco", "From slot")} <select data-dt>${Array.from({length: 64}, (_, i) => `<option value="${i}">${SDT.pad2(i)}</option>`).join("")}</select></label></p>` +
-      packChecks(p.card, p.packSlot) + `<p class="dim" data-dw></p>`,
+      modeSelect() + packChecks(p.card, p.packSlot) + `<p class="dim" data-dw></p>`,
       [[T("Subir", "Upload"), true, "pri"], [T("Cancelar", "Cancel"), false]]);
-    const D = $("dlg"), ds = D.querySelector("[data-ds]"), dt = D.querySelector("[data-dt]"), dw = D.querySelector("[data-dw]"), go = D.querySelector('[data-i="0"]');
+    const D = $("dlg"), ds = D.querySelector("[data-ds]"), dt = D.querySelector("[data-dt]"), dw = D.querySelector("[data-dw]"), pm = D.querySelector("[data-pm]"), go = D.querySelector('[data-i="0"]');
     const upd = () => {
-      const s = sets.find(x => x[0] === ds.value), n = s[3] - s[2], st = +dt.value, cnt = D.querySelectorAll("[data-pk]:checked").length, over = Math.max(0, st + n - 64);
-      dw.textContent = T(`${n} parches × ${cnt} pack(s), huecos ${SDT.pad2(st)}-${SDT.pad2(Math.min(63, st + n - 1))}${over ? ` (${over} no caben)` : ""}; los huecos ocupados se sustituyen${state.backup ? " (con copia antes)" : ""}.`,
-                         `${n} patches × ${cnt} pack(s), slots ${SDT.pad2(st)}-${SDT.pad2(Math.min(63, st + n - 1))}${over ? ` (${over} do not fit)` : ""}; slots in use are replaced${state.backup ? " (a backup first)" : ""}.`);
+      const s = sets.find(x => x[0] === ds.value), n = s[2].length, st = +dt.value, cnt = D.querySelectorAll("[data-pk]:checked").length, over = Math.max(0, st + n - 64);
+      const how = {replace: T(`los huecos ocupados se sustituyen${state.backup ? " (con copia antes)" : ""}`, `slots in use are replaced${state.backup ? " (a backup first)" : ""}`),
+                   skip: T("los huecos ocupados se respetan (ese parche no se escribe ahí)", "slots in use are kept (that patch is not written there)"),
+                   free: T("solo en los huecos libres desde ahí, seguidos; lo que no quepa no se escribe", "only into the free slots from there on, in order; what does not fit is not written")}[pm.value];
+      dw.textContent = pm.value === "free" ? T(`${n} parches × ${cnt} pack(s) desde el hueco ${SDT.pad2(st)}; ${how}.`, `${n} patches × ${cnt} pack(s) from slot ${SDT.pad2(st)}; ${how}.`)
+        : T(`${n} parches × ${cnt} pack(s), huecos ${SDT.pad2(st)}-${SDT.pad2(Math.min(63, st + n - 1))}${over ? ` (${over} no caben)` : ""}; ${how}.`,
+            `${n} patches × ${cnt} pack(s), slots ${SDT.pad2(st)}-${SDT.pad2(Math.min(63, st + n - 1))}${over ? ` (${over} do not fit)` : ""}; ${how}.`);
       go.disabled = !cnt;
     };
-    D.addEventListener("change", upd); upd();
-    const ok = await pr; D.removeEventListener("change", upd);
+    const onAll = e => { if (e.target.matches("[data-pkall]")) D.querySelectorAll("[data-pk]").forEach(x => { x.checked = e.target.checked; }); upd(); };
+    D.addEventListener("change", onAll); upd();
+    const ok = await pr; D.removeEventListener("change", onAll);
     if (!ok) return;
-    set = ds.value; start = +dt.value; packs = [...D.querySelectorAll("[data-pk]:checked")].map(x => +x.dataset.pk);
-  } else { set = opts.set || set; packs = opts.packs || packs; start = opts.start || 0; }
+    set = ds.value; start = +dt.value; mode = pm.value; packs = [...D.querySelectorAll("[data-pk]:checked")].map(x => +x.dataset.pk);
+  } else { set = opts.set || set; packs = opts.packs === "all" ? p.card.packs.map(x => x.slot) : opts.packs || packs; start = opts.start || 0; mode = opts.mode || mode; }
   const s = sets.find(x => x[0] === set);
   if (!s || !packs.length) return;
-  const demos = (window.HR_DEMOS || []).slice(s[2], s[3]).map(d => async () => { const pad = demoBytes(d); return {name: d.name.slice(3), pad, rec: HR.fmOfCustom(pad)}; });
+  const demos = s[2].map(d => async () => { const pad = demoBytes(d); return {name: d.name.slice(3), pad, rec: HR.fmOfCustom(pad)}; });
   state.tab = "fm";
-  await toPacks(p, packs, start, demos, `${T("Sonidos de partida", "Starter sounds")} (${s[1]}) → ${packs.length} pack(s)`);
+  await toPacks(p, packs, start, demos, `${T("Sonidos de partida", "Starter sounds")} (${s[1]}) → ${packs.length} pack(s)`, mode);
 }
 async function multiCopyAct(p, opts) {
   const q = p.other, from = [...p.sel].sort((a, b) => a - b).filter(n => p.items[n] && !p.items[n].empty);
   if (!["fm", "samples"].includes(state.tab)) return say(T("Parches y samples", "Patches and samples"), T("A varios packs a la vez: en las pestañas Parches y Samples.", "To several packs at once: in the Patches and Samples tabs."));
   if (!from.length) return say(T("Nada elegido", "Nothing chosen"), T("Elige filas con contenido.", "Choose rows with content."));
   if (!q.card) return say(T("Falta el destino", "No target"), T("Abre una tarjeta en el otro lado.", "Open a card on the other side."));
-  let packs = [q.packSlot], start = q.sel.size ? Math.min(...q.sel) : Math.max(0, q.items.findIndex(x => x.empty));
+  let packs = [q.packSlot], start = q.sel.size ? Math.min(...q.sel) : Math.max(0, q.items.findIndex(x => x.empty)), mode = "replace";
   if (!opts) {
     const pr = ask(T("A varios packs", "To several packs"),
       `<p>${from.length} ${T("filas elegidas → los mismos huecos de cada pack elegido", "chosen rows → the same slots of each chosen pack")}.</p>` +
       `<p><label>${T("Desde el hueco", "From slot")} <select data-mt>${q.items.map((x, i) => `<option value="${i}"${i === start ? " selected" : ""}>${SDT.pad2(x.slot)} ${x.empty ? T("(libre)", "(free)") : esc(x.name)}</option>`).join("")}</select></label></p>` +
-      packChecks(q.card, q.packSlot) + `<p class="dim">${T("Los huecos ocupados se sustituyen", "Slots in use are replaced")}${state.backup ? T(" (con copia antes)", " (a backup first)") : ""}.</p>`,
+      modeSelect() + packChecks(q.card, q.packSlot) + (state.backup ? `<p class="dim">${T("Lo sustituido se copia antes.", "What is replaced is backed up first.")}</p>` : ""),
       [[T("Copiar", "Copy"), true, "pri"], [T("Cancelar", "Cancel"), false]]);
-    const D = $("dlg"), mt = D.querySelector("[data-mt]"), go = D.querySelector('[data-i="0"]');
-    const upd = () => { go.disabled = !D.querySelectorAll("[data-pk]:checked").length; };
+    const D = $("dlg"), mt = D.querySelector("[data-mt]"), pm = D.querySelector("[data-pm]"), go = D.querySelector('[data-i="0"]');
+    const upd = e => { if (e && e.target.matches("[data-pkall]")) D.querySelectorAll("[data-pk]").forEach(x => { x.checked = e.target.checked; }); go.disabled = !D.querySelectorAll("[data-pk]:checked").length; };
     D.addEventListener("change", upd); upd();
     const ok = await pr; D.removeEventListener("change", upd);
     if (!ok) return;
-    start = +mt.value; packs = [...D.querySelectorAll("[data-pk]:checked")].map(x => +x.dataset.pk);
-  } else { packs = opts.packs || packs; start = opts.start !== undefined ? opts.start : start; }
+    start = +mt.value; mode = pm.value; packs = [...D.querySelectorAll("[data-pk]:checked")].map(x => +x.dataset.pk);
+  } else { packs = opts.packs === "all" ? q.card.packs.map(x => x.slot) : opts.packs || packs; start = opts.start !== undefined ? opts.start : start; mode = opts.mode || mode; }
   if (!packs.length) return;
-  await toPacks(q, packs, start, from.map(n => () => getItem(p, n)), `${T("Copiar", "Copy")} ${from.length} → ${packs.length} pack(s)`);
+  await toPacks(q, packs, start, from.map(n => () => getItem(p, n)), `${T("Copiar", "Copy")} ${from.length} → ${packs.length} pack(s)`, mode);
+}
+
+/* (2026-11-30, the user: «"Entre los dos" no reconoce el Tracks ya conectado, ni permite conectarlo de nuevo», «La idea de "entre los dos" es
+   pasar info entre dos dispos, necesita USB») «Aparato…» in a pane: a Circuit Tracks or a Circuit Rhythm connected over USB, through the
+   connection of its own view (Hacks / Remix: their SDAPP.state.dev, one connection per device), as that pane's card; not connected yet: that
+   view, its «Aparato…», and back here once it is connected (or after 3 minutes). */
+const USB_VIEW = {tracks: "hacks", rhythm: "remix"};
+function devApp(kind) { try { const f = frames[USB_VIEW[kind]]; return f && f.contentWindow && f.contentWindow.SDAPP || null; } catch (_) { return null; } }
+function usbCard(kind) { const H = devApp(kind); return H && H.state.dev ? H.state.dev.card : null; }
+function usbPane(p, kind, card) {
+  p.kind = kind; p.card = card; p.usb = kind; p.dir = {name: kind === "rhythm" ? T("Circuit Rhythm por USB", "Circuit Rhythm over USB") : T("Circuit Tracks por USB", "Circuit Tracks over USB")};
+  p.packSlot = card.packs.length ? card.packs[0].slot : null; p.sess = null; p.sel.clear();
+  log(kind === "rhythm" ? T("Abierto: el Circuit Rhythm conectado por USB", "Opened: the Circuit Rhythm connected over USB") : T("Abierto: el Circuit Tracks conectado por USB", "Opened: the Circuit Tracks connected over USB"));
+}
+async function deviceAct(p, kind) {
+  if (!kind) {
+    const on = k => usbCard(k) ? T(" (conectado)", " (connected)") : "";
+    kind = await ask(T("Aparato por USB", "Device over USB"), `<p>${T("¿Qué aparato abres en este lado? Usa la conexión de su vista (Hacks o Remix); si no está conectado, la app te lleva allí para conectarlo y vuelve.", "Which device do you open on this side? It uses its view's connection (Hacks or Remix); if it is not connected, the app takes you there to connect it and comes back.")}</p>`,
+      [["Circuit Tracks" + on("tracks"), "tracks", "pri"], ["Circuit Rhythm" + on("rhythm"), "rhythm", "pri"], [T("Cancelar", "Cancel"), null]]);
+    if (!kind) return;
+  }
+  const c = usbCard(kind);
+  if (c) { usbPane(p, kind, c); return renderAll(); }
+  const back = state.view;
+  state.view = USB_VIEW[kind]; showView();
+  let H = null;
+  for (let i = 0; i < 100 && !(H = devApp(kind)); i++) await new Promise(r => setTimeout(r, 100));
+  if (!H) return;
+  const b = H.panes[0].el.querySelector('[data-act="device"]'); if (b) b.click();
+  for (let i = 0; i < 1800 && !usbCard(kind); i++) { if (state.view !== USB_VIEW[kind]) return; await new Promise(r => setTimeout(r, 100)); }
+  if (!usbCard(kind)) return;
+  usbPane(p, kind, usbCard(kind));
+  state.view = back; showView(); await renderAll();
+}
+
+/* (Alpha 7.59, 2026-11-30, the user: «On the app, open a pack or packs list sample names and detect common repeating strings (like kick,
+   snare...) to assign a color to all of them») «Colores…» in the Samples tab of a Tracks card: the words that repeat in the chosen packs'
+   sample names, each with a category (a guess from SDT.smpGuess, changeable); the samples get the tag ~X before ".wav" (SDT.smpTagSet), the
+   colour of the Drum Preset view and of the flip steps (Alpha 7.59).  opts (tests): {packs: [..] | "all", map: {word: letter}, overwrite, remove}. */
+const smpCat = c => SDT.SMP_CATS.find(x => x[0] === c);
+function smpSwatch(c) { const x = smpCat(c); return x ? `<span class="sw" style="background:${x[3]}" title="${esc(T(x[1], x[2]))}"></span>` : ""; }
+/* (2026-11-30, the user: «add an option to change the color of an specific sample too») with rows chosen: their colour first (a category or
+   none), «Por palabras…» goes on to the words; opts.chosen = {slots: [..], cat: letter | ""} (tests) */
+async function colourChosen(p, slots, cat) {
+  const k = p.card.pack(p.packSlot), m = k ? await SDT.samplesOf(k) : new Map(), plan = [];
+  for (const n of slots) { const e = m.get(n); if (!e) continue; let to; try { to = SDT.smpTagSet(e.name, cat); } catch (er) { log(`${SDT.pad2(n)} ${e.name}: ${er.message || er}`, "bad"); continue; } if (to !== e.name) plan.push({n, name: e.name, to}); }
+  if (!plan.length) { log(T("Colores de samples: nada que cambiar", "Sample colours: nothing to change")); return 0; }
+  let done = 0;
+  await run(`${T("Color de samples", "Sample colour")} (${plan.length})`, async ctx => {
+    for (const x of plan) {
+      ctx.progress(x.name, done, plan.length);
+      try { await SDT.Drums.setName({pack: k}, x.n, x.to, ctx); done++; log(`${SDT.pad2(p.packSlot)} · ${SDT.pad2(x.n)} ${x.name} → ${x.to}`); }
+      catch (e) { log(`${SDT.pad2(x.n)} ${x.name}: ${e.message || e}`, "bad"); }
+      ctx.progress(x.name, done, plan.length);
+    }
+    k._samples = null; k._info = null;
+  });
+  return done;
+}
+async function colourAct(p, opts) {
+  if (p.kind !== "tracks" || !p.card) return say(T("Colores de samples", "Sample colours"), T("Abre una tarjeta (o una copia) del Tracks.", "Open a Tracks card (or a copy)."));
+  if (opts && opts.chosen) return colourChosen(p, opts.chosen.slots, opts.chosen.cat);
+  const chosen = !opts ? [...(p.chosen || (p.items ? [...p.sel].map(n => p.items[n] && !p.items[n].empty ? p.items[n].slot : null) : []))].filter(x => x !== null) : [];
+  if (chosen.length) {
+    const k = p.card.pack(p.packSlot), m = k ? await SDT.samplesOf(k) : new Map();
+    const cur = [...new Set(chosen.map(n => m.get(n) ? SDT.smpTagOf(m.get(n).name).cat : ""))], pre = cur.length === 1 ? cur[0] : "";
+    const pr = ask(T("Color de samples", "Sample colour"),
+      `<p>${chosen.length === 1 && m.get(chosen[0]) ? `${SDT.pad2(chosen[0])} ${esc(m.get(chosen[0]).name)}` : T(`${chosen.length} samples elegidos`, `${chosen.length} samples chosen`)}</p>` +
+      `<p><label>${T("Color", "Colour")} <select data-cc><option value="">${T("Sin color", "No colour")}</option>${SDT.SMP_CATS.map(x => `<option value="${x[0]}"${x[0] === pre ? " selected" : ""}>~${x[0]} ${esc(T(x[1], x[2]))}</option>`).join("")}</select></label> <span data-cw>${smpSwatch(pre)}</span></p>` +
+      `<p class="dim">${T("«Por palabras…»: todos los samples de uno o varios packs a la vez.", "«By words…»: all the samples of one or several packs at once.")}</p>`,
+      [[T("Poner", "Set"), "set", "pri"], [T("Por palabras…", "By words…"), "words"], [T("Cancelar", "Cancel"), null]]);
+    const D = $("dlg"), cc = D.querySelector("[data-cc]"), upd = () => { D.querySelector("[data-cw]").innerHTML = smpSwatch(cc.value); };
+    D.addEventListener("change", upd);
+    const r = await pr; D.removeEventListener("change", upd);
+    if (r === "set") return colourChosen(p, chosen, cc.value);
+    if (r !== "words") return 0;
+  }
+  let packs = [p.packSlot], overwrite = false, remove = false, map = null;
+  if (!opts) {
+    const pr = ask(T("Colores de samples", "Sample colours"),
+      `<p>${T("Cada sample puede llevar su color en el nombre: dos caracteres antes de «.wav», «~K» = bombo. Con la Alpha 7.59 en adelante el aparato lo enseña en la vista Preset de los drums y en los pasos con sample flip. La app busca las palabras que se repiten en los nombres (kick, snare, HH…) y propone un color para cada una.", "Each sample can carry its colour in its name: two characters before «.wav», «~K» = kick. From Alpha 7.59 on, the device shows it in the drums' Preset view and on the sample-flip steps. The app finds the words that repeat in the names (kick, snare, HH…) and offers a colour for each.")}</p>` +
+      `<p class="dim">${SDT.SMP_CATS.map(x => `${smpSwatch(x[0])} ~${x[0]} ${esc(T(x[1], x[2]))}`).join(" · ")}</p>` +
+      `<p><label><input type="checkbox" data-ow> ${T("Cambiar también los samples que ya tienen color", "Also change samples that already have a colour")}</label><br>` +
+      `<label><input type="checkbox" data-rm> ${T("Quitar los colores (sin etiqueta)", "Remove the colours (no tag)")}</label></p>` +
+      packChecks(p.card, p.packSlot) + `<p class="dim">${T("Solo cambia el nombre de los ficheros (el número se queda: los proyectos no cambian). Por USB, el pack cargado vuelve a cargar sus samples al terminar.", "Only the file names change (the numbers stay: the projects do not change). Over USB, the loaded pack reloads its samples at the end.")}</p>`,
+      [[T("Siguiente", "Next"), true, "pri"], [T("Cancelar", "Cancel"), false]]);
+    const D = $("dlg"), go = D.querySelector('[data-i="0"]');
+    const upd = e => { if (e && e.target.matches("[data-pkall]")) D.querySelectorAll("[data-pk]").forEach(x => { x.checked = e.target.checked; }); go.disabled = !D.querySelectorAll("[data-pk]:checked").length; };
+    D.addEventListener("change", upd); upd();
+    const ok = await pr; D.removeEventListener("change", upd);
+    if (!ok) return;
+    overwrite = D.querySelector("[data-ow]").checked; remove = D.querySelector("[data-rm]").checked;
+    packs = [...D.querySelectorAll("[data-pk]:checked")].map(x => +x.dataset.pk);
+  } else { packs = opts.packs === "all" ? p.card.packs.map(x => x.slot) : opts.packs || packs; overwrite = !!opts.overwrite; remove = !!opts.remove; map = opts.map || null; }
+  if (!packs.length) return;
+  const all = [];
+  await reading(T("Leyendo los nombres", "Reading the names"), async step => {
+    for (let i = 0; i < packs.length; i++) { const pk = packs[i], k = p.card.pack(pk); step(`${SDT.pad2(pk)} ${k ? k.name : ""}`, i, packs.length); if (k) for (const e of (await SDT.samplesOf(k)).values()) all.push({k, pk, slot: e.slot, name: e.name}); }
+  });
+  if (!all.length) return say(T("Sin samples", "No samples"), T("Los packs elegidos no tienen samples.", "The chosen packs have no samples."));
+  if (!remove && !map) {                                     // the words: a category each
+    const cnt = new Map();
+    for (const x of all) for (const w of new Set(SDT.smpTokens(x.name))) cnt.set(w, (cnt.get(w) || 0) + 1);
+    const words = [...cnt].filter(([w, n]) => n >= 2 || SDT.smpGuess(w)).sort((a, b) => (!!SDT.smpGuess(b[0]) - !!SDT.smpGuess(a[0])) || b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
+    const sel = w => `<select data-w="${esc(w)}"><option value="">—</option>${SDT.SMP_CATS.map(x => `<option value="${x[0]}"${SDT.smpGuess(w) === x[0] ? " selected" : ""}>~${x[0]} ${esc(T(x[1], x[2]))}</option>`).join("")}</select>`;
+    const pr = ask(T("Colores de samples: palabras", "Sample colours: words"),
+      `<p>${T(`${all.length} samples en ${packs.length} pack(s). Una categoría por palabra; un sample con varias toma la primera de la lista de colores (bombo antes que efecto…).`, `${all.length} samples in ${packs.length} pack(s). A category a word; a sample with several takes the first of the colour list (kick before FX…).`)}</p>` +
+      `<div style="max-height:260px;overflow:auto;margin-bottom:8px">${words.map(([w, n]) => `<div style="display:flex;gap:8px;align-items:center"><span style="flex:1">${esc(w)} <span class="dim">× ${n}</span></span>${sel(w)}</div>`).join("") || `<p class="dim">${T("Ninguna palabra se repite.", "No word repeats.")}</p>`}</div><p class="dim" data-cs></p>`,
+      [[T("Poner colores", "Set the colours"), true, "pri"], [T("Cancelar", "Cancel"), false]]);
+    const D = $("dlg"), cs = D.querySelector("[data-cs]");
+    const read = () => { const m = {}; for (const s of D.querySelectorAll("[data-w]")) m[s.dataset.w] = s.value; return m; };
+    const upd = () => {
+      const m = read(); let n = 0, kept = 0, none = 0;
+      for (const x of all) { const cur = SDT.smpTagOf(x.name).cat; if (cur && !overwrite) kept++; else if (SDT.smpGuessName(x.name, m)) n++; else none++; }
+      cs.textContent = T(`${n} con color${kept ? `, ${kept} conservan el suyo` : ""}, ${none} sin color.`, `${n} coloured${kept ? `, ${kept} keep theirs` : ""}, ${none} without a colour.`);
+    };
+    D.addEventListener("change", upd); upd();
+    const ok = await pr; D.removeEventListener("change", upd);
+    if (!ok) return;
+    map = read();
+  }
+  const plan = [];
+  for (const x of all) {
+    const cur = SDT.smpTagOf(x.name).cat, want = remove ? "" : cur && !overwrite ? cur : SDT.smpGuessName(x.name, map);
+    let to; try { to = SDT.smpTagSet(x.name, want); } catch (e) { log(`${SDT.pad2(x.pk)} · ${SDT.pad2(x.slot)} ${x.name}: ${e.message || e}`, "bad"); continue; }
+    if (to !== x.name) plan.push(Object.assign(x, {to}));
+  }
+  if (!plan.length) { log(T("Colores de samples: nada que cambiar", "Sample colours: nothing to change")); return; }
+  let done = 0;
+  await run(`${T("Colores de samples", "Sample colours")} (${plan.length})`, async ctx => {
+    for (const x of plan) {
+      ctx.progress(`${SDT.pad2(x.pk)} · ${x.name}`, done, plan.length);
+      try { await SDT.Drums.setName({pack: x.k}, x.slot, x.to, ctx); done++; log(`${SDT.pad2(x.pk)} · ${SDT.pad2(x.slot)} ${x.name} → ${x.to}`); }
+      catch (e) { log(`${SDT.pad2(x.pk)} · ${SDT.pad2(x.slot)} ${x.name}: ${e.message || e}`, "bad"); }
+      ctx.progress(x.name, done, plan.length);
+    }
+    for (const pk of packs) { const k = p.card.pack(pk); if (k) { k._samples = null; k._info = null; } }
+  });
+  return done;
 }
 
 /* «Editar»: the chosen patch into the editor view; a slot of a card (or a .ctm of a folder) gets «Guardar en …», a demo patch only the editor's own .ctm */
@@ -533,13 +731,13 @@ async function emptyProjAct(p) {
 
 // ---- drawing
 function paneHtml(p) {
-  let s = `<div class="prow"><b class="grow">${esc(p.dir ? p.dir.name : T("Sin carpeta", "No folder"))}</b>${p.kind ? `<span class="kind ${p.kind[0]}">${esc(kindLabel(p.kind))}</span>` : ""}<button type="button" data-act="open">${T("Abrir carpeta…", "Open folder…")}</button>${state.tab === "fm" ? `<button type="button" data-act="demos">${T("Parches demo", "Demo patches")}</button>` : ""}${state.tab === "fm" && p.card ? `<button type="button" data-act="starters" title="${esc(T("Los parches demo (los sonidos de partida del FM, que el firmware ya no lleva, los clásicos o todos) a los huecos de parches custom de uno o varios packs de esta tarjeta", "The demo patches (the FM starter sounds the firmware no longer carries, the classics or all of them) into the custom-patch slots of one or several packs of this card"))}">${T("Sonidos de partida…", "Starter sounds…")}</button>` : ""}</div>`;
+  let s = `<div class="prow"><b class="grow">${esc(p.dir ? p.dir.name : T("Sin carpeta", "No folder"))}</b>${p.kind ? `<span class="kind ${p.kind[0]}">${esc(kindLabel(p.kind))}</span>` : ""}<button type="button" data-act="open">${T("Abrir carpeta…", "Open folder…")}</button><button type="button" data-act="device" title="${esc(T("Un Circuit Tracks o un Circuit Rhythm conectado por USB (la conexión de su vista, Hacks o Remix)", "A Circuit Tracks or a Circuit Rhythm connected over USB (its view's connection, Hacks or Remix)"))}">${T("Aparato…", "Device…")}</button>${state.tab === "fm" ? `<button type="button" data-act="demos">${T("Banco y demos", "Bank and demos")}</button>` : ""}${state.tab === "fm" && p.card ? `<button type="button" data-act="starters" title="${esc(T("El banco Hacks (64 patches) o los parches demo (los sonidos de partida del FM, que el firmware ya no lleva, los clásicos o todos) a los huecos de parches custom de uno, varios o todos los packs de esta tarjeta, sustituyendo o sin sobrescribir", "The Hacks bank (64 patches) or the demo patches (the FM starter sounds the firmware no longer carries, the classics or all of them) into the custom-patch slots of one, several or all the packs of this card, replacing or without overwriting"))}">${T("Banco y sonidos de partida…", "Bank and starter sounds…")}</button>` : ""}</div>`;
   if (p.card && state.tab !== "packs") {
     s += `<div class="prow"><select data-sel="pack">${p.card.packs.map(x => `<option value="${x.slot}"${x.slot === p.packSlot ? " selected" : ""}>${SDT.pad2(x.slot)} ${esc(x.name)}</option>`).join("")}</select>`;
     if (state.tab === "patterns") s += `<select data-sel="sess"></select>`;
     s += "</div>";
   }
-  s += `<div class="tool"><button type="button" class="pri" data-act="copy">${p.i ? "← " : ""}${T("Copiar", "Copy")}${p.i ? "" : " →"}</button>${(state.tab === "fm" || state.tab === "samples") && p.kind && p.other.card ? `<button type="button" data-act="multi" title="${esc(T("Las filas elegidas a los mismos huecos de varios packs de la tarjeta del otro lado", "The chosen rows into the same slots of several packs of the other side's card"))}">${T("A varios packs…", "To several packs…")}</button>` : ""}${state.tab === "fm" && p.kind ? `<button type="button" data-act="edit" title="${esc(T("Abre el parche elegido en el editor: sus valores suenan en el aparato al moverlos", "Opens the chosen patch in the editor: its values play on the device as you move them"))}">${T("Editar", "Edit")}</button>` : ""}${state.tab === "packs" && p.card ? `<button type="button" data-act="duppack" title="${esc(T("Una copia del pack elegido en un número libre de la misma tarjeta", "A copy of the chosen pack in a free number of the same card"))}">${T("Duplicar…", "Duplicate…")}</button>${p.kind === "tracks" ? `<button type="button" data-act="newpack">${T("Pack nuevo…", "New pack…")}</button>` : ""}` : ""}` +
+  s += `<div class="tool"><button type="button" class="pri" data-act="copy">${p.i ? "← " : ""}${T("Copiar", "Copy")}${p.i ? "" : " →"}</button>${(state.tab === "fm" || state.tab === "samples") && p.kind && p.other.card ? `<button type="button" data-act="multi" title="${esc(T("Las filas elegidas a los mismos huecos de varios packs de la tarjeta del otro lado", "The chosen rows into the same slots of several packs of the other side's card"))}">${T("A varios packs…", "To several packs…")}</button>` : ""}${state.tab === "samples" && p.kind === "tracks" && p.card ? `<button type="button" data-act="colours" title="${esc(T("Un color por sample (bombo, caja, charles…) en el nombre del fichero: el de los samples elegidos, o por palabras en uno o varios packs; el aparato lo enseña desde la Alpha 7.59", "A colour a sample (kick, snare, hat…) in its file name: the chosen samples', or by words in one or several packs; the device shows it from Alpha 7.59 on"))}">${T("Colores…", "Colours…")}</button>` : ""}${state.tab === "fm" && p.kind ? `<button type="button" data-act="edit" title="${esc(T("Abre el parche elegido en el editor: sus valores suenan en el aparato al moverlos", "Opens the chosen patch in the editor: its values play on the device as you move them"))}">${T("Editar", "Edit")}</button>` : ""}${state.tab === "packs" && p.card ? `<button type="button" data-act="duppack" title="${esc(T("Una copia del pack elegido en un número libre de la misma tarjeta", "A copy of the chosen pack in a free number of the same card"))}">${T("Duplicar…", "Duplicate…")}</button>${p.kind === "tracks" ? `<button type="button" data-act="newpack">${T("Pack nuevo…", "New pack…")}</button>` : ""}` : ""}` +
        `${state.tab === "projects" && p.kind === "tracks" ? `<button type="button" data-act="newproj" title="${esc(T("Un proyecto sin notas con los sonidos de otro del pack", "A project without notes, with the sounds of another of the pack"))}">${T("Proyecto vacío…", "Empty project…")}</button>` : ""}<span class="hint">${esc(hintOf(p))}</span></div><div class="list"></div>`;
   return s;
 }
@@ -558,12 +756,13 @@ async function render(p) {
   const ss = p.el.querySelector('[data-sel="sess"]');
   if (ss) { const m = await core(p).sessionsOf(pack(p)); ss.innerHTML = [...m.values()].map(e => `<option value="${e.slot}"${e.slot === p.sess ? " selected" : ""}>${SDT.pad2(e.slot)} ${esc(e.label || "")}</option>`).join(""); }
   const l = p.el.querySelector(".list");
-  l.innerHTML = p.items.map((it, n) => `<div class="row${it.empty ? " empty" : ""}${p.sel.has(n) ? " sel" : ""}" data-n="${n}"><span class="c0">${p.kind === "folder" ? "" : SDT.pad2(it.slot)}</span><span class="c1">${state.tab === "fm" && !it.empty && it.rgb ? `<span class="sw" style="background:${it.rgb}" title="${esc(T("El color del hueco en el aparato (su motor)", "The slot's colour on the device (its engine)"))}"></span>` : ""}</span><span class="c2">${esc(it.empty ? "—" : it.name || T("(sin nombre)", "(no name)"))}</span><span class="c3">${esc(it.extra || "")}</span><span></span></div>`).join("") ||
+  l.innerHTML = p.items.map((it, n) => `<div class="row${it.empty ? " empty" : ""}${p.sel.has(n) ? " sel" : ""}" data-n="${n}"><span class="c0">${p.kind === "folder" ? "" : SDT.pad2(it.slot)}</span><span class="c1">${(state.tab === "fm" || state.tab === "samples") && !it.empty && it.rgb ? `<span class="sw" style="background:${it.rgb}" title="${esc(T("El color del hueco en el aparato (su motor)", "The slot's colour on the device (its engine)"))}"></span>` : ""}</span><span class="c2">${esc(it.empty ? "—" : it.name || T("(sin nombre)", "(no name)"))}</span><span class="c3">${esc(it.extra || "")}</span><span></span></div>`).join("") ||
     `<div class="blank dim" style="padding:10px">${p.fwOff ? (p.kind === "rhythm" ? T("Los parches del Rhythm son de Remix: elige «Rhythm: Remix» o «automático» en el firmware de arriba.", "The Rhythm's patches are Remix's: pick «Rhythm: Remix» or «automatic» in the firmware options above.")
       : T("Los parches custom del Tracks son de Hacks: elige «Tracks: Hacks» o «automático» en el firmware de arriba.", "The Tracks' custom patches are Hacks': pick «Tracks: Hacks» or «automatic» in the firmware options above.")) : p.kind ? T("Nada aquí.", "Nothing here.") : T("Abre una tarjeta (o una copia / snapshot) del Tracks o del Rhythm, o una carpeta de ficheros.", "Open a Tracks or Rhythm card (or a copy / snapshot), or a folder of files.")}</div>`;
 }
 async function renderAll() {
   document.documentElement.lang = LANG;
+  for (const p of panes) if (p.usb && p.card !== usbCard(p.usb)) { p.kind = null; p.card = null; p.usb = false; p.dir = null; p.packSlot = null; p.sess = null; p.sel.clear(); }
   showView();
   $("sub").textContent = T("Hacks (Circuit Tracks) y Remix (Circuit Rhythm): samples, patrones y parches entre los dos, y carpetas", "Hacks (Circuit Tracks) and Remix (Circuit Rhythm): samples, patterns and patches between them, and folders");
   $("tabs").innerHTML = TABS.map(t => `<button type="button" data-tab="${t[0]}" class="${t[0] === state.tab ? "on" : ""}">${esc(T(t[1], t[2]))}</button>`).join("");
@@ -606,10 +805,12 @@ for (const p of panes) {
     if (state.busy) return;
     const act = e.target.dataset ? e.target.dataset.act : null;
     if (act === "open") { let d; try { d = await window.showDirectoryPicker({mode: "readwrite"}); } catch (_) { return; } try { await openPane(p, d); } catch (er) { log(er.message || String(er), "bad"); } return; }
+    if (act === "device") return deviceAct(p);
     if (act === "copy") return copyAct(p);
     if (act === "demos") return openDemos(p);
     if (act === "starters") return loadDemosAct(p);
     if (act === "multi") return multiCopyAct(p);
+    if (act === "colours") return colourAct(p);
     if (act === "edit") return editAct(p);
     if (act === "newpack") return newPackAct(p, false);
     if (act === "duppack") return newPackAct(p, true);
@@ -627,6 +828,6 @@ for (const p of panes) {
     else if (w === "sess") { p.sess = +e.target.value; p.sel.clear(); await render(p); }
   });
 }
-window.HRAPP = {state, panes, openPane, openDemos, editAct, newPackAct, emptyProjAct, loadDemosAct, multiCopyAct, frameReady, renderAll, copyAct, showView, fwOK, ask: null};
+window.HRAPP = {state, panes, openPane, openDemos, editAct, newPackAct, emptyProjAct, loadDemosAct, multiCopyAct, colourAct, deviceAct, frameReady, renderAll, copyAct, showView, fwOK, ask: null};
 renderAll();
 })();

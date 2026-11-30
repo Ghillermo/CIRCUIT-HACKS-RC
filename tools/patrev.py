@@ -87,13 +87,16 @@ def arm_code(base, L, prev):
     E(push_list, [0, 1, 2, 4, 5, 6, 7], lr=True); E(mov_reg, 4, 0)
     E(bl, L["c_pmheld"]); E(lsrs_imm, 0, 0, 1); bcs("pb_p", "cc")                         # Clear held
     E(bl, L["c_shift"]); E(cmp_imm, 0, 0); bcs("pb_p", "ne")
-    E(ldr_imm, 0, 4, 0x6C); E(ldr_imm, 1, 4, 0x2C); E(cmp_reg, 0, 1); bcs("pb_p", "ne")      # the tracks' container on the screen
-    E(ldrb_w, 0, 1, SUB); E(cmp_imm, 0, 7); bcs("pb_p", "eq")                          # ... not Sidechain
-    E(bl, L["c_pmtp"]); E(mov_reg, 5, 0); E(cmp_imm, 5, 8); bcs("pb_p", "hs")               # r5 = the track
-    E(bl, "c_probj"); E(mov_reg, 4, 0)                                                  # r4 = its pattern object (ctrl not needed now)
-    E(movs_imm, 1, 0x24); E(cmp_imm, 5, 4); E(b_cond, "pb_e", "lo"); E(movs_imm, 1, 0x20)
-    a.label("pb_e"); E(raw, h(0x5840))                                                   # ldr r0, [r0, r1]
-    E(movs_imm, 1, 0); E(bl, PK.PARAM_GET); E(ldrb_imm, 6, 0, 0); E(cmp_imm, 6, 8); bcs("pb_p", "hs")   # r6 = the pattern edited
+    if UNDO:                                                                            # (Alpha 7.53) shared with undo's snapshot
+        E(bl, "c_prctx"); E(cmp_imm, 0, 0); bcs("pb_p", "ne")
+    else:
+        E(ldr_imm, 0, 4, 0x6C); E(ldr_imm, 1, 4, 0x2C); E(cmp_reg, 0, 1); bcs("pb_p", "ne")      # the tracks' container on the screen
+        E(ldrb_w, 0, 1, SUB); E(cmp_imm, 0, 7); bcs("pb_p", "eq")                          # ... not Sidechain
+        E(bl, L["c_pmtp"]); E(mov_reg, 5, 0); E(cmp_imm, 5, 8); bcs("pb_p", "hs")               # r5 = the track
+        E(bl, "c_probj"); E(mov_reg, 4, 0)                                                  # r4 = its pattern object (ctrl not needed now)
+        E(movs_imm, 1, 0x24); E(cmp_imm, 5, 4); E(b_cond, "pb_e", "lo"); E(movs_imm, 1, 0x20)
+        a.label("pb_e"); E(raw, h(0x5840))                                                   # ldr r0, [r0, r1]
+        E(movs_imm, 1, 0); E(bl, PK.PARAM_GET); E(ldrb_imm, 6, 0, 0); E(cmp_imm, 6, 8); bcs("pb_p", "hs")   # r6 = the pattern edited
     E(bl, L["c_xlst"]); E(mov_reg, 7, 0)
     now(0)
     E(ldrb_w, 1, 7, O_T); E(mov_reg, 2, 5); E(adds_imm8, 2, 1); E(cmp_reg, 1, 2); E(b_cond, "pb_a", "ne")
@@ -104,9 +107,25 @@ def arm_code(base, L, prev):
     now(0); E(cmp_imm, 0, 0); E(b_cond, "pb_n", "ne"); E(movs_imm, 0, 1)                  # 0 = no refusal: use 1
     a.label("pb_n"); E(strh_imm, 0, 7, O_FAIL); E(b, "pb_x")
     a.label("pb_a")                                                                      # asked (again)
+    if UNDO: E(bl, "pb_ux")                                                             # (Alpha 7.53) undo's snapshot back first
     E(strb_w, 2, 7, O_T); E(strb_w, 6, 7, O_P); E(strh_imm, 0, 7, O_AT); E(movs_imm, 1, 0); E(strh_imm, 1, 7, O_FAIL)
     a.label("pb_x"); E(pop_list, [0, 1, 2, 4, 5, 6, 7], pc=True)                        # swallowed
     a.label("pb_p"); E(raw, popw([0, 1, 2, 4, 5, 6, 7], lr=True)); E(b_w, prev["btn"])
+    if UNDO:
+        a.label("pb_ux"); E(raw, h(0x4770)); E(raw, h(0xBF00))                           # bx lr; nop: undo.install writes b.w c_unrest here
+        # ---- c_prctx(r4 = ctrl) -> r0 = 0: r4 = the pattern object, r5 = the track, r6 = the pattern edited (the tracks' container on the
+        # screen, not Sidechain); r0 = 1 not a track view; clobbers r1-r3
+        a.label("c_prctx")
+        E(push_list, [], lr=True)
+        E(ldr_imm, 0, 4, 0x6C); E(ldr_imm, 1, 4, 0x2C); E(cmp_reg, 0, 1); E(b_cond, "px_f", "ne")
+        E(ldrb_w, 0, 1, SUB); E(cmp_imm, 0, 7); E(b_cond, "px_f", "eq")
+        E(bl, L["c_pmtp"]); E(mov_reg, 5, 0); E(cmp_imm, 5, 8); E(b_cond, "px_f", "hs")
+        E(bl, "c_probj"); E(mov_reg, 4, 0)
+        E(movs_imm, 1, 0x24); E(cmp_imm, 5, 4); E(b_cond, "px_e", "lo"); E(movs_imm, 1, 0x20)
+        a.label("px_e"); E(raw, h(0x5840))
+        E(movs_imm, 1, 0); E(bl, PK.PARAM_GET); E(ldrb_imm, 6, 0, 0); E(cmp_imm, 6, 8); E(b_cond, "px_f", "hs")
+        E(movs_imm, 0, 0); E(pop_list, [], pc=True)
+        a.label("px_f"); E(movs_imm, 0, 1); E(pop_list, [], pc=True)
 
     # ---- c_prdo(r4 = the pattern object, r5 = track, r6 = pattern, r7 = XLR) -> r0 = 0 done, 1 refused.  Frame r4 = sp (36 B): [0] cb 0
     # [4] ctx 0 [8] &done [12] done [16..27] the item [28] the pattern in RAM [32] the pattern object
@@ -179,8 +198,12 @@ def arm_code(base, L, prev):
     E(movs_imm, 2, COL_NO); E(strh_imm, 2, 5, 2)
     E(b, "pl_x")
     a.label("pl_c"); E(movs_imm, 0, 0); E(strh_imm, 0, 4, O_FAIL)                         # the refusal shown: cleared (no return after 65536 units)
-    a.label("pl_x"); E(pop_list, [4, 5])
+    a.label("pl_x")
+    if CRLED: E(bl, "pl_cr")                                                            # (Alpha 7.57) clrload's blink
+    E(pop_list, [4, 5])
     imm32(2, LRR); E(raw, h(0xF8D2) + h(0xF000))                                        # ldr.w pc, [r2]
+    if CRLED:
+        a.label("pl_cr"); E(raw, h(0x4770)); E(raw, h(0xBF00))                           # bx lr; nop: clrload writes b.w c_crled here
     return a.assemble()
 
 
@@ -207,6 +230,15 @@ def install(img, report, base_addr):
 
 
 GAP = False                                                   # SC57.8 / Beta 5.63 (use_gap)
+CRLED = False                                                 # Alpha 7.57 (use_crled)
+UNDO = False                                                  # Alpha 7.53 (undo.use: pb_ux = a slot undo.install points at c_unrest)
+
+
+def use_crled():
+    """Alpha 7.57 (tools/clrload.py): a slot at the end of the LED head (r5 = Duplicate's LED in the frame) that clrload points at its
+    c_crled (the button asked blinks white)."""
+    global CRLED
+    CRLED = True
 
 
 def use_gap():

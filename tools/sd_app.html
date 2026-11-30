@@ -648,6 +648,44 @@ async function samplesOf(pack) {
   }
   return pack._samples = m;
 }
+/* ---------------------------------------------------------------- (Alpha 7.59, 2026-11-30) drum sample colours: a tag in the file name,
+   NN_Name~K.wav (tools/smpcol.py: the letter before ".wav", any case; the firmware reads it from the stock's name table in RAM); colour = the
+   LED code of the Drum Preset view / flip steps (smpcol.BRIGHT, RGB from tools/led_palette.json).  smpGuess: a word of a name -> a category. */
+const SMP_CATS = [["K", "Bombo", "Kick", "#ff0000"], ["S", "Caja", "Snare", "#ffff19"], ["C", "Palmada", "Clap", "#ff4e13"], ["H", "Charles cerrado", "Closed hat", "#00ffb5"],
+  ["O", "Charles abierto", "Open hat", "#5e84cc"], ["T", "Tom", "Tom", "#c63ac6"], ["P", "Percusión", "Perc", "#00ff00"], ["Y", "Platillo", "Cymbal", "#1a47ff"],
+  ["X", "Efecto", "FX", "#9865ff"], ["M", "Bajo / melódico", "Bass / melodic", "#ff4986"], ["V", "Voz", "Vocal", "#e7ff9e"]];
+const SMP_TAG = /~([A-Za-z])$/;
+function smpTagOf(name) {                                   // name without "NN_" and ".wav" -> {cat: the letter or "", base: the name without its tag}
+  const m = SMP_TAG.exec(name), c = m && SMP_CATS.find(x => x[0] === m[1].toUpperCase());
+  return c ? {cat: c[0], base: name.slice(0, -2)} : {cat: "", base: name};
+}
+function smpTagSet(name, cat) {                             // -> the name with that tag ("" = none), cut to the 23 characters of a sample name
+  const base = smpTagOf(name).base.replace(/[ .]+$/, ""), tag = cat ? "~" + cat : "", max = NAME_RULE.drums.max - tag.length;
+  return checkName("drums", (base.slice(0, max).replace(/[ .]+$/, "") || "Sample") + tag);
+}
+function smpTokens(name) {                                  // the words of a name: separators, digits, camelCase, upper-case runs
+  return smpTagOf(name).base.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2").split(/[^A-Za-z]+/)
+    .filter(t => t.length > 1).map(t => t.toLowerCase());
+}
+const SMP_WORDS = [                                         // the first category whose prefixes start a word (in this order)
+  ["K", ["kick", "kik", "kck", "bd", "bassdrum", "bdrum"]], ["S", ["snare", "snr", "sd", "sn"]], ["C", ["clap", "clp", "handclap"]],
+  ["O", ["ohh", "oh", "open", "ohat", "openhat"]], ["H", ["hh", "chh", "ch", "hat", "hihat", "closed"]], ["T", ["tom", "lowtom", "hitom"]],
+  ["Y", ["cymbal", "cym", "crash", "ride", "splash", "china", "cy"]],
+  ["P", ["perc", "rim", "shaker", "shk", "conga", "bongo", "cowbell", "cow", "clave", "tamb", "tambourine", "wood", "block", "knock", "click", "snap", "guiro", "cabasa", "plonk"]],
+  ["V", ["vox", "vocal", "voc", "voice", "vo", "chant", "speech"]],
+  ["X", ["fx", "sfx", "noise", "laser", "zap", "riser", "rise", "sweep", "alien", "glitch", "impact", "boom", "hit", "what"]],
+  ["M", ["bass", "sub", "mel", "melody", "chord", "stab", "pad", "note", "synth", "key", "keys", "piano", "lead", "wob", "pluck", "arp", "bell", "string", "organ", "brass"]]];
+const SMP_EXACT = new Set(["oh", "ch", "sd", "sn", "bd", "cy", "vo", "hit", "sub", "key", "cow", "what"]);
+function smpGuess(word) {                                   // -> a letter or ""
+  for (const [c, L] of SMP_WORDS) for (const w of L) if (SMP_EXACT.has(w) ? word === w : word.startsWith(w)) return c;
+  return "";
+}
+function smpGuessName(name, map) {                          // map: word -> letter ("" = none); the categories in SMP_WORDS' order
+  const seen = new Set(smpTokens(name).map(t => map && t in map ? map[t] : smpGuess(t)).filter(Boolean));
+  if (/bass ?drum/i.test(smpTagOf(name).base)) seen.add("K");
+  for (const [c] of SMP_WORDS) if (seen.has(c)) return c;
+  return "";
+}
 const Drums = {
   size: NSAMPLES,
   async list(pl) {
@@ -1274,7 +1312,11 @@ function bbParse(b) {
     taskName: String.fromCharCode(...(nz < 0 ? name : name.slice(0, nz)).filter(c => c >= 0x20 && c < 0x7F)), lastInputMs: u32(BB.itime),
     ring, pcs, ledStack: code(BB.stk1, 384), inputStack: code(BB.stk2, 176), format: fmt, ...v2,
     // (Alpha 7 / Beta 5.65, tools/paintguard.py) state 0x85 + tag 1 / 2 at STK1: a pad painter skipped a value it cannot draw (the value at + 4)
-    skip: st === 0x85 && (u32(BB.stk1) === 1 || u32(BB.stk1) === 2) ? {what: u32(BB.stk1), value: u32(BB.stk1 + 4)} : null};
+    skip: st === 0x85 && (u32(BB.stk1) === 1 || u32(BB.stk1) === 2) ? {what: u32(BB.stk1), value: u32(BB.stk1 + 4)} : null,
+    // (RC6, tools/hpbox.py) state 0x85 + "HPS1" at STK1: Save held 2 s = the own synth's voices (poly's blocks, then 72 DSP words << 8)
+    highPitch: st === 0x85 && u32(BB.stk1) === 0x31535048 ? [0, 1].map(t => ({track: t ? "MIDI 2" : "MIDI 1",
+      voices: [0, 1, 2, 3, 4, 5].map(k => { const o = BB.stk1 + 8 + 128 * t + 4 + 12 * k, d = BB.stk1 + 264 + 24 * (6 * t + k);
+        return {note: b[o], velocity: b[o + 1], state: b[o + 2], dsp: [0, 1, 2, 3, 4, 5].map(f => u32(d + 4 * f) >>> 8)}; })})) : null};
 }
 
 class Device {
@@ -1607,7 +1649,7 @@ return {REC, PSZ, PADN, SLOTS, NSAMPLES, NSESS, NPACKS, SESS_SIZE, MIDI0, DRUM0,
   Projects, projectProblem, projectName, projSlot, projectEmpty,
   Device, DevRoot, BB_SIZE, bbParse, enc7, dec7, crc32, ccEncode, ccDecode, ccName, ccSetName, jumpTarget, sessionsOf, openSession, samplesOf, banksOf, wavInfo, sampleWords, ctmState, ctmName, ctmNew, ctmSum, ctmCode, ctmSetCode, ctmSetName, fmGet, fmSet, vmGet, vmSet,
   RECN, extOf, fm8Rec, fm8Get, dx7Parse, dx7ToFm8, dx7Patch, projFm, projOwn, setProjOwn, projectSounds, setProjectSounds,
-  patParse, patBuild, patEmpty, patMerge, patSummary, patOff, projSynth, sessionUses, usageOf, ccDefault, ccParse, ccBuild, transfer, same, latin, pad2, NOVA_CATS, novaColour, customColour, ENGINE_RGB};
+  patParse, patBuild, patEmpty, patMerge, patSummary, patOff, projSynth, sessionUses, usageOf, ccDefault, ccParse, ccBuild, transfer, same, latin, pad2, NOVA_CATS, novaColour, customColour, ENGINE_RGB, SMP_CATS, smpTagOf, smpTagSet, smpTokens, smpGuess, smpGuessName};
 })();
 if (typeof window !== "undefined") window.SD = SD;
 </script>
@@ -1892,6 +1934,7 @@ function swatch(tab, it) {
   if (it.empty || it.bad) return tab === "nova" || tab === "custom" ? `<span class="sw none"></span>` : "";
   if (tab === "nova") { const c = SD.novaColour(it.cat); return swatchHtml(c, T("Categoría: ", "Category: ") + T(c.name[0], c.name[1]) + (c.cat ? "" : T(" (el color de la pista)", " (the track's colour)"))); }
   if (tab === "custom") return swatchHtml(SD.customColour(it.flags, it.fm, it.wt), engineName(it.flags, it.fm, it.wt));
+  if (tab === "drums") { const c = SD.SMP_CATS.find(x => x[0] === SD.smpTagOf(it.name).cat); return c ? swatchHtml({rgb: c[3]}, T("Color: ", "Colour: ") + T(c[1], c[2])) : ""; }   // (Alpha 7.59)
   return "";
 }
 function rowHtml(tab, it) {
@@ -1900,6 +1943,18 @@ function rowHtml(tab, it) {
   const sw = swatch(tab, it);
   return `<div class="row${it.empty ? " empty" : ""}${it.bad ? " badrow" : ""}" data-n="${it.slot}"><span class="c0">${c[0]}</span><span class="c1">${c[1]}</span><span class="c2" title="${esc(c[2])}">${use}${mini}${sw}${esc(c[2])}</span><span class="c3">${esc(c[3])}</span>` +
          (tab === "drums" && !it.empty ? `<button type="button" class="play" data-play="${it.slot}" title="${T("Escuchar", "Listen")}">▶</button>` : "<span></span>") + "</div>";
+}
+/* (Alpha 7.59) «Colores…» of the Drums tab: the master app's dialog (tools/hr_ui.js colourAct; new interface goes there), on this pane's card */
+function colourHost() { try { return window.parent !== window && window.parent.HRAPP && window.parent.HRAPP.colourAct ? window.parent.HRAPP : null; } catch (_) { return null; } }
+async function colourAct(p) {
+  const H = colourHost(); if (!H || !p.card || state.busy) return;
+  state.busy = true;
+  let n = 0;
+  try { n = await H.colourAct({kind: "tracks", card: p.card, packSlot: p.packSlot, sel: new Set(), chosen: [...p.sel]}) || 0; } catch (e) { log(e.message || String(e), "bad"); }
+  state.busy = false;
+  for (const k of p.card.packs) { k._samples = null; k._info = null; }
+  if (n) log(T(`Colores de samples: ${n} nombres cambiados`, `Sample colours: ${n} names changed`), "ok");
+  await renderAll();
 }
 function headHtml(p) {
   const tab = state.tab, side = p.i ? "←" : "→", pack = p.pack;
@@ -1913,6 +1968,7 @@ function headHtml(p) {
     s += "</div>";
   }
   if (tab === "drums" && pack) s += `<div class="prow dim" data-gauge></div>`;
+  if (tab === "drums" && pack && colourHost()) s += `<div class="prow"><button type="button" data-act="colours">${T("Colores…", "Colours…")}</button><span class="dim">${T("un color por sample (bombo, caja, charles…) en su nombre: el de los samples elegidos, o por palabras; el aparato lo enseña desde la Alpha 7.59", "a colour a sample (kick, snare, hat…) in its name: the chosen samples', or by words; the device shows it from Alpha 7.59 on")}</span></div>`;
   if (USED.has(tab) && pack && pack.dir.device && !pack._usage) s += `<div class="prow"><button type="button" data-act="usage">${T("Ver qué proyectos los usan", "See which projects use them")}</button><span class="dim">${T("lee todas las sesiones del pack por USB", "reads every session of the pack over USB")}</span></div>`;
   if (p.issues.length) s += `<div class="prow warn"><button type="button" data-act="issues">⚠ ${p.issues.length} ${T("ficheros que pueden tapar a los del pack", "files that can hide the pack's own")}</button></div>`;
   const canEdit = tab === "custom" || tab === "patterns" || tab === "cc";
@@ -2691,6 +2747,12 @@ function bbHtml(r, fw) {
     : r.fault ? T(`Fallo del procesador (${r.faultType}).`, `Processor fault (${r.faultType}).`) + rs
     : r.stall ? T("El aparato se bloqueó: el bucle principal dejó de correr.", "The device locked up: the main loop stopped running.") + rs
     : r.warm ? T("El vigilante reinició el aparato sin captura: estas son las últimas entradas de antes.", "The watchdog restarted the device with no capture: these are the last inputs before it.")
+    : r.highPitch ? T("Captura del tono agudo (Save mantenido 2 s): las voces del sinte propio de MIDI 1 / 2. Guarda el fichero y mándalo.",
+                      "High-pitch capture (Save held 2 s): the own synth's voices of MIDI 1 / 2. Save the file and send it.")
+                    + "<pre>" + r.highPitch.map(t => t.track + "
+" + t.voices.map((v, k) => `  v${k} nota ${v.note} vel ${v.velocity} estado ${v.state}  DSP ${v.dsp.map(w => w.toString(16).padStart(6, "0")).join(" ")}`).join("
+")).join("
+") + "</pre>"
     : r.skip ? (r.skip.what === 1 ? T(`La vista de probabilidad se saltó un valor que no puede dibujar (probabilidad ${r.skip.value}; válida 0-7): sin el arreglo, el aparato se habría reiniciado. Las entradas de abajo son las de antes.`,
                                       `The probability view skipped a value it cannot draw (probability ${r.skip.value}; valid 0-7): without the fix, the device would have restarted. The inputs below are the ones before it.`)
                                   : T(`La barra de velocity de un drum se saltó un valor que no puede dibujar (velocity ${r.skip.value}; válida 0-127): sin el arreglo, el aparato se habría reiniciado. Las entradas de abajo son las de antes.`,
@@ -2888,6 +2950,7 @@ for (const p of panes) {
     if (act === "move") return transferAct(p, true);
     if (act === "del") return deleteAct(p);
     if (act === "rename") return renameAct(p);
+    if (act === "colours") return colourAct(p);
     if (act === "export") return exportAct(p);
     if (act === "upload") return uploadAct(p);
     if (act === "edit") return editAct(p);

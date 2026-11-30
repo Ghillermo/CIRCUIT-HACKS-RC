@@ -2,11 +2,9 @@
 
 One video per view of the device, in the order of the [Guide by views](GUIA.en.md). Each script says **what the view contains**, **how each feature works** (what to show and what to say) and **what to keep in mind**. When a script and the guide disagree, the guide wins: it is the reference.
 
-**Builds.** The scripts follow **RC4.11** (the current release). Marks:
+**Builds.** The scripts follow **RC6** (the current release), which carries everything of the Beta 5.x and Alpha 7.x builds. The **[Beta]** and **[Beta, unreleased]** marks left in the scripts are now part of RC6: record them like the rest.
 
-- **[Beta]** = only in the Beta (published: Beta 5.56). Leave it out of an RC video, or say it is Beta-only.
-- **[Beta, unreleased]** = in the development betas after 5.56, not published yet. Record it only once it is out.
-- **S builds** (RC4.11S) write nothing of their own to the card: whatever a script marks *writes to the card* does nothing there (the Save LED turns red).
+- **S builds** (RC6S) write nothing of their own to the card: whatever a script marks *writes to the card* does nothing there (the Save LED turns red); MIDI 1 / 2's extra lanes, the Macros 2 lanes and the scenes' pattern-group chains are not saved either.
 
 **For every video**
 
@@ -116,6 +114,8 @@ Videos 00, 01 and 30 are not views: they open and close the series.
 8. **[Beta] Shift shows what plays.** *Show:* hold Shift while the pattern plays. *Say:* "In the Beta, holding Shift makes each track button flash white on every note its track plays."
 9. **[Beta] Back to the project's sound.** *Show:* tweak Synth 1, then Shift + Preset. *Say:* "Shift plus Preset puts that track's sound back to the one the project saved."
 10. **[Beta, unreleased] Back to the saved pattern.** *Show:* edit a pattern, Clear + Duplicate (Duplicate blinks white), Clear + Duplicate again. *Say:* "In any view of a track, Clear plus Duplicate asks, and Clear plus Duplicate again puts the pattern back as the card has it from the last Save. If Save flashes red, nothing was done: the project was never saved, or a save is still pending."
+10b. **Undo and reload.** *Show:* Clear + Note twice (Note blinks white: the pattern empties); Clear + Duplicate (it comes back). Then Clear + Patterns, Clear + Patterns again. *Say:* «Clear plus Duplicate undoes the pattern's last destructive change: a clear, a Duplicate, recording over it, a quantize. Clear plus Patterns, Mixer, FX or Projects, twice, reloads that part of the project from the card: the first time it asks, the button blinks.»
+10c. **Quantize to the 32nd.** *Show:* Shift + Play (to the 32nd) and, Shift still held, Play again (to the 16th). *Say:* «Shift plus Play quantizes to the 32nd; with Shift still held, again, to the 16th from the pattern before.»
 11. **Outro.** *Say:* "Now the views, starting with Setup."
 
 **Keep in mind**
@@ -185,6 +185,7 @@ Videos 00, 01 and 30 are not views: they open and close the series.
 4. **Delayed save.** *Show:* pad 22 green; Save twice while playing: Save blinks yellow; stop: saved. *Say:* "Saving while the sequencer runs can make the clock stumble for a moment. With pad 22 on, a save while playing waits until you stop. Loading another project, or saving into another slot, saves it right then."
 5. **Velocity curve (RC).** *Show:* turn K1: the number on the pads, Velocity lit. *Say:* "On the RCs, K1 sets the pads' velocity curve, from minus 8 to plus 8: to the right more sensitive, to the left harder. Zero is the original's response."
 6. **[Beta] Input gain.** *Show:* turn K3: dB on the pads. *Say:* "In the Beta, K3 raises the external inputs by up to 24 dB, also what reaches the own synth and the granular. With a lot of gain, it clips. In the Beta the velocity curve is gone: velocity lives in Setup's K1 and K2."
+6b. **USB → MIDI Out.** *Show:* pad 24 green; the computer plays a synth on the Tracks' MIDI Out. *Say:* «Pad 24 sends what comes in over USB to the MIDI Out jack too: the computer plays other devices through the Tracks.»
 7. **Outro.** *Say:* "The master compressor's attack and release are in the Sidechain view, video 25."
 
 **Keep in mind**
@@ -848,6 +849,7 @@ Videos 00, 01 and 30 are not views: they open and close the series.
 3. **Swap.** *Show:* Duplicate + pad A + pad B. *Say:* "Duplicate plus two pads swaps two samples, files and all; you hear it at once."
 4. **Copy from another pack.** *Show:* Duplicate + A; load another pack; Preset; Duplicate + B. *Say:* "Duplicate plus a sample, load another pack, then Duplicate plus a slot copies the sample there. It never overwrites a sample that's playing."
 5. **Sample arpeggio.** *Show:* drum's arpeggiator on; hold three samples. *Say:* "With the drum's arpeggiator on, holding several samples makes the drum jump between them."
+5b. **Sample colours.** *Show:* in the app, Drums → Colours… and By words… (kick, snare, HH with their colours); on the device, the drum's Preset view with the colours and a sample-flip step in its colour. *Say:* «Each sample can carry its colour in its name: a tilde and a letter before dot wav. The app sets them by words across all your packs, or one by one. The device shows them here and on the sample-flip steps, without reading the card.»
 6. **Shortcut.** *Show:* Preset again. *Say:* "Preset again, or Shift plus Preset, opens the chromatic view: the next video."
 
 **Keep in mind**

@@ -6,7 +6,7 @@ One of the five pages of [Features](https://github.com/Ghillermo/CIRCUIT-HACKS-R
 
 **Contents**
 
-- **[Shortcuts and usability](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts)** — [Shortcut map](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#shortcut-map) · [Master FX on the Mixer button](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#master-fx-on-the-mixer-button) · [Keys of the FX view](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#keys-of-the-fx-view) · [Clear + knob = default value](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#clear--knob--default-value) · [Switch off latched effects (Master FX pad 8)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#switch-off-latched-effects-master-fx-pad-8) · [Synth source view](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#synth-source-view) · [Chromatic and scale view of the drums](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#chromatic-and-scale-view-of-the-drums) · [Pack management on the device](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#pack-management-on-the-device) · [Replace a drum with the capture](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#replace-a-drum-with-the-capture) · [CC editor of the MIDI macros](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#cc-editor-of-the-midi-macros) · [Mixer: Shift + knob = level to 100 / 0](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#mixer-shift--knob--level-to-100--0) · [Cue mode, mutes on the bar and quantize (since RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#cue-mode-mutes-on-the-bar-and-quantize-since-rc2) · [LFO synced to the tempo (since RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#lfo-synced-to-the-tempo-since-rc4) · [Split keyboard Synth 1 + Synth 2](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#split-keyboard-synth-1--synth-2) · [Synth patch colours](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#synth-patch-colours) · [Patches of the own synth (MIDI 1 / 2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#patches-of-the-own-synth-midi-1--2) · [Saving the synth’s patch into the pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#saving-the-synths-patch-into-the-pack) · [Macro knob destinations](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#macro-knob-destinations) · [Copying projects to another slot or another pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#copying-projects-to-another-slot-or-another-pack) · [Own-synth patches to another pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#own-synth-patches-to-another-pack) · [Shift = a flash on every note (Beta 5.64 only)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#shift--a-flash-on-every-note-beta-564-only) · [Shift + Preset = the project's sound (Beta 5.64 only)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#shift--preset--the-projects-sound-beta-564-only)
+- **[Shortcuts and usability](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts)** — [Shortcut map](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#shortcut-map) · [Master FX on the Mixer button](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#master-fx-on-the-mixer-button) · [Keys of the FX view](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#keys-of-the-fx-view) · [Clear + knob = default value](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#clear--knob--default-value) · [Switch off latched effects (Master FX pad 8)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#switch-off-latched-effects-master-fx-pad-8) · [Synth source view](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#synth-source-view) · [Chromatic and scale view of the drums](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#chromatic-and-scale-view-of-the-drums) · [Pack management on the device](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#pack-management-on-the-device) · [Replace a drum with the capture](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#replace-a-drum-with-the-capture) · [CC editor of the MIDI macros](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#cc-editor-of-the-midi-macros) · [Mixer: Shift + knob = level to 100 / 0](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#mixer-shift--knob--level-to-100--0) · [Cue mode, mutes on the bar and quantize (since RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#cue-mode-mutes-on-the-bar-and-quantize-since-rc2) · [LFO synced to the tempo (since RC4)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#lfo-synced-to-the-tempo-since-rc4) · [Split keyboard Synth 1 + Synth 2](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#split-keyboard-synth-1--synth-2) · [Synth patch colours](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#synth-patch-colours) · [Patches of the own synth (MIDI 1 / 2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#patches-of-the-own-synth-midi-1--2) · [Saving the synth’s patch into the pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#saving-the-synths-patch-into-the-pack) · [Macro knob destinations](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#macro-knob-destinations) · [Copying projects to another slot or another pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#copying-projects-to-another-slot-or-another-pack) · [Own-synth patches to another pack](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#own-synth-patches-to-another-pack) · [Shift = a flash on every note (from RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#shift--a-flash-on-every-note-from-rc6) · [Shift + Preset = the project's sound (from RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Features-Shortcuts#shift--preset--the-projects-sound-from-rc6)
 
 ## [Shortcut map](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-atajos)
 
@@ -17,7 +17,7 @@ Every shortcut of the mod on a drawing of the device: double presses, Shift + bu
 **How:**
 
 1. On the drawing, each numbered badge marks a control; in the table of the illustrated entry (the title's link), the row with that number gives the gesture and what it does, and the table goes on with the shortcuts that do not fit on the drawing.
-2. **Double presses:** **Mixer** twice = Master FX; **Synth 1 / 2** twice = the synth's source view; *(since RC4)* **MIDI 1 / 2** again with its Note view on screen = its Preset view, **Scales** twice = the custom scale editor, **Velocity** twice = fixed velocity (on the drums, *Beta 5.56 only*, the automation view).
+2. **Double presses:** **Mixer** twice = Master FX; **Synth 1 / 2** twice = the synth's source view; *(since RC4)* **MIDI 1 / 2** again with its Note view on screen = its Preset view, **Scales** twice = the custom scale editor, **Velocity** twice = fixed velocity (on the drums, *from RC6*, the automation view).
 3. **Shift + button:** **Shift + Preset** with a drum = the chromatic view; *(since RC2)* **Shift + Clear** = metronome and count-in, **Shift + Play** = quantize, **Shift + Scales** = custom scale; *(since RC4)* **Shift + Synth 1 / 2** or **Shift + MIDI 1 / 2** = the same as pressing them twice.
 4. **Clear + knob:** to the right = the knob's default value; to the left = erase its automation. *(since RC2)* **Clear + Synth 1 / 2, MIDI 1 / 2 or a drum's button** = that track's sound back to its starting values (a drum's button also erases its knobs' automation in the playing pattern).
 5. **Special pads:** in Master FX, **pad 7** plays the capture, **pad 8** switches everything off and **pad 32** records; in the MIDI 1 / 2 Preset view, **pad 25** = CC editor, **26** = patch flip, **27** = engine, **30** = step-drummer, **32** = voice mode *(since RC4)*.
@@ -25,7 +25,7 @@ Every shortcut of the mod on a drawing of the device: double presses, Shift + bu
 **Keep in mind:**
 
 - While **Shift** is held, every view lights in **yellow** the shortcuts it offers; the option chosen shows in another colour.
-- *since RC2 / RC2.02 / RC4 / RC4.05* = in the RCs and in the beta from that version on; *Beta 5.56 only* = only in the beta.
+- *since RC2 / RC2.02 / RC4 / RC4.05* = in the RCs and in the beta from that version on; *from RC6* = only in the beta.
 - **Scales + Preset + Note** at power-up = Novation's recovery mode: it lets you install any firmware again.
 - Anything not on the map works as on the original. The gestures that work in every view: [Buttons that work in every view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#botones).
 
@@ -48,7 +48,7 @@ From the Mixer, **Mixer again** opens Master FX; any other view button leaves it
 1. Press **Mixer**.
 2. Press **Mixer** again: Master FX opens.
 3. Any other view button takes you back to the normal views.
-4. *(Beta 5.56 only)* In the Mixer, **hold Mixer** for ½ s or more: Master FX shows only while you hold it and the Mixer comes back when you let go; in Master FX, holding Mixer shows the Mixer until you let go. A tap switches as always.
+4. *(From RC6)* In the Mixer, **hold Mixer** for ½ s or more: Master FX shows only while you hold it and the Mixer comes back when you let go; in Master FX, holding Mixer shows the Mixer until you let go. A tap switches as always.
 
 **Keep in mind:**
 
@@ -78,7 +78,7 @@ From the Mixer, **Mixer again** opens Master FX; any other view button leaves it
 - The reverb and delay settings are saved with the project. The master filter, its resonance and the off state are not: at power-up they are back at their initial values, with the filter on.
 - The bottom row is Master FX's: slots 26-30, mechanical gesture (31), record (32). Without Shift, pad 25 is the stock one.
 - If Setup routes the reverb / delay return through strips 3 / 4, the sends of those strips are capped at half.
-- *(Beta 5.56 only)* With Shift, the Octave buttons show the resonance as the original shows octaves: Octave ▼ bright in the upper half, dim in the lower and off at 0; Octave ▲ the other way round, off at 127. Before RC4 the resonance was on **1-16 / 17-32**, which now does what it always did.
+- *(From RC6)* With Shift, the Octave buttons show the resonance as the original shows octaves: Octave ▼ bright in the upper half, dim in the lower and off at 0; Octave ▲ the other way round, off at 127. Before RC4 the resonance was on **1-16 / 17-32**, which now does what it always did.
 
 <img src="img/feat-vista-fx-1-en.svg" width="640" alt="FX view: Octave picks delay / reverb; the bottom row is the Master FX one.">
 
@@ -116,7 +116,7 @@ Hold **Clear** and turn a knob right: it goes back to its default. The LED turns
 **Keep in mind:**
 
 - Latched effects, the song pointer and the latched sample are not saved: at power-up they are off (the song pointer at 0).
-- *(Beta 5.56 only)* A latched sample loop that keeps playing through a project or pack load stops as always: pad 7 or pad 8.
+- *(From RC6)* A latched sample loop that keeps playing through a project or pack load stops as always: pad 7 or pad 8.
 
 ## [Synth source view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-fuente-sinte)
 
@@ -136,7 +136,7 @@ With Synth 1 / 2 on screen, **press its button again**: pads 25-29 pick the sour
 - The patch needs some noise level (CC 56) for the source to be heard. The source is saved with the project.
 - If Setup routes the reverb / delay returns through strips 3 / 4, that signal is what reaches the synth.
 - *(since RC2)* Play and Record no longer close the synth's step-drummer: until pad 30 closes it, pressing Synth 1 / 2 opens it again.
-- *(Beta 5.56 only)* While a patch morph runs on that synth, its button opens the morph view instead (see the [Synth 1 / 2 Preset view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#synth-preset)).
+- *(From RC6)* While a patch morph runs on that synth, its button opens the morph view instead (see the [Synth 1 / 2 Preset view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#synth-preset)).
 
 <img src="img/feat-fuente-sinte-1-en.svg" width="640" alt="Synth source view (Synth 1 / 2 pressed twice).">
 
@@ -158,7 +158,7 @@ With Synth 1 / 2 on screen, **press its button again**: pads 25-29 pick the sour
 
 **Keep in mind:**
 
-- *(since RC2)* The pads transpose in semitones on top of K1's pitch; **Clear + K1** to the left (held) erases the recorded pitches, with K1's automation. *(Beta 5.56 only)* They are recorded in the drum's extra lane (factory setting), leaving the pitch lane to K1.
+- *(since RC2)* The pads transpose in semitones on top of K1's pitch; **Clear + K1** to the left (held) erases the recorded pitches, with K1's automation. *(From RC6)* They are recorded in the drum's extra lane (factory setting), leaving the pitch lane to K1.
 - In the drums' **Note** view, pads 25-28 repeat the boxes of drums 4 … 1; *(since RC2)* rows 1-3 are the micro-step rollers.
 - The chromatic view's semitone is saved with the project.
 
@@ -294,14 +294,14 @@ Mixer view: **Shift + a knob turned right** sets that track’s level to **100**
 3. The left output carries the mix in mono, the right one only the cued tracks. A track muted in the Mixer but cued plays only on the right: unmute it (its pad, or **Shift + pad** on the next bar) to drop it into the mix.
 4. **Mutes on the bar:** **Shift + pads 1-8** = that track mutes or unmutes when the next bar starts; the pad blinks while it waits, again cancels it; stopped, at once.
 5. **Quantize:** **Shift + Play** moves the notes and hits recorded off the grid in the selected track's playing pattern to the nearest step (Play yellow with Shift, green after quantizing).
-6. *(Beta 5.56 only)* **Solo:** hold **pad 16** + pads 1-8 = only those tracks sound (pad 16 white); a tap on pad 16 brings the mutes back. With no solo, a tap on pad 16 = **solo flip** (orange): only the tracks you hold sound, until you let go.
+6. *(From RC6)* **Solo:** hold **pad 16** + pads 1-8 = only those tracks sound (pad 16 white); a tap on pad 16 brings the mutes back. With no solo, a tap on pad 16 = **solo flip** (orange): only the tracks you hold sound, until you let go.
 
 **Keep in mind:**
 
 - The cue mode is kept in the device; the cue sends are saved with the project; the pans come back when the mode goes off. Reverb, delay and Master FX belong to the mix: the cue hears them too.
 - *(since RC4)* With the cue mode on, choosing a Synth 1 / 2 patch and **Shift + sample** in a drum's Preset view are heard only in the cue, and the metronome's and the count-in's click sound only there.
 - Quantize: micro steps 1-2 go to the start of their step, 3-5 to the start of the next one; on the drums a step with several hits (a roll) stays. It replaces the original's Shift + Play (another way to start playback).
-- Pending bar mutes are lost at power-off. *(Beta 5.56 only)* Loading another project turns solo and flip off without touching its mutes.
+- Pending bar mutes are lost at power-off. *(From RC6)* Loading another project turns solo and flip off without touching its mutes.
 
 <img src="img/anim-cuantizar-en.svg" width="640" alt="Step by step: Quantize a pattern (since RC2)">
 
@@ -332,7 +332,7 @@ Mixer view: **Shift + a knob turned right** sets that track’s level to **100**
 
 - Synced, each cycle starts on the bar's first beat (it is put back in place on every sequencer tick); stopped, it keeps the tempo.
 - What was saved before with another rate may sound different.
-- *(Beta 5.56 only)* Bipolar knobs show their left side (the synced one) in a lighter shade of their colour, dim at the centre.
+- *(From RC6)* Bipolar knobs show their left side (the synced one) in a lighter shade of their colour, dim at the centre.
 
 ## [Split keyboard Synth 1 + Synth 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-teclado-partido)
 
@@ -363,7 +363,7 @@ Mixer view: **Shift + a knob turned right** sets that track’s level to **100**
 
 ## [Synth patch colours](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-colores-patch)
 
-**From RC2 to RC4.08** every patch of the Synth 1 / 2 Preset view was drawn by its voice mode. **Since RC4.10** the colours are the original's: those card reads sometimes loaded the initial patch. **Beta 5.64 only:** each patch in the colour of its **Components category**.
+**From RC2 to RC4.08** every patch of the Synth 1 / 2 Preset view was drawn by its voice mode. **Since RC4.10** the colours are the original's: those card reads sometimes loaded the initial patch. **From RC6:** each patch in the colour of its **Components category**.
 
 **What it is for:** Shows on the pads of the Synth 1 / 2 Preset view what each patch is, so you can find a sound at a glance. The RCs use the original's colours; Beta 5.56 colours each patch by its Components category (Bass, Lead, Pad…).
 
@@ -371,22 +371,22 @@ Mixer view: **Shift + a knob turned right** sets that track’s level to **100**
 
 1. Select **Synth 1** or **Synth 2** and press **Preset**: the pads are the pack's patches (4 pages, 128 patches).
 2. *(since RC4.10)* As on the original: the patches in the track's colour, the chosen one white.
-3. *(Beta 5.56 only)* Each patch in its Components category's colour: Arp teal, Bass steel blue, Bell light blue, Classic amber, Drum orange, Keyboard pale lime, Lead yellow, Movement violet, Pad blue, Poly green, SFX red, String peach, User sand, Voc lavender; None = the track's colour; an empty slot dim white; the chosen one white.
-4. *(Beta 5.56 only)* To give a patch a category on the device, save it: **Clear + pad**, turn **K1** while the slot asks (4 clicks a category, starting at the patch's own; K1 and the slot show its colour), then **Clear + the same pad**.
+3. *(From RC6)* Each patch in its Components category's colour: Arp teal, Bass steel blue, Bell light blue, Classic amber, Drum orange, Keyboard pale lime, Lead yellow, Movement violet, Pad blue, Poly green, SFX red, String peach, User sand, Voc lavender; None = the track's colour; an empty slot dim white; the chosen one white.
+4. *(From RC6)* To give a patch a category on the device, save it: **Clear + pad**, turn **K1** while the slot asks (4 clicks a category, starting at the patch's own; K1 and the slot show its colour), then **Clear + the same pad**.
 
 **Keep in mind:**
 
 - From RC2 to RC4.08 the colour showed the voice mode (mono dark blue, mono with glide lavender, poly the track's colour); since RC4.10 the RCs use the original's colours, because the card reads behind them sometimes loaded the initial patch.
-- *(Beta 5.56 only)* The card is read on entering the view, on a new page or pack and after a save or a copy, never when you tap a patch.
+- *(From RC6)* The card is read on entering the view, on a new page or pack and after a save or a copy, never when you tap a patch.
 - The categories are the ones Components gives each patch. On the computer, the **Nova synths** tab of the [card and device app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#app-sd) shows the same colours, with the colour key on top. The chart with every category: [Patch colours](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Patch-Colours).
 
 <img src="img/feat-colores-patch-1-en.svg" width="640" alt="Preset view of Synth 1 from RC2 to RC4.08: mono dark blue, glide lavender, poly the track colour.">
 
 *Preset view of Synth 1 from RC2 to RC4.08: mono dark blue, glide lavender, poly the track colour.*
 
-<img src="img/feat-colores-patch-2-en.svg" width="640" alt="Beta 5.64 only: Synth 1's Preset view with one patch of each Components category; pad 1 = None (the track's colour), pad 16 = an empty slot (dim white).">
+<img src="img/feat-colores-patch-2-en.svg" width="640" alt="from RC6: Synth 1's Preset view with one patch of each Components category; pad 1 = None (the track's colour), pad 16 = an empty slot (dim white).">
 
-*Beta 5.64 only: Synth 1's Preset view with one patch of each Components category; pad 1 = None (the track's colour), pad 16 = an empty slot (dim white).*
+*from RC6: Synth 1's Preset view with one patch of each Components category; pad 1 = None (the track's colour), pad 16 = an empty slot (dim white).*
 
 ## [Patches of the own synth (MIDI 1 / 2)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-patches-midi)
 
@@ -399,7 +399,7 @@ Mixer view: **Shift + a knob turned right** sets that track’s level to **100**
 1. Open the **Preset** view of **MIDI 1 / 2** (*(since RC4)* also MIDI 1 / 2 again with its Note view on screen, or **Shift + MIDI 1 / 2**): pads 9-24 (rows 2-3) are 16 patch slots.
 2. **Octave ▼ / ▲** = next / previous page (lit when there is one that way): 4 pages, 64 slots per pack; *(since RC4)* 8 pages, 128 slots.
 3. **Load:** touch a slot; while you hold it, the scale's root plays with the new patch. *(since RC4)* **Shift + slot** = load without the sound.
-4. **Save:** **Clear + slot** (it blinks white: a question), then **Clear + the same slot** within ~5 s: the sound as it is now replaces what was there. *(Beta 5.56 only)* **Duplicate + an empty slot** = save there at once.
+4. **Save:** **Clear + slot** (it blinks white: a question), then **Clear + the same slot** within ~5 s: the sound as it is now replaces what was there. *(From RC6)* **Duplicate + an empty slot** = save there at once.
 5. **Swap:** hold **Duplicate**, touch slot A (it blinks), then slot B; onto an empty slot the patch moves. No gesture empties a slot: overwrite it or move it.
 6. **Start from scratch:** **Clear + MIDI 1 / 2** (a view of that track on screen, CC editor closed) puts every engine value back to its initial one; the engine chosen stays.
 
@@ -407,8 +407,8 @@ Mixer view: **Shift + a knob turned right** sets that track’s level to **100**
 
 - A patch holds the whole engine: the engine chosen, the oscillators, the chain order, every value of every page and the step-drummer setting (*(since RC2.02)* the mod matrix; *(since RC4)* the FM, the voice mode and the knob destinations). The step-drummer's and the FX sequencer's steps belong to the pattern.
 - The slots belong to the pack and are shared by MIDI 1 and MIDI 2. Writes to the card: not in the S builds nor in the internal memory's pack (the Save LED turns red). They are hidden while the CC editor or the step-drummer is open.
-- Colours: dim peach = a patch, bright peach = the last one loaded or saved, violet = empty. *(Beta 5.56 only)* Each patch in its engine's colour (FM violet, wavetable sand), empty slots dim white.
-- *(Beta 5.56 only)* Components' «Send patches» / «Send pack» no longer erase them (they used to be lost). A copy saved by Components has no own-synth patches; the Snapshot of the [card and device app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#app-sd) has them, and its **Custom patches** tab copies, exports and uploads them (81 example patches are published).
+- Colours: dim peach = a patch, bright peach = the last one loaded or saved, violet = empty. *(From RC6)* Each patch in its engine's colour (FM violet, wavetable sand), empty slots dim white.
+- *(From RC6)* Components' «Send patches» / «Send pack» no longer erase them (they used to be lost). A copy saved by Components has no own-synth patches; the Snapshot of the [card and device app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#app-sd) has them, and its **Custom patches** tab copies, exports and uploads them (81 example patches are published).
 
 <img src="img/feat-patches-midi-1-en.svg" width="640" alt="Preset view of MIDI 1: rows 2-3 = patches of the own synth.">
 
@@ -427,7 +427,7 @@ Mixer view: **Shift + a knob turned right** sets that track’s level to **100**
 **How:**
 
 1. Select **Synth 1** or **Synth 2** and press **Preset**; go to the page of the slot you want (4 pages, 128 slots).
-2. **Clear + a slot**: it blinks white (a question; nothing is written yet). *(Beta 5.56 only)* While it asks, **K1** picks the category to save (4 clicks each, starting at the patch's own; the slot blinks in its colour).
+2. **Clear + a slot**: it blinks white (a question; nothing is written yet). *(From RC6)* While it asks, **K1** picks the category to save (4 clicks each, starting at the patch's own; the slot blinks in its colour).
 3. **Clear + the same slot** within ~5 s: the patch as it sounds now is saved there and becomes the chosen one.
 4. Clear + another slot moves the question; a touch without Clear, or waiting, drops it.
 
@@ -474,6 +474,10 @@ Mixer view: **Shift + a knob turned right** sets that track’s level to **100**
 <img src="img/anim-editor-macros-en.svg" width="640" alt="Step by step: Edit the macro knobs' destinations (since RC2)">
 
 *[Step by step: Edit the macro knobs' destinations (since RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#edit-the-macro-knobs-destinations-since-rc2)*
+
+<img src="img/anim-macro-ranuras-en.svg" width="640" alt="Step by step: Put a synth parameter on a macro (since RC6)">
+
+*[Step by step: Put a synth parameter on a macro (since RC6)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#put-a-synth-parameter-on-a-macro-since-rc6)*
 
 ## [Copying projects to another slot or another pack](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-copiar-proyectos)
 
@@ -525,7 +529,7 @@ Mixer view: **Shift + a knob turned right** sets that track’s level to **100**
 
 *[Step by step: Copy an own-synth patch to another pack (since RC2)](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/wiki/Step-by-step#copy-an-own-synth-patch-to-another-pack-since-rc2)*
 
-## [Shift = a flash on every note (Beta 5.64 only)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-luces-disparo)
+## [Shift = a flash on every note (from RC6)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-luces-disparo)
 
 With Shift held, each track's button flashes white on every note it plays.
 
@@ -539,10 +543,10 @@ With Shift held, each track's button flashes white on every note it plays.
 
 **Keep in mind:**
 
-- *Beta 5.56 only.* In the RCs, as on the original, the track buttons stay dark while Shift is held.
+- *from RC6.* In the RCs, as on the original, the track buttons stay dark while Shift is held.
 - A note tied to the next one is one note: one flash.
 
-## [Shift + Preset = the project's sound (Beta 5.64 only)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-proyecto-init)
+## [Shift + Preset = the project's sound (from RC6)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-proyecto-init)
 
 Shift + Preset brings the track's sound back to the one saved in the project.
 
@@ -557,5 +561,5 @@ Shift + Preset brings the track's sound back to the one saved in the project.
 **Keep in mind:**
 
 - What was turned since is lost: if you want to keep it, save the patch or the project first.
-- *Beta 5.56 only.* In the RCs, as on the original, Shift + Preset does nothing on these tracks.
+- *from RC6.* In the RCs, as on the original, Shift + Preset does nothing on these tracks.
 - With a drum, **Shift + Preset** still opens the chromatic view.

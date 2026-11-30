@@ -10,7 +10,7 @@ One of the five pages of [Features](https://github.com/Ghillermo/CIRCUIT-HACKS-R
 
 ## [Drum knobs as printed on the panel](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-knobs-drums)
 
-Every knob does what its label says, with a second layer on Shift: ring mod, envelopes, filters (DJ, BP, notch, comb (not in Beta 5.64), tilt), LFO, start point, bitcrush and distortion.
+Every knob does what its label says, with a second layer on Shift: ring mod, envelopes, filters (DJ, BP, notch, comb (gone from RC6 on), tilt), LFO, start point, bitcrush and distortion.
 
 **What it is for:** Each drum's eight knobs do what the panel prints under them (Oscillator, Osc mod, Amp envelope, Filter envelope, Filter frequency, Resonance, Modulation and FX), and holding **Shift** gives each one a second job. From a single sample you get many sounds: tune it, ring-modulate it, give it an attack or trim its start and end, filter it in several modes, move it with an LFO, crush it or distort it.
 
@@ -32,7 +32,7 @@ Every knob does what its label says, with a second layer on Shift: ring mod, env
 - With every new knob at its neutral point the sample sounds as on the original Circuit; the LED's brightness shows the value.
 - **Clear + knob to the left** erases that knob's automation in the playing pattern (the stock knobs: pitch, decay, distortion and EQ), as on the original.
 - Everything is saved with the project, and every new knob has its own NRPN (see «MIDI tables»).
-- *(Beta 5.56 only)* The comb mode is gone (Shift + K5 skips it), and each drum gains an extra automation lane and state locks: [Drum track view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#drum-pista).
+- *(From RC6)* The comb mode is gone (Shift + K5 skips it), and each drum gains an extra automation lane and state locks: [Drum track view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#drum-pista).
 
 <img src="img/feat-knobs-drums-1-en.svg" width="640" alt="Knobs of a drum.">
 
@@ -131,20 +131,20 @@ With Record + Play, the 8 values of page 4 of the MIDI engine are recorded into 
 
 **How:**
 
-1. With the engine on, open the **sequenceable knobs**: **pad 4** of the MIDI 1 / 2 Preset view (*(Beta 5.56 only)* **pad 1**). By default: TUNE, Release, Env → level, Env → filter, Filter, Resonance, LFO speed, Effect.
+1. With the engine on, open the **sequenceable knobs**: **pad 4** of the MIDI 1 / 2 Preset view (*(From RC6)* **pad 1**). By default: TUNE, Release, Env → level, Env → filter, Filter, Resonance, LFO speed, Effect.
 2. Press **Record** and **Play** and turn them: the moves go into the pattern's lanes and play back from there.
 3. *(since RC4)* **Shift + knob** = that lane's destination: any of the engine's 33 parameters, in the mod matrix's order and colours (4 clicks each), while pads 9-24 show where it lives; **Clear held, then Shift + knob** = the factory one.
 4. *(since RC4)* **Snapshot:** in the track view (Note), **Record held + a step pad** writes into that step the parameters that are not at their initial value (one without a lane takes a lane whose parameter is at its initial value, cleared first); Record stays as it was.
 5. *(since RC4)* **Let go of the automation:** in the **Velocity** view, **Shift + a step pad** marks it (red): no lane plays there and what the automation moved goes back to the project's values; again = unmark.
-6. *(since RC4)* **Non-sequenceable knobs:** **Shift + pad 4** (pad 4 then lights pink; *(Beta 5.56 only)* Shift + pad 1) = 8 more knobs with an assignable destination (Shift + knob) that move their parameter without recording it (unless that parameter is also on a sequenceable knob).
-7. *(Beta 5.56 only)* In the Velocity view with Shift only the steps with automation are yellow: **Shift + a yellow step** = hear its values until you let go of Shift (the knobs it moves light yellow); **hold a yellow step + press another** = a straight sweep between them; **Clear + a step** = erase its knob automation and keep its notes.
+6. *(since RC4)* **Non-sequenceable knobs:** **Shift + pad 4** (pad 4 then lights pink; *(From RC6)* Shift + pad 1) = 8 more knobs with an assignable destination (Shift + knob) that move their parameter without recording it (unless that parameter is also on a sequenceable knob).
+7. *(From RC6)* In the Velocity view with Shift only the steps with automation are yellow: **Shift + a yellow step** = hear its values until you let go of Shift (the knobs it moves light yellow); **hold a yellow step + press another** = a straight sweep between them; **Clear + a step** = erase its knob automation and keep its notes.
 
 **Keep in mind:**
 
 - With the step-drummer on, its pitch row uses the TUNE lane (and its page 2 the Release lane): those two are neither played nor recorded as automation.
 - **Clear + knob to the left** erases that knob's automation in the playing pattern (both its lanes, with and without Shift).
 - The lanes and the marks live in the pattern; the destinations are saved with the own-synth patches and *(since RC4)* with the project.
-- *(Beta 5.56 only)* While recording, turning an engine knob that is not one of the 8 takes the first empty lane; the snapshot also works on Synth 1 / 2 (their macros) and the drums (pitch, decay, distortion, EQ). [Knob pages of the MIDI 1 / 2 engine](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#midi-knobs)
+- *(From RC6)* While recording, turning an engine knob that is not one of the 8 takes the first empty lane; the snapshot also works on Synth 1 / 2 (their macros) and the drums (pitch, decay, distortion, EQ). [Knob pages of the MIDI 1 / 2 engine](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#midi-knobs)
 
 <img src="img/anim-soltar-automatizacion-en.svg" width="640" alt="Step by step: Make a step let go of the automation (since RC4)">
 
@@ -175,7 +175,7 @@ Channel 16 Rx / Tx (pad 16), shared channels, **internal loopback** without a ca
 - **Merge** copies the DIN In and adds the device's MIDI; **Filter** passes the DIN In except the channels the device listens to; neither copies SysEx. In Merge, if the device follows the DIN In clock with Clock Tx on, the Thru jack carries two clocks: switch Clock Tx off.
 - **Program Changes:** one on the listen channel picks the project (with a listen channel other than 16, channel 16 no longer does); on the channel of Synth 1 / 2 or the drums it goes to that track; with PGM Tx it is forwarded on the output channel, where a project picked on the panel also sends its own.
 - **Count-in:** 4 clicks at the project's tempo (*(since RC4.07)* as a slave, the external clock's), with Record blinking red; Play cancels it; saved with the project. Click volume: Tempo/Swing + K5. *(since RC4)* With the Mixer's cue mode, the click is in the cue only.
-- Thru mode, Program Change channels, GM mode, USB merge, velocity curve and delayed save are saved in the device settings. *(Beta 5.56 only)* No velocity curve (Setup K1 / K2 = velocity → amplitude / filter), Setup **Preset** = knob hold, Advanced Setup **K3** = input gain. [Setup view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#setup) · [Advanced Setup view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#advanced-setup)
+- Thru mode, Program Change channels, GM mode, USB merge, velocity curve and delayed save are saved in the device settings. *(From RC6)* No velocity curve (Setup K1 / K2 = velocity → amplitude / filter), Setup **Preset** = knob hold, Advanced Setup **K3** = input gain. [Setup view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#setup) · [Advanced Setup view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#advanced-setup)
 
 <img src="img/feat-setup-1-en.svg" width="640" alt="Setup: pad 22 = reverb return through strip 3 (cream), pad 23 = delay return through strip 4 (peach).">
 
@@ -212,7 +212,7 @@ Pad 26 of the MIDI Preset view: every note is sent as a Program Change (exclusiv
 1. Open the **MIDI 1 / 2 Preset view**.
 2. Tap **pad 26** to switch patch flip on or off.
 3. Play or sequence notes on the track: each one sends its Program Change on the track's channel.
-4. *(Beta 5.56 only)* Pad 26 opens the **flip view** instead (pad 26 white while it is open): on row 3, **pad 17** = patch flip (PGM seq), **pad 18** = step flip (the jump sequencer), one or the other; tapping the one that is on turns it off; pad 26 again closes the view.
+4. *(From RC6)* Pad 26 opens the **flip view** instead (pad 26 white while it is open): on row 3, **pad 17** = patch flip (PGM seq), **pad 18** = step flip (the jump sequencer), one or the other; tapping the one that is on turns it off; pad 26 again closes the view.
 
 **Keep in mind:**
 

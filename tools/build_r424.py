@@ -1,0 +1,15 @@
+"""Circuit Tracks 4486 - RC4.24 (marker "R424") = RC4.23 + tools/latchaud.py (a fix, issue #26: a latched note survives the Preset view's
+patch audition)."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+if __name__ == "__main__":
+    import latchaud
+    latchaud.use()
+    import build_r423 as R
+    src = Path(R.__file__).read_text(encoding="utf-8")
+    assert src.count('"R423"') == 2, "R423 marker strings"
+    src = src.replace('"R423"', '"R424"')
+    sys.argv = [R.__file__] + sys.argv[1:]
+    exec(compile(src, R.__file__, "exec"), {"__name__": "__main__", "__file__": R.__file__})

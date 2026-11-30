@@ -2,6 +2,7 @@
 Documents/blackbox_<firmware>_<time>.json (raw hex + the key fields).
 
     python tools/bbread.py [--firmware NAME]
+    python tools/bbread.py --rdiag          (an rdiag build, e.g. S752D2: the record read from RAM)
     python tools/bbread.py --clear          (SysEx 02: unfreeze and clear the record so the next event is captured)
 """
 from __future__ import annotations
@@ -32,6 +33,16 @@ def read(link, addr=0, n=1024):
     return data
 
 
+def read_rdiag(link):
+    """(rdiag builds such as S752D2, which take every F0 7D 43 54 message) the record by rdiag's mem command, straight from its RAM."""
+    data = b""
+    while len(data) < BB.SIZE:
+        d = CR.dec_mem(link.ask(lambda s, a=BB.BB + len(data): CR.req_mem(s, a, CR.NMAX), 2))
+        if d["status"]: raise SystemExit(f"mem status {d['status']}")
+        data += d["data"]
+    return data[:BB.SIZE]
+
+
 def clear(link):
     link.seq = (link.seq + 1) & 0x7F
     link.send(bytes([0xF0, 0x7D, 0x43, 0x54, 0x02, link.seq]) + bytes(7) + bytes([0xF7]))
@@ -59,7 +70,7 @@ def main(a):
         return
     fw = a[a.index("--firmware") + 1] if "--firmware" in a else "unknown"
     link = CR.Link()
-    try: raw = read(link)
+    try: raw = read_rdiag(link) if "--rdiag" in a else read(link)
     finally: link.close()
     u = lambda o: struct.unpack_from("<I", raw, o)[0]
     O, O2 = BB.O, BB.O2
@@ -72,8 +83,12 @@ def main(a):
                cfsr=hex(u(O2.CFSR)), fault_address=hex(u(O2.FADR)), view=hex(u(O.VIEW)), freeze_ms=u(O.FT), raw=raw.hex())
     tag, val = struct.unpack_from("<2I", raw, O.STK1)
     import stepcatch as SCAT
-    sc = SCAT.decode(raw, BB) if st == 0x85 else None
-    if sc:                                                                         # S715D3 (stepcatch): a play position >= 32
+    import hpbox as HPB
+    hp = HPB.decode(raw)
+    sc = SCAT.decode(raw, BB) if st == 0x85 and not hp else None
+    if hp:                                                                         # RC6 (hpbox): Save held 2 s, the own synth's voices
+        out["highpitch"] = hp
+    elif sc:                                                                       # S715D3 (stepcatch): a play position >= 32
         out["stepcatch"] = sc
     elif st == 0x85 and tag in (1, 2):                                               # Beta 5.65 (paintguard): a painter skipped a bad value
         out["paintguard"] = dict(what=("probability view" if tag == 1 else "drum velocity bar"), value=val)

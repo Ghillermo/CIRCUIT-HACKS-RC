@@ -2,11 +2,9 @@
 
 Un vídeo por cada vista del aparato, en el orden de la [guía por vistas](GUIA.md). Cada guion dice **qué contiene la vista**, **cómo se usa cada función** (qué enseñar y qué decir) y **qué hay que tener en cuenta**. Si un guion y la guía no coinciden, manda la guía: es la referencia.
 
-**Versiones.** Los guiones siguen la **RC4.11** (la versión publicada actual). Marcas:
+**Versiones.** Los guiones siguen la **RC6** (la versión publicada actual), que lleva todo lo de las Beta 5.x y las Alpha 7.x. Las marcas **[Beta]** y **[Beta, sin publicar]** que quedan en los guiones son ya parte de la RC6: grábalas como el resto.
 
-- **[Beta]** = solo en la Beta (publicada: Beta 5.56). Déjalo fuera de un vídeo de la RC, o di que es solo de la Beta.
-- **[Beta, sin publicar]** = en las betas de desarrollo posteriores a la 5.56, todavía sin publicar. Grábalo solo cuando salga.
-- **Las versiones S** (RC4.11S) no escriben nada propio en la tarjeta: lo que un guion marca como *escribe en la tarjeta* no hace nada en ellas (el LED de Save se pone rojo).
+- **Las versiones S** (RC6S) no escriben nada propio en la tarjeta: lo que un guion marca como *escribe en la tarjeta* no hace nada en ellas (el LED de Save se pone rojo); tampoco se guardan los carriles extra de MIDI 1 / 2, los de Macros 2 ni las cadenas de grupos de las escenas.
 
 **En todos los vídeos**
 
@@ -116,6 +114,8 @@ Los vídeos 00, 01 y 30 no son vistas: abren y cierran la serie.
 8. **[Beta] Shift enseña lo que suena.** *Muestra:* mantén Shift mientras suena el patrón. *Di:* «En la Beta, al mantener Shift, cada botón de pista destella en blanco con cada nota que toca su pista.»
 9. **[Beta] Volver al sonido del proyecto.** *Muestra:* retoca Synth 1 y luego Shift + Preset. *Di:* «Shift más Preset devuelve el sonido de esa pista al que guardó el proyecto.»
 10. **[Beta, sin publicar] Volver al patrón guardado.** *Muestra:* edita un patrón, Clear + Duplicate (Duplicate parpadea en blanco), Clear + Duplicate otra vez. *Di:* «En cualquier vista de una pista, Clear más Duplicate pregunta, y Clear más Duplicate otra vez devuelve el patrón a como está en la tarjeta desde el último Save. Si Save destella en rojo, no se ha hecho nada: el proyecto no se había guardado nunca, o todavía hay un guardado pendiente.»
+10b. **Deshacer y recargar.** *Muestra:* Clear + Note dos veces (Note parpadea en blanco: el patrón se vacía); Clear + Duplicate (vuelve). Después Clear + Patterns, Clear + Patterns otra vez. *Di:* «Clear más Duplicate deshace el último cambio destructivo del patrón: un borrado, un Duplicate, una grabación encima, una cuantización. Clear más Patterns, Mixer, FX o Projects, dos veces, recarga esa parte del proyecto desde la tarjeta: la primera vez pregunta, el botón parpadea.»
+10c. **Cuantizar a la fusa.** *Muestra:* Shift + Play (a la fusa) y, sin soltar Shift, Play otra vez (a la semicorchea). *Di:* «Shift más Play cuantiza a la fusa; con Shift aún pulsado, otra vez, a la semicorchea desde el patrón de antes.»
 11. **Cierre.** *Di:* «Ahora, las vistas, empezando por Setup.»
 
 **A tener en cuenta**
@@ -185,6 +185,7 @@ Los vídeos 00, 01 y 30 no son vistas: abren y cierran la serie.
 4. **Guardado diferido.** *Muestra:* el pad 22 en verde; Save dos veces mientras suena: Save parpadea en amarillo; para el transporte: guardado. *Di:* «Guardar con el secuenciador en marcha puede descompasar el reloj un instante. Con el pad 22 encendido, un guardado mientras suena espera a que pares. Si cargas otro proyecto o guardas en otro hueco, se guarda en ese momento.»
 5. **Curva de velocity (RC).** *Muestra:* gira K1: el número en los pads y Velocity encendido. *Di:* «En las RC, K1 ajusta la curva de velocity de los pads, de menos 8 a más 8: a la derecha, más sensible; a la izquierda, más dura. El cero es la respuesta del original.»
 6. **[Beta] Ganancia de entrada.** *Muestra:* gira K3: los dB en los pads. *Di:* «En la Beta, K3 sube las entradas externas hasta 24 dB, también lo que llega al sinte propio y al granular. Con mucha ganancia, satura. En la Beta ya no hay curva de velocity: la velocity está en K1 y K2 de Setup.»
+6b. **USB → MIDI Out.** *Muestra:* el pad 24 en verde; el ordenador toca un sinte conectado al MIDI Out del Tracks. *Di:* «El pad 24 manda lo que llega por USB también al jack MIDI Out: el ordenador toca otros aparatos a través del Tracks.»
 7. **Cierre.** *Di:* «El ataque y el release del compresor master están en la vista Sidechain, en el vídeo 25.»
 
 **A tener en cuenta**
@@ -848,6 +849,7 @@ Los vídeos 00, 01 y 30 no son vistas: abren y cierran la serie.
 3. **Intercambiar.** *Muestra:* Duplicate + pad A + pad B. *Di:* «Duplicate más dos pads intercambia dos samples, con sus ficheros y todo; lo oyes al momento.»
 4. **Copiar de otro pack.** *Muestra:* Duplicate + A; carga otro pack; Preset; Duplicate + B. *Di:* «Duplicate más un sample, carga otro pack y luego Duplicate más un hueco: el sample se copia ahí. Nunca pisa un sample que esté sonando.»
 5. **Arpegio de samples.** *Muestra:* el arpegiador del drum encendido; mantén tres samples. *Di:* «Con el arpegiador del drum encendido, mantener varios samples hace que el drum salte de uno a otro.»
+5b. **Colores de los samples.** *Muestra:* en la app, Drums → Colores… y Por palabras… (kick, snare, HH con su color); en el aparato, la vista Preset del drum con los colores y un paso con sample flip en su color. *Di:* «Cada sample puede llevar su color en el nombre: virgulilla y una letra antes de punto wav. La app los pone por palabras en todos tus packs, o uno a uno. El aparato los enseña aquí y en los pasos con sample flip, sin leer la tarjeta.»
 6. **Atajo.** *Muestra:* Preset otra vez. *Di:* «Preset otra vez, o Shift más Preset, abre la vista cromática, la del siguiente vídeo.»
 
 **A tener en cuenta**

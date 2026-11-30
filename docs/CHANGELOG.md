@@ -7,6 +7,24 @@ Dos capítulos: **[Novedades](#novedades)**, cada función con un enlace a su p�
 <a id="novedades"></a>
 ## Novedades
 
+### RC6 / RC6S — 2026-11-30
+
+**RC6 / RC6S** (marcas `RC6` / `RC6S`) = la Alpha 7.59: **todo lo de las Beta 5.x y las Alpha 7.x pasa a la versión candidata** (lo marcado en la guía «desde RC6»). La siguiente beta, la 7.60, ampliará los samples por pack. RC6S no escribe nada propio en la tarjeta (tampoco los carriles extra de MIDI 1 / 2, los de Macros 2 ni las cadenas de grupos de las escenas). Nuevo desde la Alpha 7.52 (sin probar en el aparato salvo lo indicado):
+
+- **Deshacer:** Clear + Duplicate en una vista de pista deshace al momento el último cambio destructivo del patrón de esa pista (Clear + paso, pad o knob, Duplicate, grabar encima, Shift + Play, Clear + Note); otra vez, el patrón de la tarjeta. → [Guía: Botones de todas las vistas](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#botones)
+- **Recargar de la tarjeta:** **Clear + Patterns / Mixer / FX / Projects**, dos veces (la primera pregunta: el botón parpadea en blanco): los 64 patrones, los niveles / panoramas / mutes, los efectos (envíos, reverb / delay, sidechain, Master FX) o el proyecto entero, como están guardados. **Clear + Note** dos veces vacía el patrón que editas (Clear + Duplicate lo devuelve). → [Guía: Botones de todas las vistas](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#botones)
+- **Cuantizar a la fusa:** Shift + Play = a la fusa; con Shift aún pulsado, Play otra vez = a la semicorchea desde el patrón de antes. → [Guía: Botones de todas las vistas](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#botones)
+- **VA-drum más percusivo:** envolvente de tono hasta unas 4 octavas, un clic por golpe según la velocity y, con WAVE hacia el extremo cuadrado, una fuente metálica; el banco Hacks y los ejemplos de VA-drum, ajustados. → [Guía: Vista Preset de MIDI 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#midi-preset)
+- **USB → MIDI Out / Thru** (Advanced Setup, pad 24; issue #23): lo que entra por USB sale también por el jack MIDI Out / Thru. → [Guía: Vista Advanced Setup](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#advanced-setup)
+- **Colores de los samples de drums:** una etiqueta en el nombre del sample (`03_Deep Kick~K.wav`: K bombo, S caja, C palmada, H charles cerrado, O abierto, T tom, P percusión, Y platillo, X efecto, M bajo / melódico, V voz) lo pinta en la vista Preset de los drums y en los pasos con sample flip; sin leer la tarjeta. → [Guía: Vista Preset de drums](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#drum-preset)
+- **Captura del tono agudo:** Save mantenido 2 s guarda en la caja negra las voces del sinte propio de MIDI 1 / 2; si un tono agudo se queda sonando en todas las voces, mantén Save, conecta el aparato y manda el fichero de **Caja negra…** (la app y `tools/bbread.py` lo enseñan). → [Guía: App de la tarjeta y del aparato](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#app-sd)
+- **App:** **Colores…** (Drums / Samples): el color de los samples elegidos, o por palabras que se repiten en los nombres de uno o varios packs; **Aparato…** en «Entre los dos»: un Circuit Tracks y un Circuit Rhythm por USB, uno en cada columna; **barra de progreso** en toda tarea larga, también desde las vistas Hacks y Remix. → [Guía: App de la tarjeta y del aparato](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#app-sd)
+
+### App de la tarjeta: banco de patches Hacks — 2026-11-25
+
+- **Banco de patches Hacks:** 64 patches para el sinte propio de MIDI 1 / 2, ordenados como las 4 páginas de huecos de un pack, una categoría por fila de 8 (bajos, solos, pads, teclas y órganos, plucks y secuencias, metales / cuerdas / campanas, percusión VA-drum, efectos y texturas). Cada uno lleva sus knobs de la página 4 y de Shift + pad 4, su modo de voz y su **matriz de modulación** (velocity, deriva por nota, LFO 2, envolvente 2, golpe de drum, posición del patrón o azar por pasos). Para la Beta 5.27 / Alpha 7 y posteriores. Están en la app maestra y en [docs/bank](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/tree/main/docs/bank), y el instalador los enlaza. → [Guía: App de la tarjeta y del aparato](https://ghillermo.github.io/CIRCUIT-HACKS-RC/guia.html#app-sd)
+- **Banco y sonidos de partida…** (antes «Sonidos de partida…») y **A varios packs…**: casilla **Todos los packs** y tres modos para los huecos ocupados: **sustituir**, **no sobrescribir: saltarlos** y **no sobrescribir: solo en los huecos libres, seguidos**. → [Guía: App de la tarjeta y del aparato](https://ghillermo.github.io/CIRCUIT-HACKS-RC/guia.html#app-sd)
+
 ### Alpha 7.52 — 2026-11-25
 
 **Alpha 7.52** (marca `A7.52`) = la Alpha 7.51 + esto. Instalada en el aparato; sin probar. Sustituye a la 7.51 en el instalador.
@@ -802,6 +820,12 @@ Primera versión candidata (= SC36.2; RC0S = SC362S, sin escrituras propias en l
 <a id="arreglos"></a>
 ## Arreglos
 
+### RC6 / RC6S — 2026-11-30
+
+- **Una nota fijada (Shift + tecla) con la misma nota en la secuencia, en poly:** el note-off de la secuencia soltaba la voz de la nota fijada en lugar de la suya; el gate se quedaba abierto y cada pad siguiente sonaba en esa misma voz (mono, con la última altura colgada). Ahora un note-off suelta la voz más reciente de esa nota. → [Guía: Vista de pista de Synth 1 / 2 (Note, Velocity, Gate)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#synth-nota)
+- **Una nota fijada (latch) sigue sonando** tras escuchar un patch en la vista Preset de Synth 1 / 2 (issue #26). → [Guía: Vista Preset de Synth 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guia.html#synth-preset)
+- **App:** abierta como fichero en Chrome, las vistas Hacks, Remix y el editor ya pueden usar MIDI («Midi has been disabled in this document by permissions policy»).
+
 ### RC4.23 / RC4.23S y Alpha 7.48 — 2026-11-24
 
 **RC4.23 / RC4.23S** (marcas `R423` / `R423S`) = RC4.22 / RC4.22S + este arreglo. **Alpha 7.48** lleva este arreglo y los de abajo.
@@ -1264,6 +1288,24 @@ Two chapters: **[New features](#new-features)**, each one linked to its page of 
 
 <a id="new-features"></a>
 ## New features
+
+### RC6 / RC6S — 2026-11-30
+
+**RC6 / RC6S** (markers `RC6` / `RC6S`) = Alpha 7.59: **everything of the Beta 5.x and Alpha 7.x builds goes into the release candidate** (marked «from RC6» in the guide). The next beta, 7.60, will raise the number of samples per pack. RC6S writes nothing of its own to the card (nor MIDI 1 / 2's extra lanes, the Macros 2 lanes or the scenes' pattern-group chains). New since Alpha 7.52 (not tested on the device unless said):
+
+- **Undo:** Clear + Duplicate in a track view undoes at once the last destructive change to that track's pattern (Clear + step, pad or knob, Duplicate, recording over it, Shift + Play, Clear + Note); again, the card's pattern. → [Guide: Buttons of every view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#botones)
+- **Reload from the card:** **Clear + Patterns / Mixer / FX / Projects**, twice (the first time it asks: the button blinks white): the 64 patterns, the levels / pans / mutes, the effects (sends, reverb / delay, sidechain, Master FX) or the whole project, as saved. **Clear + Note** twice empties the pattern you edit (Clear + Duplicate brings it back). → [Guide: Buttons of every view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#botones)
+- **Quantize to the 32nd:** Shift + Play = to the 32nd; with Shift still held, Play again = to the 16th from the pattern before. → [Guide: Buttons of every view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#botones)
+- **A more percussive VA-drum:** a pitch envelope of up to about 4 octaves, a click on every hit by velocity and, with WAVE towards its square end, a metallic source; the Hacks bank and the VA-drum examples retuned. → [Guide: MIDI 1 / 2 Preset view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#midi-preset)
+- **USB → MIDI Out / Thru** (Advanced Setup, pad 24; issue #23): what comes in over USB also goes out of the MIDI Out / Thru jack. → [Guide: Advanced Setup view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#advanced-setup)
+- **Drum sample colours:** a tag in a sample's name (`03_Deep Kick~K.wav`: K kick, S snare, C clap, H closed hat, O open hat, T tom, P perc, Y cymbal, X FX, M bass / melodic, V vocal) colours it in the drums' Preset view and on the sample-flip steps; no card reads. → [Guide: Drum Preset view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#drum-preset)
+- **High-pitch capture:** Save held for 2 s stores MIDI 1 / 2's own-synth voices in the black box; if a high pitch gets stuck on every voice, hold Save, connect the device and send the **Black box…** file (the app and `tools/bbread.py` show it). → [Guide: The card and device app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#app-sd)
+- **App:** **Colours…** (Drums / Samples): the chosen samples' colour, or by words that repeat in the names of one or several packs; **Device…** in «Between the two»: a Circuit Tracks and a Circuit Rhythm over USB, one per column; a **progress bar** on every long task, from the Hacks and Remix views too. → [Guide: The card and device app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#app-sd)
+
+### Card app: the Hacks patch bank — 2026-11-25
+
+- **Hacks patch bank:** 64 patches for the own synth of MIDI 1 / 2, laid out as a pack's 4 pages of slots, a category per row of 8 (basses, leads, pads, keys and organs, plucks and sequences, brass / strings / bells, VA-drum drums, effects and textures). Each one carries its page-4 and Shift + pad 4 knobs, its voice mode and its **mod matrix** (velocity, per-note drift, LFO 2, envelope 2, drum hit, pattern position or step random). For Beta 5.27 / Alpha 7 and later. They are in the master app and in [docs/bank](https://github.com/Ghillermo/CIRCUIT-HACKS-RC/tree/main/docs/bank), and the installer links them. → [Guide: Card and device app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/guide.html#app-sd)
+- **Bank and starter sounds…** (formerly «Starter sounds…») and **To several packs…**: an **All the packs** box and three modes for the slots in use: **replace**, **do not overwrite: skip them** and **do not overwrite: only into free slots, in order**. → [Guide: Card and device app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/guide.html#app-sd)
 
 ### Alpha 7.52 — 2026-11-25
 
@@ -2059,6 +2101,12 @@ First release candidate (= SC36.2; RC0S = SC362S, no writes of its own to the SD
 
 <a id="fixes"></a>
 ## Fixes
+
+### RC6 / RC6S — 2026-11-30
+
+- **A note latched with Shift + key and the same note in the sequence, in poly:** the sequence's note-off let go of the latched note's voice instead of its own; the gate stayed open and every next pad played in that one voice (mono, the last pitch hanging). Now a note-off lets go of the newest voice of its note. → [Guide: Synth 1 / 2 track view (Note, Velocity, Gate)](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#synth-nota)
+- **A latched note keeps sounding** after auditioning a patch in Synth 1 / 2's Preset view (issue #26). → [Guide: Synth 1 / 2 Preset view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc/guide.html#synth-preset)
+- **App:** opened as a file in Chrome, the Hacks, Remix and editor views can use MIDI again («Midi has been disabled in this document by permissions policy»).
 
 ### RC4.23 / RC4.23S and Alpha 7.48 — 2026-11-24
 

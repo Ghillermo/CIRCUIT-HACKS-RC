@@ -91,7 +91,7 @@ def main(img, man):
     for port in (0, 1):
         r = e.req(1, port=port)
         p = r and payload(r[2], 1)
-        ver = RD.VERSION + (1 if RD.DELETE else 0) + (0x10 if RD.DSPX else 0) + (0x20 if RD.DEL_PACK else 0) + (0x40 if getattr(RD, 'DSPW', False) else 0) + (0x80 if 'c_dmon' in L else 0)
+        ver = RD.VERSION + (1 if RD.DELETE else 0) + (0x10 if RD.DSPX else 0) + (0x20 if RD.DEL_PACK else 0) + (0x40 if getattr(RD, 'DSPW', False) else 0) + (0x80 if 'c_dmon' in L else 0) + (0x2000 if getattr(RD, 'DSPX24', False) else 0) + (0x800 if getattr(RD, 'RAMCK', False) else 0) + (0x4000 if getattr(RD, 'DSPCOPY', False) else 0)
         check(r is not None and r[0] == router_obj and r[1] == 1 << port and p is not None and un32(p[:8]) == ver and un32(p[8:16]) == port,
               f"ping on port {port}: version {ver:#x}, port, router {router_obj:#x}, mask {1 << port}")
     r = e.req(2, nib32(0x08010000) + [16]); p = payload(r[2], 2)
@@ -128,7 +128,7 @@ def main(img, man):
     def ask(make, cmd, seq=9):
         e.sysex(list(make(seq))); return CR.parse(e.out[0][2], cmd, seq) if len(e.out) == 1 else None
     p = ask(CR.req_ping, 1)
-    check(p is not None and CR.dec_ping(p) == dict(version=RD.VERSION + (1 if RD.DELETE else 0) + (0x10 if RD.DSPX else 0) + (0x20 if RD.DEL_PACK else 0) + (0x40 if getattr(RD, 'DSPW', False) else 0) + (0x80 if 'c_dmon' in L else 0), port=0), f"ctremote ping: {p and CR.dec_ping(p)}")
+    check(p is not None and CR.dec_ping(p) == dict(version=RD.VERSION + (1 if RD.DELETE else 0) + (0x10 if RD.DSPX else 0) + (0x20 if RD.DEL_PACK else 0) + (0x40 if getattr(RD, 'DSPW', False) else 0) + (0x80 if 'c_dmon' in L else 0) + (0x2000 if getattr(RD, 'DSPX24', False) else 0) + (0x800 if getattr(RD, 'RAMCK', False) else 0) + (0x4000 if getattr(RD, 'DSPCOPY', False) else 0), port=0), f"ctremote ping: {p and CR.dec_ping(p)}")
     if RD.DELETE:
         p = ask(lambda s: CR.req_del(s, 4, 9), 7)
         check(CR.dec_del(p) == dict(status=0) and e.api == [("del", (4, 9, 0xFF), 0, 0)], "ctremote del")

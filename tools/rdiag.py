@@ -56,6 +56,10 @@ SEM_TAKE, SEM_GIVE = 0x08021064, 0x08029028      #   (0x08021064(sem) / 0x080290
 SLEEP = 0x0801BE78
 WIN = 0x3B40                                     # Y window (SC34.2: no reference to Y:$3B40-$3B7F)
 NX = 48                                          # samples per chunk (4 nibbles each: bits 23..8 of the word)
+DSPCOPY = False                                  # (S752D2) command 21 = the sampler's block copy Y:src -> Y:dst, n words (<= NCOPY): sentinels
+NCOPY = 255                                      #   in the DSP's shared memory (pack samples copied over it; the PC reads them back later)
+DSPX24 = False                                   # (S752D) command 8 answers whole 24-bit words (6 nibbles, n <= NX24): the DSP's shared memory
+NX24 = 32                                        #   ($030000-$037FFF, read as Y by the block copy) is 24 bits wide, unlike the external SDRAM
 NR = 24                                          # internal words per command 3 (6 nibbles each)
 SIG = (0xF0, 0x7D, 0x43, 0x54)
 VERSION = 0x35D8
@@ -160,12 +164,12 @@ def arm_code(base, router_ptr):
     for o in range(0, 40, 4): a.emit(str_imm, 0, 7, o)
     a.emit(ldrb_imm, 0, 4, 4); a.emit(movs_imm, 1, 0x40); a.emit(orrs_reg, 1, 0); a.emit(strb_imm, 1, 4, 4)   # cmd | 0x40 (r0 = cmd)
     a.emit(push_list, [0]); a.emit(mov_reg, 0, 4); a.emit(adds_imm8, 0, 6); a.emit(mov_reg, 1, 0); a.emit(pop_list, [0])  # r1 = payload pointer
-    for cmd, lab in ((1, "rc_ping"), (2, "rc_mem"), (4, "rc_info"), (5, "rc_read"), (6, "rc_write")) + (((7, "rc_del"),) if DELETE else ()) + (((3, "rc_dspr"), (8, "rc_dspx")) if DSPX else ()) + (((10, "rc_watch"), (11, "rc_poke"), (12, "rc_wlog")) if WATCH else ()) + (((9, "rc_dspw"),) if DSPW else ()) + (((13, "rc_itfill"), (14, "rc_itchk")) if ITCM else ()) + (((15, "rc_itexec"),) if ITEXEC else ()) + (((16, "rc_rfill"), (17, "rc_rchk")) if RAMCK else ()) + (((18, "rc_nore"), (19, "rc_norw"), (20, "rc_norr")) if NOR else ()):
+    for cmd, lab in ((1, "rc_ping"), (2, "rc_mem"), (4, "rc_info"), (5, "rc_read"), (6, "rc_write")) + (((7, "rc_del"),) if DELETE else ()) + (((3, "rc_dspr"), (8, "rc_dspx")) if DSPX else ()) + (((10, "rc_watch"), (11, "rc_poke"), (12, "rc_wlog")) if WATCH else ()) + (((9, "rc_dspw"),) if DSPW else ()) + (((21, "rc_dcopy"),) if DSPCOPY else ()) + (((13, "rc_itfill"), (14, "rc_itchk")) if ITCM else ()) + (((15, "rc_itexec"),) if ITEXEC else ()) + (((16, "rc_rfill"), (17, "rc_rchk")) if RAMCK else ()) + (((18, "rc_nore"), (19, "rc_norw"), (20, "rc_norr")) if NOR else ()):
         a.emit(cmp_imm, 0, cmd); bc(lab, "eq")
     a.emit(mov_reg, 0, 1); imm32(1, 0xFFFFFFFF); a.emit(bl, "c_p32"); a.emit(b, "rc_send")   # unknown command: status -1
 
     a.label("rc_ping")
-    a.emit(mov_reg, 0, 1); imm32(1, VERSION + (1 if DELETE else 0) + (0x10 if DSPX else 0) + (0x20 if DEL_PACK else 0) + (0x40 if DSPW else 0) + (0x80 if WATCH else 0) + (0x100 if ITCM else 0) + (0x200 if CORE1 else 0) + (0x400 if ITEXEC else 0) + (0x800 if RAMCK else 0) + (0x1000 if NOR else 0)); a.emit(bl, "c_p32")
+    a.emit(mov_reg, 0, 1); imm32(1, VERSION + (1 if DELETE else 0) + (0x10 if DSPX else 0) + (0x20 if DEL_PACK else 0) + (0x40 if DSPW else 0) + (0x80 if WATCH else 0) + (0x100 if ITCM else 0) + (0x200 if CORE1 else 0) + (0x400 if ITEXEC else 0) + (0x800 if RAMCK else 0) + (0x1000 if NOR else 0) + (0x2000 if DSPX24 else 0) + (0x4000 if DSPCOPY else 0)); a.emit(bl, "c_p32")
     a.emit(mov_reg, 1, 6); a.emit(bl, "c_p32"); a.emit(b, "rc_send")
 
     def item_from(off):                          # the item {kind, idx, pack} from buf[off..off+2] into the frame; pack 0x7F -> 0xFF
@@ -295,7 +299,8 @@ def arm_code(base, router_ptr):
         # command 8: src = g32(buf + 6), n = buf[14] (<= NX) -> status, n samples (4 nibbles)
         a.label("rc_dspx")
         a.emit(mov_reg, 0, 4); a.emit(adds_imm8, 0, 6); a.emit(bl, "c_g32"); a.emit(str_imm, 0, 7, 16)
-        a.emit(ldrb_imm, 0, 4, 14); a.emit(cmp_imm, 0, NX); a.emit(b_cond, "dx_nx", "ls"); a.emit(movs_imm, 0, NX)
+        nx = NX24 if DSPX24 else NX
+        a.emit(ldrb_imm, 0, 4, 14); a.emit(cmp_imm, 0, nx); a.emit(b_cond, "dx_nx", "ls"); a.emit(movs_imm, 0, nx)
         a.label("dx_nx"); a.emit(str_imm, 0, 7, 20)
         take()
         xread(SD.CPLEN); a.emit(cmp_imm, 0, 0); bc("dx_free", "eq")
@@ -319,9 +324,14 @@ def arm_code(base, router_ptr):
         a.label("dx_l")
         a.emit(ldr_imm, 0, 7, 20); a.emit(cmp_imm, 0, 0); bc("dx_x", "eq"); a.emit(subs_imm8, 0, 1); a.emit(str_imm, 0, 7, 20)
         a.emit(ldr_imm, 1, 7, 16); a.emit(movs_imm, 0, 0); a.emit(bl, DSP_READ)
-        a.emit(lsrs_imm, 1, 0, 16)                                             # the sample = bits 23..8 of the word
-        a.emit(ldr_imm, 0, 7, 16); a.emit(adds_imm8, 0, 1); a.emit(str_imm, 0, 7, 16)
-        a.emit(ldr_imm, 0, 7, 24); a.emit(lsls_imm, 1, 1, 16); a.emit(bl, "c_p32"); a.emit(subs_imm8, 0, 4); a.emit(str_imm, 0, 7, 24)   # 4 nibbles
+        if DSPX24:                                                             # (DSPX24) the whole word, 6 nibbles
+            a.emit(lsrs_imm, 1, 0, 8)
+            a.emit(ldr_imm, 0, 7, 16); a.emit(adds_imm8, 0, 1); a.emit(str_imm, 0, 7, 16)
+            a.emit(ldr_imm, 0, 7, 24); a.emit(lsls_imm, 1, 1, 8); a.emit(bl, "c_p32"); a.emit(subs_imm8, 0, 2); a.emit(str_imm, 0, 7, 24)
+        else:
+            a.emit(lsrs_imm, 1, 0, 16)                                         # the sample = bits 23..8 of the word
+            a.emit(ldr_imm, 0, 7, 16); a.emit(adds_imm8, 0, 1); a.emit(str_imm, 0, 7, 16)
+            a.emit(ldr_imm, 0, 7, 24); a.emit(lsls_imm, 1, 1, 16); a.emit(bl, "c_p32"); a.emit(subs_imm8, 0, 4); a.emit(str_imm, 0, 7, 24)   # 4 nibbles
         a.emit(b, "dx_l")
         a.label("dx_x")
         give()
@@ -339,6 +349,30 @@ def arm_code(base, router_ptr):
             a.emit(bl, DSP_WRITE)
             give()
             a.emit(movs_imm, 1, 0); a.emit(b, "dx_status")
+        if DSPCOPY:
+            # command 21: src = g32(buf + 6), dst = g32(buf + 14), n = buf[22] (<= NCOPY) -> status (3 = a copy busy, 4 = timeout)
+            a.label("rc_dcopy")
+            a.emit(mov_reg, 0, 4); a.emit(adds_imm8, 0, 6); a.emit(bl, "c_g32"); a.emit(str_imm, 0, 7, 16)
+            a.emit(mov_reg, 0, 4); a.emit(adds_imm8, 0, 14); a.emit(bl, "c_g32"); a.emit(str_imm, 0, 7, 20)
+            a.emit(ldrb_imm, 0, 4, 22); a.emit(cmp_imm, 0, NCOPY); a.emit(b_cond, "dc_nx", "ls"); a.emit(movs_imm, 0, NCOPY)
+            a.label("dc_nx"); a.emit(str_imm, 0, 7, 12)
+            take()
+            xread(SD.CPLEN); a.emit(cmp_imm, 0, 0); bc("dc_free", "eq")
+            give(); a.emit(movs_imm, 1, 3); a.emit(b, "dx_status")
+            a.label("dc_free")
+            a.emit(ldr_imm, 3, 7, 16); xwrite(SD.CPSRC, 3)
+            a.emit(ldr_imm, 3, 7, 20); xwrite(SD.CPDST, 3)
+            a.emit(ldr_imm, 3, 7, 12); xwrite(SD.CPLEN, 3)
+            give()
+            a.emit(movs_imm, 0, 100); a.emit(str_imm, 0, 7, 24)
+            a.label("dc_w")
+            a.emit(movs_imm, 0, 1); a.emit(bl, SLEEP)
+            take(); xread(SD.CPLEN); a.emit(str_imm, 0, 7, 12); give()
+            a.emit(ldr_imm, 0, 7, 12); a.emit(cmp_imm, 0, 0); bc("dc_done", "eq")
+            a.emit(ldr_imm, 0, 7, 24); a.emit(subs_imm8, 0, 1); a.emit(str_imm, 0, 7, 24); bc("dc_w", "ne")
+            a.emit(movs_imm, 1, 4); a.emit(b, "dx_status")
+            a.label("dc_done")
+            a.emit(movs_imm, 1, 0)
         a.label("dx_status")
         a.emit(mov_reg, 0, 4); a.emit(adds_imm8, 0, 6); a.emit(bl, "c_p32"); a.emit(b, "rc_send")
 

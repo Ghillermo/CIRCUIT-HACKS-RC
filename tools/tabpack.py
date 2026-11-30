@@ -19,7 +19,7 @@ import struct
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from thumb import (Asm, adds_imm8, adds_reg, b, b_cond, bics_reg, bl, cmp_imm, h, ldr_imm, ldr_sp, ldrb_imm, ldrh_imm, mov_reg, movs_imm,  # noqa: E402
+from thumb import (Asm, adds_imm8, adds_reg, b, b_cond, bics_reg, bl, cmp_imm, h, ldr_imm, ldr_sp, ldrb_imm, ldrh_imm, lsls_imm, mov_reg, movs_imm,  # noqa: E402
                    movt, movw, pop_list, push_list, raw, str_imm, strh_imm, subs_imm8, subs_reg)
 
 ON = False
@@ -30,6 +30,10 @@ ITCM2 = (0x1048, 0x18A4)                       # (use_fm2) more FM curves: the I
 CURVES_FM2 = ("exp", "inc", "bexp")            # (use_fm2) SC57.8 / Beta 5.63
 EW_FM2 = {"exp": 2, "inc": 4, "bexp": 2}
 FM2 = False
+MORE = False                                   # (use_more) Alpha 7.53
+BKP = (0x40024DE0, 0x40025000)                 # (use_more) the backup SRAM after undo's buffer (undo.BUF .. undo.END)
+CURVES_MORE = {"slope": 4, "AFTAB": 4}         # (use_more) 3-byte second differences: slope to the ITCM2 area, AFTAB to BKP
+LZ_MORE = ("voic", "rat", "rel2r", "atk2r")    # (use_more) a second LZ group, in the ITCM2 area after slope: 400 -> 398 B, but it moves 400 B out of gap 0
 CURVES_MFX = ("PHPER", "SMPI", "GK", "PHTAB")
 CURVES_FM = ("fix",)
 LZ_FM = ("algs", "def8", "dxdef", "det", "rof", "kvsa", "ksa", "susm", "algf", "opdef", "fam", "kd", "icol")
@@ -55,12 +59,24 @@ def use_fm2():
     FM2 = True
 
 
+def use_more():
+    """Alpha 7.53 (room for undo; the user, 2026-11-27: «1 and 2»): the FM's slope (to the ITCM after use_fm2's curves) and Master FX's AFTAB (to
+    the backup SRAM after undo's buffer: icache.use_bkpon enables it at reset, the drive class is never registered) as 3-byte second differences,
+    and fm8ui's voic / olt / rat / rel2r / atk2r in the LZ group."""
+    global MORE
+    import undo
+    assert undo.END <= BKP[0], hex(undo.END)
+    MORE = True
+
+
 def wants(name):
-    return ON and (name in CURVES_MFX + CURVES_FM + LZ_FM or FM2 and name in CURVES_FM2)
+    return ON and (name in CURVES_MFX + CURVES_FM + LZ_FM or FM2 and name in CURVES_FM2
+                   or MORE and (name in CURVES_MORE or name in LZ_MORE))
 
 
 def ew_of(name):
     """(fm8arm.data) the element width of a curve, None = a member of the LZ group"""
+    if MORE and name in CURVES_MORE: return CURVES_MORE[name]
     return 4 if name in CURVES_FM else EW_FM2.get(name) if FM2 else None
 
 
@@ -71,12 +87,19 @@ def want(name, data, ew=None):
         assert it["data"] == bytes(data), name
         return it["at"]
     data = bytes(data)
-    if ew and FM2 and name in CURVES_FM2:                                   # (use_fm2) the second curve area, in the ITCM
+    if ew and MORE and name == "AFTAB":                                     # (use_more) the backup SRAM
+        at = ST.setdefault("bkp", BKP[0]); ST["bkp"] += (len(data) + 3) & ~3; assert ST["bkp"] <= BKP[1], name
+    elif ew and (FM2 and name in CURVES_FM2 or MORE and name == "slope"):
+        assert FM2, "use_more needs use_fm2 (the ITCM2 area)"                                   # (use_fm2) the second curve area, in the ITCM
         assert len(data) % ew == 0
         at = ST.setdefault("itcm2", ITCM2[0]); ST["itcm2"] += (len(data) + 3) & ~3; assert ST["itcm2"] <= ITCM2[1], name
     elif ew:
         assert len(data) % ew == 0
         at = ST["ram"]; ST["ram"] += (len(data) + 3) & ~3; assert ST["ram"] <= RAM[1], name
+    elif MORE and name in LZ_MORE:                                          # (use_more) the second LZ group
+        assert FM2
+        at = ST.setdefault("itcm2", ITCM2[0]); ST["itcm2"] += (len(data) + 3) & ~3; assert ST["itcm2"] <= ITCM2[1], name
+        ST.setdefault("lz2", []).append(name)
     else:
         at = ST["lz"]; ST["lz"] += (len(data) + 3) & ~3; assert ST["lz"] <= ITCM[1], name
     ST["items"][name] = dict(at=at, data=data, ew=ew); ST["order"].append(name)
@@ -88,9 +111,10 @@ def _d2(data, ew):
     v = list(struct.unpack(fmt, data))
     d1 = [(v[i] - v[i - 1]) for i in range(1, len(v))]
     d2 = [d1[i] - d1[i - 1] for i in range(1, len(d1))]
-    w = 1 if all(-128 <= x < 128 for x in d2) else 2
-    assert all(-32768 <= x < 32768 for x in d2)
-    body = struct.pack("<ii", v[0], v[1]) + b"".join(struct.pack("<b" if w == 1 else "<h", x) for x in d2)
+    w = 1 if all(-128 <= x < 128 for x in d2) else 2 if all(-32768 <= x < 32768 for x in d2) else 3
+    assert w < 3 or MORE and all(-(1 << 23) <= x < 1 << 23 for x in d2)
+    body = struct.pack("<ii", v[0], v[1]) + b"".join(struct.pack("<b" if w == 1 else "<h", x) if w < 3 else (x & 0xFFFFFF).to_bytes(3, "little")
+                                                     for x in d2)
     return w, body
 
 
@@ -105,13 +129,20 @@ def stream():
         if it["ew"]:
             w, body = _d2(it["data"], it["ew"])
             rec(it["at"], len(it["data"]) // it["ew"], it["ew"], w, body)
-    lz = [ST["items"][n] for n in ST["order"] if not ST["items"][n]["ew"]]
-    if lz:
-        lo = lz[0]["at"]; img = bytearray(ST["lz"] - lo)
-        for it in lz: img[it["at"] - lo:it["at"] - lo + len(it["data"])] = it["data"]
+    for grp in _lz_groups():
+        lo = grp[0]["at"]; hi = max(it["at"] + len(it["data"]) for it in grp); img = bytearray(hi - lo)
+        for it in grp: img[it["at"] - lo:it["at"] - lo + len(it["data"])] = it["data"]
         rec(lo, len(img), 0, 0, FI.lz(bytes(img)))
     out.extend(struct.pack("<I", 0))
     return bytes(out)
+
+
+def _lz_groups():
+    """the LZ members: the FM group, then (use_more) the second one, each contiguous"""
+    lz2 = ST.get("lz2", [])
+    g1 = [ST["items"][n] for n in ST["order"] if not ST["items"][n]["ew"] and n not in lz2]
+    g2 = [ST["items"][n] for n in ST["order"] if n in lz2]
+    return [g for g in (g1, g2) if g]
 
 
 def decode(s, write):
@@ -131,7 +162,9 @@ def decode(s, write):
             v0, v1 = struct.unpack_from("<ii", s, i); i += 8
             vals = [v0, v1]; d1 = v1 - v0
             for _ in range(n - 2):
-                d, = struct.unpack_from("<b" if w == 1 else "<h", s, i); i += w
+                if w < 3: d, = struct.unpack_from("<b" if w == 1 else "<h", s, i)
+                else: d = int.from_bytes(s[i:i + 3], "little", signed=True)
+                i += w
                 d1 += d; vals.append((vals[-1] + d1))
             mask = (1 << (8 * kind)) - 1
             write(dest, b"".join((x & mask).to_bytes(kind, "little") for x in vals))
@@ -180,7 +213,14 @@ def arm_code(base, s, prev):
     E(cmp_imm, 7, 1); E(b_cond, "tu_2", "ne")
     E(ldrb_imm, 3, 0, 0); E(raw, SXTB(3, 3)); E(adds_imm8, 0, 1); E(b, "tu_3")
     a.label("tu_2")
+    if MORE:                                            # (use_more) w = 3: the low bytes unsigned into d1, the top byte signed in r3
+        E(cmp_imm, 7, 2); E(b_cond, "tu_w3", "ne")
     E(ldrh_imm, 3, 0, 0); E(raw, SXTH(3, 3)); E(adds_imm8, 0, 2)
+    if MORE:
+        E(b, "tu_3")
+        a.label("tu_w3")
+        E(ldrb_imm, 3, 0, 0); E(adds_reg, 2, 2, 3); E(ldrb_imm, 3, 0, 1); E(lsls_imm, 3, 3, 8); E(adds_reg, 2, 2, 3)
+        E(ldrb_imm, 3, 0, 2); E(raw, SXTB(3, 3)); E(lsls_imm, 3, 3, 16); E(adds_imm8, 0, 3)
     a.label("tu_3")
     E(adds_reg, 2, 2, 3); E(adds_reg, 1, 1, 2); E(bl, "tu_st"); E(subs_imm8, 5, 1); E(b, "tu_l")
     a.label("tu_a")                                     # the next record on a word
@@ -210,8 +250,7 @@ def install(img, report, base_addr):
     for name in ST["order"]:                            # the decoder gives back every table
         it = ST["items"][name]
         if it["ew"]: assert got[it["at"]] == it["data"], name
-    lz = [ST["items"][n] for n in ST["order"] if not ST["items"][n]["ew"]]
-    if lz:
+    for lz in _lz_groups():
         blob = got[lz[0]["at"]]
         for it in lz: assert blob[it["at"] - lz[0]["at"]:it["at"] - lz[0]["at"] + len(it["data"])] == it["data"]
     site = dspz.SITES[0]

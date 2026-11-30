@@ -37,7 +37,7 @@ DJ / LP / HP 12 and 24 dB / band pass / notch filters, effects (saturation, fold
 
 **How:**
 
-1. Turn the engine on (MIDI 1 / 2 Preset view, **pad 27**) and open page 1, **VCA-VCF** (**pad 1**; *(Beta 5.56 only)* **pad 4**, Filter / VCA).
+1. Turn the engine on (MIDI 1 / 2 Preset view, **pad 27**) and open page 1, **VCA-VCF** (**pad 1**; *(From RC6)* **pad 4**, Filter / VCA).
 2. **K1** attack · **K2** release · **Shift + K1** sustain · **Shift + K2** decay.
 3. **K3 / K4** envelope → level / → filter · **Shift + K3 / K4** LFO → level / → filter.
 4. **K5** filter · **Shift + K5** filter type: DJ, LP 12, HP 12, band pass, notch, LP 24, HP 24.
@@ -50,7 +50,7 @@ DJ / LP / HP 12 and 24 dB / band pass / notch filters, effects (saturation, fold
 
 - The defaults let the input through clean; the filter follows the note (key tracking) and the 24 dB types are two stages in a row.
 - Type knobs: colour = the type, brightness = the position inside it. **Clear + the page's pad** *(since RC2)* = the page back to its initial values.
-- *(Beta 5.56 only)* The factory order is filter → VCA → effect (pad 29 on = VCA → effect → filter); a project or patch saved before keeps its pad, so its order swaps.
+- *(From RC6)* The factory order is filter → VCA → effect (pad 29 on = VCA → effect → filter); a project or patch saved before keeps its pad, so its order swaps.
 - *(since RC2.02)* With no shape saved, the LFO is a triangle; the LFO also moves pitch, shape and morph from page 2. [Knob pages of the MIDI 1 / 2 engine](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#midi-knobs)
 
 ## [Oscillators and paraphony](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-osciladores)
@@ -62,8 +62,8 @@ Continuous morph sine → triangle → saw → square, wavefold / slope / width,
 **How:**
 
 1. MIDI 1 / 2 Preset view: tap **pad 27** and pick the **oscillator** (green) on the engine row; page 2 (**pad 2**) = OSC 1.
-2. **K7 WAVE** = the morph: 0 sine, 42 triangle, 84 saw, 126 square (*(Beta 5.56 only)* K3). **K1 TUNE**, **Shift + K1** FINE.
-3. **K2 SHAPE** (*(Beta 5.56 only)* K4): on the sine and the triangle, right of the centre = **wavefold** (more harmonics); on the triangle, left = exponential ramps *(since RC4)*; on the saw, from a plain saw fully left to a 7-saw **supersaw** fully right *(since RC4)*; on the square, the pulse width, 3 % to 97 %.
+2. **K7 WAVE** = the morph: 0 sine, 42 triangle, 84 saw, 126 square (*(From RC6)* K3). **K1 TUNE**, **Shift + K1** FINE.
+3. **K2 SHAPE** (*(From RC6)* K4): on the sine and the triangle, right of the centre = **wavefold** (more harmonics); on the triangle, left = exponential ramps *(since RC4)*; on the saw, from a plain saw fully left to a 7-saw **supersaw** fully right *(since RC4)*; on the square, the pulse width, 3 % to 97 %.
 4. Envelope and LFO move pitch, shape and morph: **K3** env → pitch, **K4** env → shape, **K5** LFO → pitch, **K6** LFO → shape, **K8** LFO → morph, **Shift + K8** env → morph.
 5. **Pad 28** = two oscillators; page 3 (**pad 3**) = OSC 2: K1 TUNE 2, K2 SHAPE 2, K3 MIX, K4 FM, K5 FINE 2, K6 BITSYNC, K7 WAVE 2, K8 RING.
 6. **FM** = OSC 2 modulates OSC 1's phase; **BITSYNC** walks a soft sync (every N cycles) and the bitwise modes xor, or, nor, and, nand.
@@ -73,7 +73,7 @@ Continuous morph sine → triangle → saw → square, wavefold / slope / width,
 
 - *(since RC4)* Less aliasing: the saw, the supersaw and the pulse are made with PolyBLEP (about 40 dB fewer tones foreign to the note on high notes), and the wavefold limits its gain on high notes.
 - *(since RC2)* With one oscillator the last note has priority; releasing it brings the previous one back. *(since RC4)* The oscillator also plays in poly (up to 4 voices; the mode of a project that never chose another) and in the unison modes: voice mode, pad 32.
-- *(Beta 5.56 only)* Page 2 is rearranged (K1 TUNE, K2 FINE, K3 WAVE, K4 SHAPE; K5 / K6 / K8 = LFO / envelope → FM, ring, mix); page 3 gives K1 = OSC 2's ratio (¼ … 31), K2 detune, K5 FM with a centre (right OSC 2 → OSC 1, left the other way), K7 classic sync + bitwise; with one oscillator, a sub-oscillator and noise; a 4-sample BLEP.
+- *(From RC6)* Page 2 is rearranged (K1 TUNE, K2 FINE, K3 WAVE, K4 SHAPE; K5 / K6 / K8 = LFO / envelope → FM, ring, mix); page 3 gives K1 = OSC 2's ratio (¼ … 31), K2 detune, K5 FM with a centre (right OSC 2 → OSC 1, left the other way), K7 classic sync + bitwise; with one oscillator, a sub-oscillator and noise; a 4-sample BLEP.
 - [Knob pages of the MIDI 1 / 2 engine](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#midi-knobs)
 
 ## [VA-drum engine](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-va-drum)
@@ -85,7 +85,7 @@ Oscillator made for percussion: one-shot VCA, dedicated decay envelopes for pitc
 **How:**
 
 1. MIDI 1 / 2 Preset view: tap **pad 27** and pick **VA-drum** (orange) on the engine row.
-2. On the VCA-VCF page (pad 1; *(Beta 5.56 only)* pad 4): **Attack** (K1) and **Decay** (Shift + K2) = the one-shot VCA's attack and decay; **Sustain** (Shift + K1) = the decay of the **pitch** envelope; **Release** (K2) = the decay of the **filter** envelope.
+2. On the VCA-VCF page (pad 1; *(From RC6)* pad 4): **Attack** (K1) and **Decay** (Shift + K2) = the one-shot VCA's attack and decay; **Sustain** (Shift + K1) = the decay of the **pitch** envelope; **Release** (K2) = the decay of the **filter** envelope.
 3. **LFO speed** (K7) = the **white noise** level; each **LFO → …** knob sends a random value to its destination instead of the LFO.
 4. Shape the tone on page 2 as on the oscillator (WAVE, SHAPE, env → pitch for the drop) and with **pad 28** for two oscillators.
 5. **Pad 31** on = velocity also sets the level of the pitch and filter envelopes.
@@ -147,7 +147,7 @@ A tape head over a stereo circular buffer of the master (2.7 s): variable speed,
 
 ## [Drum DSP](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#f-drums-dsp)
 
-Ring mod, pitch and filter envelopes, LFO, DJ / band pass / notch / comb (not in Beta 5.64) / tilt filters, bitcrush, start point, distortions and sidechain between drums.
+Ring mod, pitch and filter envelopes, LFO, DJ / band pass / notch / comb (gone from RC6 on) / tilt filters, bitcrush, start point, distortions and sidechain between drums.
 
 **What it is for:** The sound processing behind each drum's new knobs: every drum gets its own filter with several modes, a ring modulator with its own oscillator, a tremolo / vibrato LFO, pitch and filter envelopes, sample start, cut and attack, bitcrush and distortion types. Drums can also duck each other through the side-chain, and *(since RC2)* so can a note track's pattern.
 
@@ -186,5 +186,5 @@ Line input (normal or inverted) as a synth source; reverb / delay returns throug
 
 - With the returns on strips 3 / 4, those strips' sends are capped at half; and the return is what reaches a synth whose source is that input.
 - The MIDI tracks' **line input** engine (pad 27, amber) runs the track's audio input (line 1 on MIDI 1, line 2 on MIDI 2) through the VCA-VCF, opened by the track's notes.
-- The synths' noise source is saved with the project. *(Beta 5.56 only)* Advanced Setup **K3** raises the external inputs' gain up to +24 dB (also what reaches the own synth and the granular).
+- The synths' noise source is saved with the project. *(From RC6)* Advanced Setup **K3** raises the external inputs' gain up to +24 dB (also what reaches the own synth and the granular).
 - [Synth source view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#synth-fuente) · [Setup view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#setup)

@@ -52,10 +52,22 @@ def helper(a, key):
     E(pop_list, [], pc=True)
 
 
-def install(img, report, base_addr):
+def helper_size(key):
+    T, k, ld, cz = key
+    if not ld and not cz: return 6
+    return 8 + (2 if k is not None else 0) + (2 if ld else 0) + (2 if cz else 0)
+
+
+class Part:
+    """(Alpha 7.53, split) the helpers of `keys` only: several dspz.add calls spread them over the gaps' leftovers and the image's end"""
+    def __init__(s, keys): s.keys = keys
+    def install(s, img, report, base_addr): return install(img, report, base_addr, s.keys)
+
+
+def install(img, report, base_addr, keys=None):
     import ct_fw
     BASE = ct_fw.APP_BASE
-    keys = sorted(thumb.OUT_REG, key=lambda k_: thumb.OUT_REG[k_])
+    keys = keys if keys is not None else sorted(thumb.OUT_REG, key=lambda k_: thumb.OUT_REG[k_])
     saved, thumb.OUTLINE = thumb.OUTLINE, None                 # the helpers themselves: plain
     try:
         a = Asm(base_addr)

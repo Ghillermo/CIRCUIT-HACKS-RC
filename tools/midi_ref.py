@@ -73,7 +73,7 @@ def sections(lang):
     U = UI[lang]; es = lang == "es"
     eng = ["| " + " | ".join(U["eng_cols"]) + " |", "|---|---|---|---|"]
     import re as _re
-    from make_guide import YBETA
+    YBETA = "RC6"                                                         # (2026-11-30) the Beta 5.27+ layout went out as RC6
     for code, n_es, n_en, where in ENGINE:
         t, n = vcf21.CC_TAB[code]
         n_es, n_en = n_es.replace("Beta 5.25", YBETA), n_en.replace("Beta 5.25", YBETA)

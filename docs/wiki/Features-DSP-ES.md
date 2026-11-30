@@ -37,7 +37,7 @@ Filtros DJ / LP / HP 12 y 24 dB / paso banda / notch, efectos (saturación, pleg
 
 **Cómo:**
 
-1. Enciende el motor (vista Preset de MIDI 1 / 2, **pad 27**) y abre la página 1, **VCA-VCF** (**pad 1**; *(solo Beta 5.56)* **pad 4**, Filtro / VCA).
+1. Enciende el motor (vista Preset de MIDI 1 / 2, **pad 27**) y abre la página 1, **VCA-VCF** (**pad 1**; *(desde RC6)* **pad 4**, Filtro / VCA).
 2. **K1** ataque · **K2** release · **Shift + K1** sustain · **Shift + K2** decay.
 3. **K3 / K4** envolvente → nivel / → filtro · **Shift + K3 / K4** LFO → nivel / → filtro.
 4. **K5** filtro · **Shift + K5** tipo de filtro: DJ, LP 12, HP 12, paso banda, notch, LP 24, HP 24.
@@ -50,7 +50,7 @@ Filtros DJ / LP / HP 12 y 24 dB / paso banda / notch, efectos (saturación, pleg
 
 - Los valores por defecto dejan pasar la entrada limpia; el filtro sigue la nota y los tipos de 24 dB son dos etapas seguidas.
 - Knobs de tipo: color = el tipo, brillo = la posición dentro de él. **Clear + el pad de la página** *(desde RC2)* = la página a sus valores iniciales.
-- *(solo Beta 5.56)* El orden de fábrica es filtro → VCA → efecto (pad 29 encendido = VCA → efecto → filtro); un proyecto o patch guardado antes conserva el pad, así que su orden se invierte.
+- *(desde RC6)* El orden de fábrica es filtro → VCA → efecto (pad 29 encendido = VCA → efecto → filtro); un proyecto o patch guardado antes conserva el pad, así que su orden se invierte.
 - *(desde RC2.02)* Sin forma guardada, el LFO es un triángulo; el LFO también mueve tono, forma y morph desde la página 2. [Páginas de knobs del motor de MIDI 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#midi-knobs)
 
 ## [Osciladores y parafonía](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#f-osciladores)
@@ -62,8 +62,8 @@ Morph continuo seno → triángulo → sierra → cuadrada, wavefold / pendiente
 **Cómo:**
 
 1. Vista Preset de MIDI 1 / 2: toca el **pad 27** y elige el **oscilador** (verde) en la fila de motores; la página 2 (**pad 2**) = OSC 1.
-2. **K7 WAVE** = el morph: 0 seno, 42 triángulo, 84 sierra, 126 cuadrada (*(solo Beta 5.56)* K3). **K1 TUNE**, **Shift + K1** FINE.
-3. **K2 SHAPE** (*(solo Beta 5.56)* K4): en el seno y el triángulo, a la derecha del centro = **wavefold** (más armónicos); en el triángulo, a la izquierda = rampas exponenciales *(desde RC4)*; en la sierra, de una sierra normal a la izquierda del todo a una **supersaw** de 7 sierras a la derecha del todo *(desde RC4)*; en la cuadrada, el ancho del pulso, del 3 % al 97 %.
+2. **K7 WAVE** = el morph: 0 seno, 42 triángulo, 84 sierra, 126 cuadrada (*(desde RC6)* K3). **K1 TUNE**, **Shift + K1** FINE.
+3. **K2 SHAPE** (*(desde RC6)* K4): en el seno y el triángulo, a la derecha del centro = **wavefold** (más armónicos); en el triángulo, a la izquierda = rampas exponenciales *(desde RC4)*; en la sierra, de una sierra normal a la izquierda del todo a una **supersaw** de 7 sierras a la derecha del todo *(desde RC4)*; en la cuadrada, el ancho del pulso, del 3 % al 97 %.
 4. La envolvente y el LFO mueven tono, forma y morph: **K3** env → tono, **K4** env → forma, **K5** LFO → tono, **K6** LFO → forma, **K8** LFO → morph, **Shift + K8** env → morph.
 5. **Pad 28** = dos osciladores; página 3 (**pad 3**) = OSC 2: K1 TUNE 2, K2 SHAPE 2, K3 MIX, K4 FM, K5 FINE 2, K6 BITSYNC, K7 WAVE 2, K8 RING.
 6. **FM** = OSC 2 modula la fase de OSC 1; **BITSYNC** recorre un sync suave (cada N ciclos) y los modos bit a bit xor, or, nor, and, nand.
@@ -73,7 +73,7 @@ Morph continuo seno → triángulo → sierra → cuadrada, wavefold / pendiente
 
 - *(desde RC4)* Menos aliasing: la sierra, la supersaw y el pulso se generan con PolyBLEP (unos 40 dB menos de tonos ajenos a la nota en las notas agudas), y el wavefold limita su amplificación en las notas agudas.
 - *(desde RC2)* Con un oscilador la última nota manda; al soltarla vuelve la anterior. *(desde RC4)* El oscilador también toca en poly (hasta 4 voces; el modo de un proyecto que nunca eligió otro) y en los modos unísono: modo de voz, pad 32.
-- *(solo Beta 5.56)* La página 2 cambia (K1 TUNE, K2 FINE, K3 WAVE, K4 SHAPE; K5 / K6 / K8 = LFO / envolvente → FM, ring, mix); la página 3 da K1 = ratio de OSC 2 (¼ … 31), K2 detune, K5 FM con centro (derecha OSC 2 → OSC 1, izquierda al revés), K7 sync clásico + bitwise; con un oscilador, sub-oscilador y ruido; BLEP de 4 muestras.
+- *(desde RC6)* La página 2 cambia (K1 TUNE, K2 FINE, K3 WAVE, K4 SHAPE; K5 / K6 / K8 = LFO / envolvente → FM, ring, mix); la página 3 da K1 = ratio de OSC 2 (¼ … 31), K2 detune, K5 FM con centro (derecha OSC 2 → OSC 1, izquierda al revés), K7 sync clásico + bitwise; con un oscilador, sub-oscilador y ruido; BLEP de 4 muestras.
 - [Páginas de knobs del motor de MIDI 1 / 2](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#midi-knobs)
 
 ## [Motor VA-drum](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#f-va-drum)
@@ -85,7 +85,7 @@ Oscilador pensado para percusión: VCA de un disparo, envolventes de decay propi
 **Cómo:**
 
 1. Vista Preset de MIDI 1 / 2: toca el **pad 27** y elige **VA-drum** (naranja) en la fila de motores.
-2. En la página VCA-VCF (pad 1; *(solo Beta 5.56)* pad 4): **Ataque** (K1) y **Decay** (Shift + K2) = ataque y decay del VCA de un disparo; **Sustain** (Shift + K1) = el decay de la envolvente de **tono**; **Release** (K2) = el decay de la envolvente de **filtro**.
+2. En la página VCA-VCF (pad 1; *(desde RC6)* pad 4): **Ataque** (K1) y **Decay** (Shift + K2) = ataque y decay del VCA de un disparo; **Sustain** (Shift + K1) = el decay de la envolvente de **tono**; **Release** (K2) = el decay de la envolvente de **filtro**.
 3. **Velocidad del LFO** (K7) = el nivel de **ruido blanco**; cada knob **LFO → …** manda un valor aleatorio a su destino en lugar del LFO.
 4. Da forma al timbre en la página 2 como en el oscilador (WAVE, SHAPE, env → tono para la caída) y con el **pad 28** para dos osciladores.
 5. **Pad 31** encendido = la velocity también fija el nivel de las envolventes de tono y de filtro.
@@ -147,7 +147,7 @@ Una cabeza de cinta sobre un búfer circular estéreo del master (2,7 s): veloci
 
 ## [DSP de los drums](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#f-drums-dsp)
 
-Ring mod, envolventes de tono y filtro, LFO, filtros DJ / paso banda / notch / comb (no en la Beta 5.64) / tilt, bitcrush, start point, distorsiones y sidechain entre drums.
+Ring mod, envolventes de tono y filtro, LFO, filtros DJ / paso banda / notch / comb (ya no desde RC6) / tilt, bitcrush, start point, distorsiones y sidechain entre drums.
 
 **Para qué sirve:** El proceso de sonido que hay detrás de los knobs nuevos de cada drum: cada drum tiene su propio filtro con varios modos, un ring mod con oscilador propio, un LFO de trémolo / vibrato, envolventes de tono y de filtro, inicio, corte y ataque del sample, bitcrush y tipos de distorsión. Además, un drum puede agachar a otro con el sidechain y, *(desde RC2)*, también el patrón de una pista de notas.
 
@@ -186,5 +186,5 @@ Entrada de línea (normal o invertida) como fuente de los sintes; retornos de re
 
 - Con los retornos en las tiras 3 / 4, los envíos de esas tiras tienen tope a la mitad; y el retorno es lo que llega a un sinte cuya fuente es esa entrada.
 - El motor **entrada de línea** de las pistas MIDI (pad 27, ámbar) pasa la entrada de audio de la pista (línea 1 en MIDI 1, línea 2 en MIDI 2) por el VCA-VCF, abierto por las notas de la pista.
-- La fuente del ruido de los sintes se guarda con el proyecto. *(solo Beta 5.56)* **K3** de Advanced Setup sube la ganancia de las entradas externas hasta +24 dB (también lo que llega al sinte propio y al granular).
+- La fuente del ruido de los sintes se guarda con el proyecto. *(desde RC6)* **K3** de Advanced Setup sube la ganancia de las entradas externas hasta +24 dB (también lo que llega al sinte propio y al granular).
 - [Vista de la fuente del sinte](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-fuente) · [Vista Setup](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#setup)
