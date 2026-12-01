@@ -208,6 +208,7 @@ sec("atajos", "A", "Mapa de atajos",
 | 66 | **Shift + Play**, y **Play otra vez** con Shift | A la fusa; otra vez, a la semicorchea desde el patrón de antes (**desde RC6**) |
 | 67 | Advanced Setup: **pad 24** | Lo que entra por USB sale también por MIDI Out / Thru (**desde RC6**) |
 | 68 | Vista Preset de drums | Colores de los samples desde una etiqueta en su nombre (`~K` bombo…); también en los pasos con flip (**desde RC6**) |
+| 69 | Vista Preset de drums: **Octave ▼ / ▲** | 4 páginas de 32: hasta 128 samples por pack (**solo Beta 7.60**) |
 """, [fig("Mapa de atajos: los números remiten a la tabla.", pads={7: ("yellow", "Sample"), 8: ("white", "Apagar"), 27: ("magenta", "Motor"), 31: ("teal", "Gesto"), 32: ("red", "Grabar")},
           knobs={k_: "Clear+" for k_ in range(1, 9)},
           buttons={"Mixer": "white", "Synth 1": "white", "Preset": "white", "Clear": "red", "Oct ▲": "peach", "Oct ▼": "cream", "Duplicate": "white", "1-16 / 17-32": "green",
@@ -1397,7 +1398,7 @@ def set_version():
     (make_guide.YBETA); outside the sets (the markdown) VERSION"""
     if SET in ("rc", "beta"):
         import docset
-        return docset.rc_name() if SET == "rc" else docset.beta_display()
+        return docset.rc_name() if SET == "rc" else docset.beta_title()
     return VERSION
 
 

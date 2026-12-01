@@ -16,6 +16,7 @@ Cada capítulo es una vista del aparato: cómo se llega, qué hace cada pad, kno
 - *(desde RC4)* = nuevo en **RC4** (no está en RC2.11 ni en las anteriores).
 - *(desde RC4.05)* = arreglo de **RC4.05** (también en RC6.01; en RC4.02 y antes no).
 - *(desde RC6)* = nuevo en **RC6** (no está en RC4.24 ni en las anteriores; venía de las Beta 5.x y las Alpha 7.x).
+- *(solo Beta 7.60)* = solo en la **Beta 7.60** (no está en RC6.01).
 - **Las funciones están en el capítulo de la vista donde se usan** (antes, en la lista de características): cada capítulo empieza con el índice de sus funciones, sigue con la vista y termina con cada función en su apartado, con sus dibujos y sus animaciones. El **glosario**, al final, las lista todas con los grupos de la antigua lista (A-E).
 
 ## Botones que funcionan en todas las vistas

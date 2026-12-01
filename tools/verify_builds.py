@@ -617,6 +617,8 @@ BUILDS = [
     ("r601", "build_r601.py", []),
     ("r601s", "build_r601s.py", []),
     ("r601d", "build_r601d.py", []),
+    ("b7.60", "build_b7_60.py", []),
+    ("b760d6", "build_b760d6.py", []),
     ("s753d", "build_s753d.py", []),
     ("s752d", "build_s752d.py", []),
     ("s752d2", "build_s752d2.py", []),

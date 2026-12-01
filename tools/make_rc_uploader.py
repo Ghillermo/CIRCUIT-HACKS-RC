@@ -397,6 +397,8 @@ DESC["RC6"] = ("RC6 — versión candidata anterior", "RC6 — the previous rele
 DESC["R601"] = ("RC6.01 — versión candidata actual", "RC6.01 — current release candidate")
 DESC["R601S"] = ("RC6.01S — sin escrituras propias en la SD", "RC6.01S — no own writes to the SD card")
 DESC["RC6S"] = ("RC6S — sin escrituras propias en la SD", "RC6S — no own writes to the SD card")
+DESC["B7.60"] = ("Beta 7.60 — 128 samples por pack", "Beta 7.60 — 128 samples per pack")
+assert all(len(t) <= 50 for t in DESC["B7.60"])
 assert all(len(t) <= 50 for k in ("RC6", "RC6S", "R601", "R601S") for t in DESC[k])
 assert all(len(t) <= 50 for k in ("R411", "R411S", "B5.41", "B5.48", "B5.51", "B5.56", "ALPHA7", "A7.01") for t in DESC[k])
 assert all(len(t) <= 50 for t in DESC["B5.33"])
@@ -964,4 +966,4 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--old"]:
         main(OLD, "tools/rc_uploader_old.html")
     else:
-        main(sys.argv[1:] or ["R601", "R601S"])
+        main(sys.argv[1:] or ["R601", "R601S", "B7.60"])

@@ -7,6 +7,13 @@ Dos capítulos: **[Novedades](#novedades)**, cada función con un enlace a su p�
 <a id="novedades"></a>
 ## Novedades
 
+### Beta 7.60 — 2026-12-01
+
+**Beta 7.60** (marca `B7.60`) = RC6.01 + esto. Probada en el aparato con un pack de 100 samples (las páginas, el sonido, guardar y cargar; Components carga los 64 primeros sin romper nada). Sin la captura del tono agudo de RC6 (Save mantenido 2 s): no cabe.
+
+- **128 samples por pack** (antes 64), con el mismo límite de memoria de samples (18 MB): la vista Preset de los drums tiene **4 páginas** de 32 con Octave ▼ / ▲ y la vista Note **8 páginas** de 16. Los samples van en la carpeta PCM del pack como `NN_Nombre.wav` con NN de 00 a 127. Components sigue viendo solo los 64 primeros. Todavía con 64: el modo muestra y el selector de MIDI 1 / 2, la fuente del granular, la pareja estéreo, la copia entre packs y la app. → [Guía: Vista Preset de drums](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#drum-preset)
+- **Carriles de Macros 2 con un valor por paso** (antes dos): sitio para los nombres de los 128 samples. Los guardados con RC6 o las Alpha 7.42-7.59 no se leen. → [Guía: Vista de la fuente del sinte](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guia.html#synth-fuente)
+
 ### RC6 / RC6S — 2026-11-30
 
 **RC6 / RC6S** (marcas `RC6` / `RC6S`) = la Alpha 7.59: **todo lo de las Beta 5.x y las Alpha 7.x pasa a la versión candidata** (lo marcado en la guía «desde RC6»). La siguiente beta, la 7.60, ampliará los samples por pack. RC6S no escribe nada propio en la tarjeta (tampoco los carriles extra de MIDI 1 / 2, los de Macros 2 ni las cadenas de grupos de las escenas). Nuevo desde la Alpha 7.52 (sin probar en el aparato salvo lo indicado):
@@ -1292,6 +1299,13 @@ Two chapters: **[New features](#new-features)**, each one linked to its page of 
 
 <a id="new-features"></a>
 ## New features
+
+### Beta 7.60 — 2026-12-01
+
+**Beta 7.60** (marker `B7.60`) = RC6.01 + this. Tested on the device with a 100-sample pack (the pages, the sound, saving and loading; Components loads the first 64 without breaking anything). Without RC6's high-pitch capture (Save held 2 s): no room.
+
+- **128 samples per pack** (before 64), within the same sample memory (18 MB): the drums' Preset view has **4 pages** of 32 with Octave ▼ / ▲ and the Note view **8 pages** of 16. Samples go into the pack's PCM folder as `NN_Name.wav` with NN from 00 to 127. Components still sees only the first 64. Still at 64: MIDI 1 / 2's sample mode and picker, the granular's source, the stereo pair, copying between packs and the app. → [Guide: Drum Preset view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#drum-preset)
+- **Macros 2 lanes with one value a step** (before two): room for the names of the 128 samples. Lanes saved with RC6 or Alpha 7.42-7.59 are not read. → [Guide: Synth source view](https://ghillermo.github.io/CIRCUIT-HACKS-RC/beta/guide.html#synth-fuente)
 
 ### RC6 / RC6S — 2026-11-30
 

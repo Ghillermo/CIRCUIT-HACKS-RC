@@ -18,6 +18,9 @@ RUNS = [(0x8026910, 530), (0x80391C6, 310), (0x8026BD4, 264), (0x802904E, 260), 
         (0x80294CA, 36), (0x8029314, 36), (0x802916C, 36), (0x80470A8, 32), (0x804D398, 26), (0x8024872, 18), (0x8038B8C, 16)]
 
 
+EXTRA = []                                    # (deadstr.use) more runs, tried only when none of RUNS holds a module
+
+
 def _stock():
     return (Path(__file__).resolve().parents[1] / "stock/circuittracks-firmware-4486-STOCK.bin").read_bytes()
 
@@ -26,7 +29,7 @@ def add(img, report, name, mod):
     import build_shared_channels as sc
     d = report.setdefault("deadruns", {"next": {}, "blocks": {}})
     stock = _stock()
-    for a, n in sorted(RUNS, key=lambda r: r[1]):                                    # the smallest run that holds it (the length can depend on the address)
+    for a, n in sorted(RUNS, key=lambda r: r[1]) + sorted(EXTRA, key=lambda r: r[1]):   # the smallest run that holds it (the length can depend on the address)
         at = (int(d["next"].get(hex(a), hex(a)), 16) + 3) & ~3
         if at >= a + n: continue
         size = len(mod.install(bytearray(img), copy.deepcopy(report), at)[1])

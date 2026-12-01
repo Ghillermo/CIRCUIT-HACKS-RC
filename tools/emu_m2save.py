@@ -30,6 +30,8 @@ OWN = X.A + "Sessions/02_Two.ncs"
 def run(d):
     d = Path(d); img = next(d.glob("*.bin")).read_bytes(); man = json.loads((d / "manifest.json").read_text())
     R = man["report"]
+    if "s128" in R and not M.HALF:                                              # (Beta 7.60) 4 KB, 12 blocks in the ITCM + 4 on the old PCM table
+        import s128; M.use_half(); M.use_split(12, s128.OLDTAB)
     A = {k: int(v, 16) for k, v in R["m2lanes"]["labels"].items()}
     B = {k: int(v, 16) for k, v in R["m2lanes"]["io"]["labels"].items()}
     prv = {k: int(v, 16) for k, v in R["m2lanes"]["prev"].items()}
@@ -42,16 +44,25 @@ def run(d):
         uc.hook_add(UC_HOOK_CODE, lambda u, a, s, dd: f._ret(u, 0), begin=ad, end=ad)
     for k in ("load", "new"):                                                   # the chains below the load / new heads: not run here
         uc.hook_add(UC_HOOK_CODE, lambda u, a, s, dd: u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR) | 1), begin=prv[k], end=prv[k])
+    if "s128" in R:                                                             # (Beta 7.60) the PCM folder moved to the ITCM, as at power-up
+        import s128
+        h = uc.hook_add(UC_HOOK_CODE, lambda u, a, s_, dd: u.reg_write(UC_ARM_REG_PC, u.reg_read(UC_ARM_REG_LR) | 1), begin=s128.SEND, end=s128.SEND)
+        f.call(int(R["s128"]["labels"]["c_s128mig"], 16), 0, maxins=1_000_000); uc.hook_del(h)
+        check(f.r32(s128.PCM_OBJ + 12) == s128.ITAB, f"the PCM folder's table at {f.r32(s128.PCM_OBJ + 12):#x}")
     f.fs.put(OWN, X.SESSION)
     snap = lambda: {k: bytes(v) for k, v in f.fs.files.items()}
     st = lambda o, n: bytes(uc.mem_read(M.M2 + o, n))
     st8 = lambda o: st(o, 1)[0]
     cur = lambda: f.r8(f.r32(X.CURPACK))
-    it = lambda: bytes(uc.mem_read(M.IT0, M.DATA))
+    NI = M.SPLIT[0] * 256 if M.SPLIT else M.DATA
+    it = lambda: bytes(uc.mem_read(M.IT0, NI)) + (bytes(uc.mem_read(M.SPLIT[1], M.DATA - NI)) if M.SPLIT else b"")
+    def wl(x):
+        uc.mem_write(M.IT0, x[:NI])
+        if M.SPLIT: uc.mem_write(M.SPLIT[1], x[NI:])
     work = lambda: (f.call(B["c_m2work"], maxins=80_000_000), f.background())
     uc.mem_write(M.M2, bytes(M.ST_LEN))
     data = bytes((i * 37 + 11) & 0xFF if (i // 64) % 3 == 0 else 0xFF for i in range(M.DATA))
-    uc.mem_write(M.IT0, data); uc.mem_write(M.M2 + M.O_MAP, struct.pack("<H", 0x0101))
+    wl(data); uc.mem_write(M.M2 + M.O_MAP, struct.pack("<H", 0x0101))
 
     # ---- a save in pack 1, slot 2, before the ITCM is ours: noted, nothing written
     f.w8(f.store_p(f.r32(MAN + 0x60), 0), 1)
@@ -68,7 +79,7 @@ def run(d):
     after = snap(); own = after.get(OWN, b"")
     hdr = own[M.OFF:M.OFF + M.HDR]
     ssum = struct.unpack("<I", st(M.O_SSUM, 4))[0]
-    check(len(own) == M.OFF + M.SECT and hdr == struct.pack("<IHHII", M.MAGIC, 1, 0x0101, M.DATA, ssum) and own[M.OFF + M.HDR:] == data
+    check(len(own) == M.OFF + M.SECT and hdr == struct.pack("<IHHII", M.MAGIC, 2 if M.HALF else 1, 0x0101, M.DATA, ssum) and own[M.OFF + M.HDR:] == data
           and own[:XL.SZ0] == before[OWN][:XL.SZ0], f"the section at {M.OFF} of the file just saved ({len(own)} B, header {hdr.hex()})")
     other = {k for k in after if k != OWN and after[k] != before.get(k)}
     check(not other, f"nothing else on the card created or grown ({sorted(other)})")
@@ -92,14 +103,14 @@ def run(d):
     f.w8(rec + M.SYN_AREA + 5, b0)
 
     # ---- a new project: no lanes
-    uc.mem_write(M.IT0, data); uc.mem_write(M.M2 + M.O_MAP, struct.pack("<H", 0x0101))
+    wl(data); uc.mem_write(M.M2 + M.O_MAP, struct.pack("<H", 0x0101))
     f.call(A["c_m2new"], maxins=10_000_000); work()
     check(it() == b"\xFF" * M.DATA and struct.unpack("<H", st(M.O_MAP, 2))[0] == 0 and st8(M.O_VAL) == 1 and st8(M.O_FL) == 0,
           "a new project: no lanes, the lanes in place")
 
     # ---- a save in pack 0 (internal): nothing
     f.w8(f.store_p(f.r32(MAN + 0x60), 0), 0)
-    uc.mem_write(M.IT0, data); uc.mem_write(M.M2 + M.O_MAP, struct.pack("<H", 0x0101))
+    wl(data); uc.mem_write(M.M2 + M.O_MAP, struct.pack("<H", 0x0101))
     f.call(SAVE, MAN, 3, 0, maxins=60_000_000); f.background()
     before = snap(); f.fs.calls.clear(); work()
     w = [c for c in f.fs.calls if c[0] in ("open", "write")]
@@ -114,7 +125,7 @@ def run(d):
     before = snap(); f.fs.calls.clear(); work()
     check(len(snap().get(SHORT, b"")) == len(before.get(SHORT, b"")), f"no lanes and a short file: nothing appended ({len(before.get(SHORT, b''))} B)")
     # ---- a state overwritten (the stock's Easy Start buffer): no signature = nothing; a pack out of range = nothing
-    uc.mem_write(M.IT0, data); uc.mem_write(M.M2, bytes([0x37]) * M.ST_LEN)
+    wl(data); uc.mem_write(M.M2, bytes([0x37]) * M.ST_LEN)
     before = snap(); f.fs.calls.clear(); work()
     w = [c for c in f.fs.calls if c[0] in ("open", "write")]
     check(snap() == before and not w, f"a state without the signature: nothing read or written ({w[:3]})")

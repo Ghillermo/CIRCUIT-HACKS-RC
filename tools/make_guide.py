@@ -31,6 +31,8 @@ YNAME = "RC6"                     # (2026-11-17, the user: «release as alpha7»
 ZBETA = "RC4.05"                      # the newest release candidate's fixes (2026-10-29), in RC4.02 and the beta: «desde RC4.02»
 ZB = f"*(desde {ZBETA})*"
 RCNOW = "RC6.01"                      # the newest published release candidate (update it with each release): the conventions and the rc set's title (docset.rc_name)
+VBETA = "Beta 7.60"                   # (2026-12-01, the user: «publish as beta») the beta on top of RC6.01: its own mark «solo Beta 7.60» (docset.mark_re), the beta set's title
+VB = f"*(solo {VBETA})*"
 PARTS = [("0", "Introducción"), ("1", "Setup"), ("2", "Sintes de stock (Synth 1 / 2)"), ("3", "Pistas MIDI (MIDI 1 / 2)"), ("4", "Pattern Settings"),
          ("5", "Drums"), ("6", "Master FX"), ("7", "FX"), ("8", "Sidechain"), ("9", "Escenas y patterns"), ("10", "Projects y packs"), ("11", "Datos: guardado, MIDI y modulación"), ("A", "Apéndice")]
 # the chapters the user listed (2026-10-15): setup, sintes de stock, pistas MIDI, pattern settings, drums, Master FX, FX, sidechain, scenes y patterns, projects y packs
@@ -58,6 +60,7 @@ view("convenciones", "I", "Cómo leer esta guía",
 - {XB} = nuevo en **RC4** (no está en RC2.11 ni en las anteriores).
 - {ZB} = arreglo de **RC4.05** (también en {RCNOW}; en RC4.02 y antes no).
 - {YB} = nuevo en **RC6** (no está en RC4.24 ni en las anteriores; venía de las Beta 5.x y las Alpha 7.x).
+- {VB} = solo en la **Beta 7.60** (no está en {RCNOW}).
 - **Las funciones están en el capítulo de la vista donde se usan** (antes, en la lista de características): cada capítulo empieza con el índice de sus funciones, sigue con la vista y termina con cada función en su apartado, con sus dibujos y sus animaciones. El **glosario**, al final, las lista todas con los grupos de la antigua lista (A-E).
 """)
 
@@ -198,7 +201,7 @@ Los **pads 1-8** eligen qué mueven los 8 knobs del sinte (el elegido brillante,
 
 **Dos destinos por knob de Macros 2** {YB}: como las ranuras de los macros: al girar un knob de Macros 2, durante 2 s los **pads 1 / 9** enseñan sus dos destinos (brillante = puesto, tenue = libre); **pad 9 mantenido + ese knob** elige el segundo (pad 9 en blanco) y **Duplicate + knob** en una página de sección lo escribe ahí. El knob mueve los dos, cada uno al mismo sitio de su recorrido (la primera vez el segundo salta a ese sitio). **Clear + pad 9** con los pads a la vista quita el segundo; pad 1 mantenido + knob, los dos. Se guarda con el proyecto.
 
-**Automatización de Macros 2** {YB}: con Record y sonando, girar un knob de Macros 2 graba su movimiento en el patrón (dos valores por paso: al principio y a la mitad); con un **paso mantenido**, el knob escribe en ese paso. **Clear + knob a la izquierda** = borra su carril; **a la derecha** = vuelve al valor del patch. Los carriles se guardan con el proyecto; copiar, borrar y Nudge de un patrón los llevan.
+**Automatización de Macros 2** {YB}: con Record y sonando, girar un knob de Macros 2 graba su movimiento en el patrón (dos valores por paso: al principio y a la mitad); con un **paso mantenido**, el knob escribe en ese paso. **Clear + knob a la izquierda** = borra su carril; **a la derecha** = vuelve al valor del patch. Los carriles se guardan con el proyecto; copiar, borrar y Nudge de un patrón los llevan. {VB} **Un valor por paso** (al principio del paso; el de la mitad ya no está): deja sitio a los nombres de los 128 samples. Los carriles de Macros 2 guardados con la RC6 o las Alpha 7.42-7.59 no se leen: el proyecto carga sin ellos.
 
 **Asignar un parámetro a un macro o a Macros 2:**
 1. *(Para un macro.)* En Macros, mueve el knob del macro: durante 2 s los **pads 1 / 9 / 17 / 25** enseñan sus **4 ranuras** (brillante = en uso, tenue = libre). **Mantén uno de esos pads y gira el knob del macro**: esa ranura queda elegida (el pad en blanco; el knob no mueve nada).
@@ -672,6 +675,7 @@ view("drum-preset", "IV", "Vista Preset de drums",
 | **Preset otra vez** {B} | Vista cromática / de escala del drum encendida / apagada (lo mismo que Shift + Preset). |
 | **Varios pads mantenidos** {B} | Con el arpegiador del drum encendido (Pattern Settings, Shift + pad 25): el arpegio de los samples mantenidos (capítulo de Pattern Settings). |
 | **Colores de los samples** {YB} | Un sample cuyo nombre lleva una **etiqueta de color** (dos caracteres antes de «.wav»: `03_Deep Kick~K.wav`) se ve en el **tono tenue de su categoría** y, elegido, en **blanco**; sin etiqueta, como siempre. **K** bombo (rojo), **S** caja (amarillo), **C** palmada (naranja), **H** charles cerrado (verde agua), **O** charles abierto (azul claro), **T** tom (magenta), **P** percusión (verde), **Y** platillo (azul), **X** efecto (violeta), **M** bajo / melódico (rosa), **V** voz (lima). Los pasos con sample flip a un sample con etiqueta, en las vistas de pasos del drum, se ven en su color (brillante) en lugar del rosa. Las etiquetas se ponen con la app (**Colores…**) o renombrando el fichero; el aparato no lee la tarjeta para esto. Mientras el aparato trabaja con otro pack (una copia entre packs, la app leyendo otro pack por USB) los samples salen sin color. |
+| **128 samples por pack** {VB} | Hasta **128 samples** por pack (antes 64), con el mismo límite de memoria de samples (18 MB). **Octave ▼ / ▲** pasan por **4 páginas** de 32 (página 3 = samples 65-96, página 4 = 97-128); Octave ▼ se apaga en la última página y ▲ en la primera. En la carpeta PCM del pack, `NN_Nombre.wav` con NN de 00 a 127 (con la app o por USB; el número es el que cuenta). Novation Components sigue viendo solo los 64 primeros y no toca los demás. Todavía con 64: el modo muestra y el selector de samples de MIDI 1 / 2, la fuente del granular, la pareja estéreo y la copia de samples entre packs. |
 | **Duplicate + pad A**, cargar otro pack, **Duplicate + pad B** | Copia el sample A sobre B (B puede estar vacío). Va al sitio de B si cabe; si no, a la memoria libre de importación. Nunca pisa un sample que suena. |
 | **Shift + Preset** | Vista cromática / de escala (5.3). |
 
@@ -685,6 +689,7 @@ view("drum-cromatica", "IV", "Vista cromática y de escala de los drums",
 - **K1** = sesgo de tono en semitonos; **Shift + K1** = afinación fina en cents.
 - Grabando, cada tono se graba solo en su paso. {B}: los pads transponen en semitonos sobre el pitch de K1 y, grabando, quedan en su paso dentro del carril de pitch del drum (un paso guarda un giro de K1 o una nota cromática); Clear + K1 a la izquierda (sostenido) borra los dos. {YB} Con el **carril extra** en el pitch cromático (de fábrica), los pasos grabados van a ese carril y el carril de pitch queda para K1 ([vista de pista de un drum](#drum-pista)). *(desde RC4.02)* Grabando (Record + Play), **cada pad graba un golpe con su tono** en su paso, como un pad de la vista Note: el micropaso de la pulsación y su velocity (en un paso vacío, probabilidad 7); en un paso que ya tiene golpe, se suma el micropaso y el tono pasa a ser este. Los pasos sin tono grabado suenan con el pitch de K1. **Shift + Play** (cuantizar) mueve el tono con su golpe. (Antes solo se guardaba el tono, en el paso que sonaba: caía en el golpe de otro paso o en un paso sin golpe.)
 - **Vista Note de los drums:** los pads 25-28 repiten los cuadros de los drums 4 … 1.
+- {VB} **Vista Note de los drums (los pasos):** la elección de sample de 16 en 16 tiene **8 páginas** con Octave ▼ / ▲ (antes 4): los 128 samples. Los dos LEDs de Octave marcan la posición de dos en dos páginas.
 - **Rollers de micropasos** {B} en las filas 1-3 de la vista Note de los drums: cada columna es el drum de su cuadro de abajo (columnas 1-4 = drums 4-1, columnas 5-8 = drums 1-4), en su color tenue. La columna izquierda de un drum son sus micropasos 1-3 (filas 1-3) y la derecha los 4-6: el drum 1 = pads 4, 12, 20 y 5, 13, 21. **Mientras se mantienen** (uno o varios, de uno o varios drums), el drum suena en **cada paso** en esos micropasos (con la velocity del paso, o 100 si el paso está vacío); se encienden mientras se mantienen. **Con el transporte parado** {B} también: al tempo del proyecto, empezando al pulsar el primero (velocity 100). **Con Record** sus golpes también se graban en el patrón (el micropaso, y velocity 100 en un paso vacío).
 """)
 
@@ -1448,7 +1453,8 @@ def figures(lang):
 
 def marks(s, b, nb, xb, yb=YB):
     """the version marks left as {B} / {NB} / {XB} / {YB} in texts that are not f-strings"""
-    return s.replace("{YB}", yb).replace("{XB}", xb).replace("{NB}", nb).replace("{B}", b)
+    vb = VB if b == B else f"*({VBETA} only)*"                                  # (Beta 7.60) the beta's own mark
+    return s.replace("{VB}", vb).replace("{YB}", yb).replace("{XB}", xb).replace("{NB}", nb).replace("{B}", b)
 
 
 def tables(vid, lang):

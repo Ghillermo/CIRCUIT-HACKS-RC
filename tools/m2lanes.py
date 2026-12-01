@@ -84,6 +84,34 @@ def use_x2():
     global X2
     X2 = True
 
+
+HALF = False                                     # Beta 7.60 (use_half)
+
+
+def use_half():
+    """Beta 7.60 (the user, 2026-12-01: «Macros 2 lanes: 1 value/step», to free 4 KB of the ITCM for the PCM folder's second name table):
+    one value a step (played at micro step 0 only, recorded into the step whatever its half), 4 KB at the ITCM 0x2000-0x2FFF (block b at
+    0x2000 + 256 b, knob k at + 32 k, step s at + s); on the card "M2L2" + 4 KB (a section "M2L1" of the 8 KB layout is not read: no lanes)."""
+    global HALF, BLK, DATA, SECT, MAGIC
+    HALF = True
+    BLK = 256; DATA = BLK * NBLK; SECT = HDR + DATA; MAGIC = 0x324C_324D          # "M2L2"
+
+
+SPLIT = None                                     # Beta 7.60 (use_split): (blocks in the ITCM, the address of the rest)
+
+
+def use_split(nit, rest):
+    """Beta 7.60 (s128): with use_half, blocks 0..nit-1 at the ITCM 0x2000 + 256 b and the others at rest + 256 (b - nit) (s128: the stock's
+    PCM name table on the heap, free once the PCM folder's table has moved to the ITCM 0x2C00-0x3FFF)."""
+    global SPLIT
+    assert HALF and nit * 256 < 4096 - HDR
+    SPLIT = (nit, rest)
+
+
+def _g():
+    """the layout: (block shift, knob shift, step shift, a Nudge's element size, a knob's lane bytes)"""
+    return (8, 5, 0, 1, 32) if HALF else (9, 6, 1, 2, 64)
+
 def ldr_reg(rt, rn, rm): return h(0x5800 | rm << 6 | rn << 3 | rt)
 def ldrb_reg(rt, rn, rm): return h(0x5C00 | rm << 6 | rn << 3 | rt)
 
@@ -101,6 +129,14 @@ def arm_code(base, L, prev, part="A"):
     def pget(p):                                    # r0 = a store -> r0 = byte p of its parameter
         E(movs_imm, 1, p); E(bl, PK.PARAM_GET); E(ldrb_imm, 0, 0, 0)
     def it0(rd): E(movs_imm, rd, 1); E(lsls_imm, rd, rd, 13)
+    def dlen(rd): E(movs_imm, rd, 1); E(lsls_imm, rd, rd, 12 if HALF else 13)      # the lanes' bytes
+    def blen(rd): E(movs_imm, rd, 1 if HALF else 2); E(lsls_imm, rd, rd, 8)        # a block's bytes
+    GB, GK, GS, GE, GL = _g()
+    def fill_all(ff):                                   # all the lanes 0xFF (ff = c_m2ff's address or label); clobbers r0-r2
+        if SPLIT:
+            it0(0); E(movw, 1, SPLIT[0] * 256); E(bl, ff); imm32(0, SPLIT[1]); E(movw, 1, (NBLK - SPLIT[0]) * 256); E(bl, ff)
+        else:
+            it0(0); dlen(1); E(bl, ff)
 
     if part == "A":
         # ---- c_m2rst (in place of the bl to main, 0x0805B9B0): the state zeroed (the ITCM not ours yet), then main
@@ -112,7 +148,7 @@ def arm_code(base, L, prev, part="A"):
         # ---- c_m2boot (in place of the bl 0x08029260 at 0x0801F568, the power-up DSP send): the send, then the 8 KB ours (0xFF)
         a.label("c_m2boot")
         E(push_list, [4], lr=True); E(bl, prev["boot"])
-        it0(0); it0(1); E(bl, "c_m2ff")
+        fill_all("c_m2ff")
         imm32(0, M2); imm32(1, SSIG); E(str_imm, 1, 0, O_SIG)
         E(pop_list, [4], pc=True)
 
@@ -142,7 +178,11 @@ def arm_code(base, L, prev, part="A"):
 
         # ---- c_m2adr(r0 = block) -> r0 = its address; clobbers r1
         a.label("c_m2adr")
-        E(lsls_imm, 0, 0, 9); it0(1); E(adds_reg, 0, 0, 1); E(raw, PC.BX_LR)
+        if SPLIT:
+            E(cmp_imm, 0, SPLIT[0]); E(b_cond, "ad_h", "hs")
+        E(lsls_imm, 0, 0, GB); it0(1); E(adds_reg, 0, 0, 1); E(raw, PC.BX_LR)
+        if SPLIT:
+            a.label("ad_h"); E(subs_imm8, 0, SPLIT[0]); E(lsls_imm, 0, 0, GB); imm32(1, SPLIT[1]); E(adds_reg, 0, 0, 1); E(raw, PC.BX_LR)
 
         # ---- c_m2bit(r0 = block): it holds data; clobbers r1-r3
         a.label("c_m2bit")
@@ -200,10 +240,10 @@ def arm_code(base, L, prev, part="A"):
         imm32(2, 8 * PAT_N); E(cmp_reg, 1, 2); E(b_cond, "cp_n", "hs")
         imm32(2, PAT_N); E(raw, udiv(0, 1, 2)); E(lsls_imm, 6, 6, 3); E(adds_reg, 6, 6, 0); E(b, "cp_s")
         a.label("cp_n"); E(adds_imm8, 6, 1); E(cmp_imm, 6, 2); E(b_cond, "cp_m", "lo")
-        E(mov_reg, 0, 7); E(bl, "c_m2adr"); E(movs_imm, 1, 2); E(lsls_imm, 1, 1, 8); E(bl, "c_m2ff"); E(b, "cp_x")   # not from Synth 1 / 2: none
+        E(mov_reg, 0, 7); E(bl, "c_m2adr"); blen(1); E(bl, "c_m2ff"); E(b, "cp_x")   # not from Synth 1 / 2: none
         a.label("cp_s"); E(cmp_reg, 6, 7); E(b_cond, "cp_x", "eq")
         E(mov_reg, 0, 6); E(bl, "c_m2adr"); E(mov_reg, 5, 0); E(mov_reg, 0, 7); E(bl, "c_m2adr"); E(mov_reg, 1, 5)
-        E(movs_imm, 2, 2); E(lsls_imm, 2, 2, 8); E(bl, "c_m2cpy")
+        blen(2); E(bl, "c_m2cpy")
         imm32(1, M2); E(ldrh_imm, 2, 1, O_MAP); E(lsrs_reg, 2, 6); E(lsls_imm, 2, 2, 31); E(b_cond, "cp_x", "pl")
         E(mov_reg, 0, 7); E(bl, "c_m2bit")
         a.label("cp_x"); E(pop_list, [4, 5, 6, 7], pc=True)
@@ -215,7 +255,7 @@ def arm_code(base, L, prev, part="A"):
         E(bl, "c_m2ok"); E(cmp_imm, 0, 0); E(b_cond, "cl_x", "eq")
         E(mov_reg, 0, 4); E(bl, "c_m2trk"); E(cmp_imm, 0, 1); E(b_cond, "cl_x", "hi")
         E(lsls_imm, 0, 0, 3); E(movs_imm, 1, 7); E(ands_reg, 5, 1); E(adds_reg, 0, 0, 5); E(bl, "c_m2adr")
-        E(movs_imm, 1, 2); E(lsls_imm, 1, 1, 8); E(bl, "c_m2ff")
+        blen(1); E(bl, "c_m2ff")
         a.label("cl_x"); E(pop_list, [4, 5, 6], pc=True)
 
         # ---- c_m2nu (in place of the bl to xlanes' c_xlnu: view, track, pattern, 0 back / 1 forward): the chain, then Synth 1 / 2's eight
@@ -228,13 +268,14 @@ def arm_code(base, L, prev, part="A"):
         E(subs_imm8, 0, 4); E(ldrb_imm, 5, 0, 1); E(ldrb_imm, 6, 0, 0); E(cmp_reg, 5, 6); E(b_cond, "nu_x", "hs")   # r5 = first, r6 = last
         E(subs_reg, 6, 6, 5); E(adds_imm8, 6, 1)                                            # r6 = the count
         E(ldr_sp, 0, 4); E(movs_imm, 1, 7); E(ands_reg, 0, 1); E(lsls_imm, 1, 4, 3); E(adds_reg, 0, 0, 1); E(bl, "c_m2adr")
-        E(lsls_imm, 5, 5, 1); E(adds_reg, 5, 5, 0)                                          # r5 = knob 0's first pair
+        if GS: E(lsls_imm, 5, 5, GS)
+        E(adds_reg, 5, 5, 0)                                                                # r5 = knob 0's first pair
         E(movs_imm, 7, 0)
         a.label("nu_l")
-        E(mov_reg, 0, 5); E(movs_imm, 1, 2); E(mov_reg, 2, 6); E(movs_imm, 3, 1); E(ldr_sp, 4, 8); E(cmp_imm, 4, 0)
+        E(mov_reg, 0, 5); E(movs_imm, 1, GE); E(mov_reg, 2, 6); E(movs_imm, 3, 1); E(ldr_sp, 4, 8); E(cmp_imm, 4, 0)
         E(b_cond, "nu_k", "eq"); E(subs_imm8, 3, 1); E(adds_reg, 3, 3, 6); E(subs_imm8, 3, 1)  # forward: count - 1 to the left
         a.label("nu_k"); E(bl, L["c_pmrot"])
-        E(adds_imm8, 5, 64); E(adds_imm8, 7, 1); E(cmp_imm, 7, 8); E(b_cond, "nu_l", "lo")
+        E(adds_imm8, 5, GL); E(adds_imm8, 7, 1); E(cmp_imm, 7, 8); E(b_cond, "nu_l", "lo")
         a.label("nu_x"); E(pop_list, [1, 2, 3, 4, 5, 6, 7], pc=True)
 
     if part == "H":
@@ -244,11 +285,14 @@ def arm_code(base, L, prev, part="A"):
         E(push_list, [0, 1, 2, 3, 4, 5, 6, 7], lr=True); E(sub_sp_imm, 4)                  # [sp] scratch, [sp + 4] this, + 8 pattern, + 12 step
         imm32(1, PLAYER0); E(movs_imm, 4, 0); E(cmp_reg, 0, 1); E(b_cond, "pl_s", "eq")
         imm32(1, PLAYER0 + PLAYER_SZ); E(movs_imm, 4, 1); E(cmp_reg, 0, 1); bc("pl_x", "ne")
-        a.label("pl_s"); E(movs_imm, 6, 0); E(cmp_imm, 3, 0); E(b_cond, "pl_h", "eq"); E(movs_imm, 6, 1); E(cmp_imm, 3, 3); bc("pl_x", "ne")
+        a.label("pl_s"); E(movs_imm, 6, 0); E(cmp_imm, 3, 0); E(b_cond, "pl_h", "eq")
+        if HALF: E(b, "pl_x")                                                                      # (HALF) micro step 0 only
+        else: E(movs_imm, 6, 1); E(cmp_imm, 3, 3); bc("pl_x", "ne")
         a.label("pl_h"); E(bl, "c_m2ok"); E(cmp_imm, 0, 0); bc("pl_x", "eq")
         E(ldr_sp, 0, 8); E(movs_imm, 1, 7); E(ands_reg, 0, 1); E(lsls_imm, 1, 4, 3); E(adds_reg, 5, 0, 1)      # r5 = the block
         imm32(1, M2); E(ldrh_imm, 0, 1, O_MAP); E(lsrs_reg, 0, 5); E(lsls_imm, 0, 0, 31); bc("pl_x", "pl")
-        E(mov_reg, 0, 5); E(bl, "c_m2adr"); E(ldr_sp, 1, 12); E(movs_imm, 2, 31); E(ands_reg, 1, 2); E(lsls_imm, 1, 1, 1)
+        E(mov_reg, 0, 5); E(bl, "c_m2adr"); E(ldr_sp, 1, 12); E(movs_imm, 2, 31); E(ands_reg, 1, 2)
+        if GS: E(lsls_imm, 1, 1, GS)
         E(adds_reg, 0, 0, 1); E(adds_reg, 6, 6, 0)                                            # r6 = knob 0's value
         E(movs_imm, 5, 0)                                                                     # r5 = the knob
         a.label("pl_l")
@@ -260,7 +304,7 @@ def arm_code(base, L, prev, part="A"):
         E(str_sp, 0, 0); E(mov_reg, 1, 0); E(bl, L["c_nsget"]); E(cmp_reg, 0, 7); E(b_cond, "pl_n", "eq")
         E(mov_reg, 0, 4); E(ldr_sp, 1, 0); E(mov_reg, 2, 7); E(bl, L["c_mcset"])
         if X2: E(mov_reg, 1, 5); E(ldr_sp, 2, 0); E(mov_reg, 3, 7); E(bl, L["c_nsx2"])              # (X2) novasec.use_v12: the knob's second destination
-        a.label("pl_n"); E(adds_imm8, 6, 64); E(adds_imm8, 5, 1); E(cmp_imm, 5, 8); E(b_cond, "pl_l", "lo")
+        a.label("pl_n"); E(adds_imm8, 6, GL); E(adds_imm8, 5, 1); E(cmp_imm, 5, 8); E(b_cond, "pl_l", "lo")
         a.label("pl_x"); E(add_sp_imm, 4); E(raw, PC.popw([0, 1, 2, 3, 4, 5, 6, 7], lr=True)); E(b_w, prev["play"])
 
         # ---- c_m2rec (novasec's kn_m2: r0 = synth, r1 = knob, r2 = the value, r3 = the macro handler): a step held = its value into the held
@@ -271,12 +315,15 @@ def arm_code(base, L, prev, part="A"):
         E(bl, "c_m2ok"); E(cmp_imm, 0, 0); bc("rc_x", "eq")
         E(ldr_sp, 0, 0); E(ldr_imm, 0, 0, HELD_STORE); pget(0); E(cmp_imm, 0, 0); E(b_cond, "rc_p", "eq")
         E(bl, "c_m2ed"); E(mov_reg, 7, 0); E(bl, "c_m2bit")                                  # a step held: the edited pattern
-        E(mov_reg, 0, 7); E(bl, "c_m2adr"); E(lsls_imm, 1, 5, 6); E(adds_reg, 7, 0, 1)        # r7 = the knob's step 0
+        E(mov_reg, 0, 7); E(bl, "c_m2adr"); E(lsls_imm, 1, 5, GK); E(adds_reg, 7, 0, 1)       # r7 = the knob's step 0
         imm32(0, STEP_OBJ0 + STEP_PAGE); E(cmp_imm, 4, 0); E(b_cond, "rc_g", "eq"); imm32(0, STEP_OBJ0 + STEP_SZ + STEP_PAGE)
         a.label("rc_g"); E(ldr_imm, 0, 0, 0); pget(0); E(movs_imm, 4, 0); E(cmp_imm, 0, 0); E(b_cond, "rc_q", "eq"); E(movs_imm, 4, 16)
         a.label("rc_q"); imm32(0, MGR + 0x84); E(ldr_imm, 5, 0, 0); E(movs_imm, 0, 0)         # r5 = the held pads, r4 = the page's first step
         a.label("rc_l"); E(movs_imm, 1, 1); E(lsls_reg, 1, 0); E(tst_reg, 5, 1); E(b_cond, "rc_n", "eq")
-        E(adds_reg, 1, 0, 4); E(lsls_imm, 1, 1, 1); E(adds_reg, 1, 1, 7); E(strb_imm, 6, 1, 0); E(strb_imm, 6, 1, 1)
+        E(adds_reg, 1, 0, 4)
+        if GS: E(lsls_imm, 1, 1, GS)
+        E(adds_reg, 1, 1, 7); E(strb_imm, 6, 1, 0)
+        if not HALF: E(strb_imm, 6, 1, 1)
         a.label("rc_n"); E(adds_imm8, 0, 1); E(cmp_imm, 0, 16); E(b_cond, "rc_l", "lo"); E(b, "rc_x")
         a.label("rc_p")                                                                       # playing and recording
         for prm in (0, 1):
@@ -286,11 +333,14 @@ def arm_code(base, L, prev, part="A"):
         a.label("rc_t"); E(lsls_imm, 0, 0, 2); imm32(1, TICKS_TAB); E(adds_reg, 0, 0, 1); E(ldr_imm, 7, 0, 0)   # r7 = ticks a step
         imm32(0, ENG + 0x30); E(lsls_imm, 1, 4, 2); E(adds_reg, 0, 0, 1); E(ldr_imm, 0, 0, 0); E(str_sp, 0, 0)    # [sp] = the store that plays
         E(movs_imm, 1, 2); E(bl, PK.PARAM_GET); E(ldr_imm, 0, 0, 0); E(lsls_imm, 0, 0, 1)
-        E(movs_imm, 1, 0); E(cmp_reg, 0, 7); E(b_cond, "rc_h", "lo"); E(movs_imm, 1, 1)
+        E(movs_imm, 1, 0); E(cmp_reg, 0, 7); E(b_cond, "rc_h", "lo")
+        if not HALF: E(movs_imm, 1, 1)                                                          # (HALF) one value: the half 0
         a.label("rc_h"); E(mov_reg, 7, 1)                                                      # r7 = the half
-        E(ldr_sp, 0, 0); pget(1); E(movs_imm, 1, 31); E(ands_reg, 0, 1); E(lsls_imm, 0, 0, 1); E(adds_reg, 7, 7, 0)   # + 2 step
+        E(ldr_sp, 0, 0); pget(1); E(movs_imm, 1, 31); E(ands_reg, 0, 1)
+        if GS: E(lsls_imm, 0, 0, GS)
+        E(adds_reg, 7, 7, 0)                                                                    # + 2 step (HALF: + step)
         E(ldr_sp, 0, 0); pget(0); E(movs_imm, 1, 7); E(ands_reg, 0, 1); E(lsls_imm, 1, 4, 3); E(adds_reg, 0, 0, 1)
-        E(str_sp, 0, 0); E(bl, "c_m2bit"); E(ldr_sp, 0, 0); E(bl, "c_m2adr"); E(lsls_imm, 1, 5, 6); E(adds_reg, 0, 0, 1)
+        E(str_sp, 0, 0); E(bl, "c_m2bit"); E(ldr_sp, 0, 0); E(bl, "c_m2adr"); E(lsls_imm, 1, 5, GK); E(adds_reg, 0, 0, 1)
         E(adds_reg, 0, 0, 7); E(strb_imm, 6, 0, 0)
         imm32(0, M2); E(lsls_imm, 1, 4, 3); E(orrs_reg, 1, 5); E(adds_imm8, 1, 0x80); E(strb_imm, 1, 0, O_RK)
         imm32(1, HAL_TICK); E(ldr_imm, 1, 1, 0); E(str_imm, 1, 0, O_RT)
@@ -309,7 +359,7 @@ def arm_code(base, L, prev, part="A"):
         E(lsls_imm, 0, 7, 3); imm32(2, ROWTAB); E(adds_reg, 0, 0, 2); E(mov_reg, 1, 13); E(bl, ROWGET)
         E(mov_reg, 2, 0); E(mov_reg, 0, 4); E(mov_reg, 1, 7); E(bl, L["c_mcset"]); E(b, "cr_x")
         a.label("cr_l"); E(bl, "c_m2ok"); E(cmp_imm, 0, 0); E(b_cond, "cr_x", "eq")
-        E(bl, "c_m2ed"); E(bl, "c_m2adr"); E(lsls_imm, 1, 5, 6); E(adds_reg, 0, 0, 1); E(movs_imm, 1, 64); E(bl, "c_m2ff")
+        E(bl, "c_m2ed"); E(bl, "c_m2adr"); E(lsls_imm, 1, 5, GK); E(adds_reg, 0, 0, 1); E(movs_imm, 1, GL); E(bl, "c_m2ff")
         a.label("cr_x"); E(pop_list, [3, 4, 5, 6, 7], pc=True)
         return a.assemble()
     if part == "A":
@@ -343,7 +393,7 @@ def arm_code(base, L, prev, part="A"):
     a.label("wk_try")                                                                  # a transfer failed: again next frame (8 times)
     E(ldrb_imm, 0, 4, O_TRY); E(adds_imm8, 0, 1); E(strb_imm, 0, 4, O_TRY); E(cmp_imm, 0, TRIES); bc("wk_x", "lo")
     a.label("wk_none")
-    it0(0); it0(1); E(bl, L["c_m2ff"]); E(movs_imm, 0, 0); E(strh_imm, 0, 4, O_MAP)
+    fill_all(L["c_m2ff"]); E(movs_imm, 0, 0); E(strh_imm, 0, 4, O_MAP)
     a.label("wk_ok")
     E(ldrb_imm, 0, 4, O_FL); E(movs_imm, 1, F_LOAD); E(bics_reg, 0, 1); E(strb_imm, 0, 4, O_FL); E(movs_imm, 0, 1); E(strb_imm, 0, 4, O_VAL)
     a.label("wk_x"); E(add_sp_imm, W); E(pop_list, [4, 5, 6, 7], pc=True)
@@ -370,11 +420,19 @@ def arm_code(base, L, prev, part="A"):
     a.label("sv_go")
     E(movs_imm, 0, 5); E(bl, PK.BUF_LOCK)
     imm32(6, PK.BUF)
-    imm32(0, MAGIC); E(str_imm, 0, 6, 0); E(movs_imm, 0, 1); E(strh_imm, 0, 6, 4); E(ldrh_imm, 0, 4, O_MAP); E(strh_imm, 0, 6, 6)
+    imm32(0, MAGIC); E(str_imm, 0, 6, 0); E(movs_imm, 0, 2 if HALF else 1); E(strh_imm, 0, 6, 4); E(ldrh_imm, 0, 4, O_MAP); E(strh_imm, 0, 6, 6)
     imm32(0, DATA); E(str_imm, 0, 6, 8); E(ldr_imm, 0, 4, O_SSUM); E(str_imm, 0, 6, 12)
-    cpy(lambda: buf16(0), lambda: itat(0)(1), CH1); xfer(PK.WRITE, OFF, 4096)
-    cpy(lambda: buf0(0), lambda: itat(CH1)(1), 4096); xfer(PK.WRITE, OFF + 4096, 4096)
-    cpy(lambda: buf0(0), lambda: itat(CH1 + 4096)(1), HDR); xfer(PK.WRITE, OFF + 8192, HDR)
+    if not SPLIT: cpy(lambda: buf16(0), lambda: itat(0)(1), CH1); xfer(PK.WRITE, OFF, 4096)
+    if SPLIT:                                           # (SPLIT) the ITCM's blocks, then the rest's
+        NI = SPLIT[0] * 256; ra = lambda o: (lambda r: imm32(r, SPLIT[1] + o))
+        cpy(lambda: buf16(0), lambda: itat(0)(1), NI)
+        cpy(lambda: (buf16(0), E(movw, 1, NI), E(adds_reg, 0, 0, 1)), lambda: ra(0)(1), CH1 - NI); xfer(PK.WRITE, OFF, 4096)
+        cpy(lambda: buf0(0), lambda: ra(CH1 - NI)(1), HDR); xfer(PK.WRITE, OFF + 4096, HDR)
+    elif HALF:
+        cpy(lambda: buf0(0), lambda: itat(CH1)(1), HDR); xfer(PK.WRITE, OFF + 4096, HDR)
+    else:
+        cpy(lambda: buf0(0), lambda: itat(CH1)(1), 4096); xfer(PK.WRITE, OFF + 4096, 4096)
+        cpy(lambda: buf0(0), lambda: itat(CH1 + 4096)(1), HDR); xfer(PK.WRITE, OFF + 8192, HDR)
     E(bl, PK.BUF_UNLOCK)
     a.label("sv_d"); E(b, "wk_svd")
 
@@ -388,15 +446,25 @@ def arm_code(base, L, prev, part="A"):
     imm32(6, PK.BUF)
     xfer(PK.READ, OFF, 4096); E(cmp_imm, 0, 0); bc("ld_f", "ne")
     E(ldr_imm, 0, 6, 0); imm32(1, MAGIC); E(cmp_reg, 0, 1); bc("ld_u", "ne")
-    E(ldrh_imm, 0, 6, 4); E(cmp_imm, 0, 1); bc("ld_u", "ne")
+    E(ldrh_imm, 0, 6, 4); E(cmp_imm, 0, 2 if HALF else 1); bc("ld_u", "ne")
     E(ldr_imm, 0, 6, 8); imm32(1, DATA); E(cmp_reg, 0, 1); bc("ld_u", "ne")
     E(ldr_imm, 0, 6, 12); E(ldr_imm, 1, 4, O_LSUM); E(cmp_reg, 0, 1); bc("ld_u", "ne")
     E(ldrh_imm, 5, 6, 6); E(cmp_imm, 5, 0); bc("ld_u", "eq")                            # r5 = the blocks' bitmap
-    cpy(lambda: itat(0)(0), lambda: buf16(1), CH1)
-    xfer(PK.READ, OFF + 4096, 4096); E(cmp_imm, 0, 0); bc("ld_f", "ne")
-    cpy(lambda: itat(CH1)(0), lambda: buf0(1), 4096)
-    xfer(PK.READ, OFF + 8192, HDR); E(cmp_imm, 0, 0); bc("ld_f", "ne")
-    cpy(lambda: itat(CH1 + 4096)(0), lambda: buf0(1), HDR)
+    if SPLIT:
+        NI = SPLIT[0] * 256; ra = lambda o: (lambda r: imm32(r, SPLIT[1] + o))
+        cpy(lambda: itat(0)(0), lambda: buf16(1), NI)
+        cpy(lambda: ra(0)(0), lambda: (buf16(1), E(movw, 2, NI), E(adds_reg, 1, 1, 2)), CH1 - NI)
+    else:
+        cpy(lambda: itat(0)(0), lambda: buf16(1), CH1)
+    if HALF:
+        xfer(PK.READ, OFF + 4096, HDR); E(cmp_imm, 0, 0); bc("ld_f", "ne")
+        if SPLIT: cpy(lambda: ra(CH1 - NI)(0), lambda: buf0(1), HDR)
+        else: cpy(lambda: itat(CH1)(0), lambda: buf0(1), HDR)
+    else:
+        xfer(PK.READ, OFF + 4096, 4096); E(cmp_imm, 0, 0); bc("ld_f", "ne")
+        cpy(lambda: itat(CH1)(0), lambda: buf0(1), 4096)
+        xfer(PK.READ, OFF + 8192, HDR); E(cmp_imm, 0, 0); bc("ld_f", "ne")
+        cpy(lambda: itat(CH1 + 4096)(0), lambda: buf0(1), HDR)
     E(bl, PK.BUF_UNLOCK); E(strh_imm, 5, 4, O_MAP); E(b, "wk_ok")
     a.label("ld_u"); E(bl, PK.BUF_UNLOCK); E(b, "wk_none")
     a.label("ld_f"); E(bl, PK.BUF_UNLOCK); E(b, "wk_try")

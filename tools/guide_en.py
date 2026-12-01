@@ -1,11 +1,12 @@
 """English text of the guide by views (tools/make_guide.py): VIEWS[id] = (title, how to get there, detail).  Same ids as the Spanish source."""
-from make_guide import BETA, NBETA, XBETA, YBETA, YNAME, ZBETA, RCNOW, OFFICIAL_REF, OFFICIAL_DL
+from make_guide import BETA, NBETA, XBETA, YBETA, YNAME, ZBETA, RCNOW, VBETA, OFFICIAL_REF, OFFICIAL_DL
 
 B = f"*(since {BETA})*"
 NB = f"*(since {NBETA})*"
 XB = f"*(since {XBETA})*"
 YB = "*(from RC6)*"
 ZB = f"*(since {ZBETA})*"
+VB = f"*({VBETA} only)*"
 PARTS = [("0", "Introduction"), ("1", "Setup"), ("2", "Stock synths (Synth 1 / 2)"), ("3", "MIDI tracks (MIDI 1 / 2)"), ("4", "Pattern Settings"),
          ("5", "Drums"), ("6", "Master FX"), ("7", "FX"), ("8", "Sidechain"), ("9", "Scenes and patterns"), ("10", "Projects and packs"), ("11", "Data: saving, MIDI and modulation"), ("A", "Appendix")]
 UI = dict(title="Guide by views — CIRCUIT-HACKS ({v})", cover="Guide by views", how="How to get there:", about="In this view", toc="Views",
@@ -27,6 +28,7 @@ VIEWS = {
 - {XB} = new in **RC4** (not in RC2.11 or earlier).
 - {ZB} = a fix of **RC4.05** (in {RCNOW} too; not in RC4.02 or earlier).
 - {YB} = new in **RC6** (not in RC4.24 or earlier; it came from the Beta 5.x and Alpha 7.x builds).
+- {VB} = only in **Beta 7.60** (not in {RCNOW}).
 - **The features are in the chapter of the view where they are used** (before, in the feature list): every chapter starts with the index of its features, goes on with the view and ends with each feature in its own section, with its drawings and animations. The **glossary**, at the end, lists them all under the groups of the former list (A-E).
 """),
 "botones": ("Buttons that work in every view",
@@ -186,7 +188,7 @@ The step-drummer view is the MIDI tracks' one ([step-drummer view](#step-drummer
 
 **Two destinations per Macros 2 knob** {YB}: like the macros' slots: turning a Macros 2 knob, for 2 s **pads 1 / 9** show its two destinations (bright = set, dim = free); **pad 9 held + that knob** picks the second (pad 9 white) and **Duplicate + knob** on a section page writes it there. The knob moves both, each to the same place in its range (the first time, the second jumps there). **Clear + pad 9** while the pads show removes the second; pad 1 held + knob, both. Saved with the project.
 
-**Macros 2 automation** {YB}: recording while playing, turning a Macros 2 knob records its movement into the pattern (two values a step: at its start and its middle); with a **step held**, the knob writes that step. **Clear + knob left** = clears its lane; **right** = back to the patch's value. The lanes are saved with the project; copying, clearing and Nudge of a pattern carry them.
+**Macros 2 automation** {YB}: recording while playing, turning a Macros 2 knob records its movement into the pattern (two values a step: at its start and its middle); with a **step held**, the knob writes that step. **Clear + knob left** = clears its lane; **right** = back to the patch's value. The lanes are saved with the project; copying, clearing and Nudge of a pattern carry them. {VB} **One value a step** (at its start; the middle one is gone): it makes room for the names of the 128 samples. Macros 2 lanes saved with RC6 or Alpha 7.42-7.59 are not read: the project loads without them.
 
 **Assigning a parameter to a macro or to Macros 2:**
 1. *(For a macro.)* On Macros, move the macro's knob: for 2 s **pads 1 / 9 / 17 / 25** show its **4 slots** (bright = in use, dim = free). **Hold one of those pads and turn the macro's knob**: that slot is picked (the pad white; the knob moves nothing).
@@ -758,6 +760,7 @@ The same view for a drum: **Pattern Settings twice** (mode 1) or **pad 25** of i
 | **Preset again** {B} | The drum's chromatic / scale view on / off (the same as Shift + Preset). |
 | **Several pads held** {B} | With the drum's arpeggiator on (Pattern Settings, Shift + pad 25): the arpeggio of the samples held (Pattern Settings chapter). |
 | **Sample colours** {YB} | A sample whose name carries a **colour tag** (two characters before «.wav»: `03_Deep Kick~K.wav`) shows in its **category's dim colour** and, chosen, in **white**; without a tag, as always. **K** kick (red), **S** snare (yellow), **C** clap (orange), **H** closed hat (teal), **O** open hat (light blue), **T** tom (magenta), **P** perc (green), **Y** cymbal (blue), **X** FX (violet), **M** bass / melodic (pink), **V** vocal (lime). Sample-flip steps to a tagged sample, in the drum's step views, show its colour (bright) instead of rose. Tags are set with the app (**Colours…**) or by renaming the file; the device does not read the card for this. While the device works on another pack (a copy between packs, the app reading another pack over USB) the samples show no colour. |
+| **128 samples per pack** {VB} | Up to **128 samples** per pack (before 64), within the same sample memory (18 MB). **Octave ▼ / ▲** go through **4 pages** of 32 (page 3 = samples 65-96, page 4 = 97-128); Octave ▼ goes dark on the last page and ▲ on the first. In the pack's PCM folder, `NN_Name.wav` with NN from 00 to 127 (with the app or over USB; the number is what counts). Novation Components still sees only the first 64 and leaves the others alone. Still at 64: MIDI 1 / 2's sample mode and sample picker, the granular's source, the stereo pair and copying samples between packs. |
 | **Duplicate + pad A**, load another pack, **Duplicate + pad B** | Copies sample A over B (B may be empty). It goes into B's place if it fits; otherwise into the free import memory. It never overwrites a sample that plays. |
 | **Shift + Preset** | Chromatic / scale view (5.3). |
 
@@ -769,6 +772,7 @@ The same view for a drum: **Pattern Settings twice** (mode 1) or **pad 25** of i
 - **K1** = pitch offset in semitones; **Shift + K1** = fine tuning in cents.
 - While recording, each pitch is recorded on its own step only. {B}: the pads transpose in semitones on top of K1's pitch and, while recording, stay on their step inside the drum's pitch lane (a step holds a K1 turn or a chromatic note); Clear + K1 to the left (held) deletes both. {YB} With the **extra lane** on the chromatic pitch (factory), the recorded steps go to that lane and the pitch lane stays K1's ([drum track view](#drum-pista)). *(since RC4.02)* While recording (Record + Play), **each pad records a hit with its pitch** on its own step, as a pad of the Note view does: the press's micro step and velocity (on an empty step, probability 7); on a step that already has a hit, the micro step is added and the pitch becomes this one. Steps without a recorded pitch play K1's pitch. **Shift + Play** (quantize) moves the pitch with its hit. (Before, only the pitch was stored, at the step that played: it landed on another step's hit or on a step without one.)
 - **The drums' Note view:** pads 25-28 repeat the boxes of drums 4 … 1.
+- {VB} **The drums' Note view (the steps):** the sample choice, 16 at a time, has **8 pages** with Octave ▼ / ▲ (before 4): the 128 samples. The two Octave LEDs show the position two pages at a time.
 - **Micro-step rollers** {B} on rows 1-3 of the drums' Note view: each column is the drum of its box below (columns 1-4 = drums 4-1, columns 5-8 = drums 1-4), dim in its colour. A drum's left column is its micro steps 1-3 (rows 1-3) and the right one 4-6: drum 1 = pads 4, 12, 20 and 5, 13, 21. **While held** (one or several, of one or several drums), the drum plays on **every step** at those micro steps (with the step's velocity, or 100 on an empty step); they light up while held. **With the transport stopped** {B} too: at the project's tempo, starting when the first one is pressed (velocity 100). **With Record** their hits are recorded into the pattern too (the micro step, and velocity 100 on an empty step).
 """),
 "master-fx": ("Master FX",

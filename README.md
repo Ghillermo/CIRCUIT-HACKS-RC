@@ -26,7 +26,7 @@ If you want your name or website in this list, add it on your message when you s
 
 Novation Circuit Mods Discord: https://discord.gg/TgSeE6VMu A server for everything related to Novation Circuit Firmwares.
 
-> 📢 **RC6.01** arregla el sinte propio de MIDI 1 / 2 cuando sonaba en una sola altura aguda (un valor de afinación fuera de rango guardado en los proyectos: carga cada proyecto afectado y guárdalo). **RC6:** todo lo de las Betas 5.x y las Alphas 7.x pasa a la versión candidata: carriles de automatización extra del sinte propio, cadenas de grupos de patrones por escena, un secuenciador de pasos en Master FX, la vista de macros global, páginas de sección y Macros 2 en Synth 1 / 2, el morph de patches, el FM de 8 operadores, deshacer (Clear + Duplicate), recargar de la tarjeta (Clear + Patterns / Mixer / FX / Projects), cuantizar a la fusa, un VA-drum más percusivo, USB → MIDI Out / Thru y **colores de los samples de drums** desde su nombre; arreglos: una nota fijada en poly ya no la suelta la misma nota de la secuencia, y más. **Save mantenido 2 s** guarda en la caja negra el estado de las voces del sinte propio (para el tono agudo que se queda sonando). Lista completa: [CHANGELOG](docs/CHANGELOG.md). La siguiente beta, la 7.60, ampliará los samples por pack.
+> 📢 **RC6.01** arregla el sinte propio de MIDI 1 / 2 cuando sonaba en una sola altura aguda (un valor de afinación fuera de rango guardado en los proyectos: carga cada proyecto afectado y guárdalo). **RC6:** todo lo de las Betas 5.x y las Alphas 7.x pasa a la versión candidata: carriles de automatización extra del sinte propio, cadenas de grupos de patrones por escena, un secuenciador de pasos en Master FX, la vista de macros global, páginas de sección y Macros 2 en Synth 1 / 2, el morph de patches, el FM de 8 operadores, deshacer (Clear + Duplicate), recargar de la tarjeta (Clear + Patterns / Mixer / FX / Projects), cuantizar a la fusa, un VA-drum más percusivo, USB → MIDI Out / Thru y **colores de los samples de drums** desde su nombre; arreglos: una nota fijada en poly ya no la suelta la misma nota de la secuencia, y más. **Save mantenido 2 s** guarda en la caja negra el estado de las voces del sinte propio (para el tono agudo que se queda sonando). Lista completa: [CHANGELOG](docs/CHANGELOG.md). **Beta 7.60** (nueva): **128 samples por pack** (antes 64) con el mismo límite de 18 MB; los carriles de Macros 2 pasan a un valor por paso.
 
 Nota legal: el firmware proporcionado por Novation es propietario, no está permitido instalarlo en cualquier dispositivo que no sea Circuit Tracks. Este instalador lo comprueba y no permite instalar en ningún otro dispositivo.
 
@@ -46,6 +46,7 @@ Proyecto desarrollado usando Claude (Anthropic).
 > - No trabajes con proyectos importantes guardados en el aparato mientras lo pruebas.
 > - No se han reportado fallos, pero estas versiones están en prueba y podría haber problemas que dañen proyectos o samples guardados.
 > - Si prefieres no arriesgar la tarjeta, usa la **versión más segura, [RC6.01S](firmware/r601s/PRUEBA.md)**: es RC6.01 sin ninguna función que cree, modifique o borre ficheros en la SD por su cuenta.
+> - **[B7.60](firmware/b7.60/PRUEBA.md)** es una versión beta: RC6.01 + funciones nuevas aún sin probar en el aparato. Úsala solo con una copia de la SD.
 > - **RC6.01 reúne todo lo de las Betas 5.x y las Alphas 7.x** (la guía lo marca «desde RC6»): sin probar del todo en el aparato. **Si Save parpadea en violeta, no apagues el aparato:** conéctalo por USB, abre la [app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/app.html) (vista Hacks → **Caja negra…**), pulsa **Guardar…** y mándanos el registro. **Si un tono agudo se queda sonando en todas las voces de MIDI 1 / 2**, mantén **Save 2 s** antes de nada (guarda el estado de las voces en la caja negra) y manda ese registro. Tu ayuda es necesaria para mejorar.
 > - **Instala solo en modo bootloader** (mantén **Scales + Preset + Note** al encender). Una instalación enviada al aparato encendido de forma normal puede escribir sobre su memoria interna y dañar su sistema de ficheros (se pierden el pack 0 y los ajustes). Desde RC4.23 el instalador solo envía en modo bootloader y el firmware en marcha ignora una instalación.
 > - El bootloader de Novation no se toca: **Scales + Preset + Note** al encender permite volver al firmware oficial.
@@ -70,7 +71,7 @@ Este repositorio contiene **solo el trabajo propio del proyecto**:
 
 1. **Descarga el firmware oficial** Circuit Tracks 1.2.1 (build 4486) de Novation: [circuittracks-firmware-4486.syx](https://components.novationmusic.com/api/v2/firmwares/168/file). Es el enlace de descarga de Novation Components; la lista completa está en `https://components.novationmusic.com/api/v2/firmwares`, producto `circuit-tracks`.
 2. **[Descarga el instalador](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc_uploader.zip)** (`rc_uploader.zip`), descomprímelo y abre `rc_uploader.html` en Chrome o Edge (es el mismo [`tools/rc_uploader.html`](tools/rc_uploader.html) del repositorio).
-3. **Elige el `.syx` oficial y la versión**: RC6.01, la versión más segura RC6.01S (o las anteriores), u «Oficial» para volver atrás. Las versiones anteriores (la RC anterior y su versión S, las betas 5.56 y la alfa 7.52, RC4.05, RC4.02, RC4, las RC2 y las betas hasta la 5.33) están en el **[instalador antiguo](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc_uploader_old.zip)** (`rc_uploader_old.zip`), que se usa igual.
+3. **Elige el `.syx` oficial y la versión**: RC6.01, la versión más segura RC6.01S, la beta B7.60 (o las anteriores), u «Oficial» para volver atrás. Las versiones anteriores (la RC anterior y su versión S, las betas 5.56 y la alfa 7.52, RC4.05, RC4.02, RC4, las RC2 y las betas hasta la 5.33) están en el **[instalador antiguo](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc_uploader_old.zip)** (`rc_uploader_old.zip`), que se usa igual.
    - La página parchea el firmware en el navegador.
    - Comprueba que el resultado es idéntico al publicado (SHA-256).
 4. **Conecta el Circuit Tracks y pulsa Enviar.** Confirma con **Play** en el aparato.
@@ -102,7 +103,7 @@ Arriba se elige la vista:
 
 1. Consigue el firmware oficial **Circuit Tracks 1.2.1 (build 4486)** desde Novation Components, en `.syx`.
 2. `python -m pip install -r tools/requirements.txt`
-3. `python tools/patch_official.py RUTA/AL/OFICIAL.syx --version R601`. Para la versión más segura, sin escrituras propias en la SD, usa `--version R601S`.
+3. `python tools/patch_official.py RUTA/AL/OFICIAL.syx --version R601`. Para la versión más segura, sin escrituras propias en la SD, usa `--version R601S`. La beta: `--version B7.60`.
 4. Envía `firmware/r601/circuittracks-4486-R601.syx` con `tools/ct_uploader.html` (Chrome / Edge).
 
 La herramienta comprueba que el firmware oficial es el correcto y que el resultado es idéntico, bit a bit, al publicado (SHA-256 de `firmware/<versión>/manifest.json`). Para seguir desarrollando: [`docs/LOCAL.md`](docs/LOCAL.md).
@@ -110,7 +111,7 @@ La herramienta comprueba que el firmware oficial es el correcto y que el resulta
 Circuit Tracks, Components y Novation son marcas de Focusrite Audio Engineering Ltd. Este proyecto no está afiliado a ellos.
 
 - [`LEEME.md`](LEEME.md) — base de trabajo, formato de actualización y reglas de seguridad.
-- [`docs/NOTAS.md`](docs/NOTAS.md) — mapa técnico, modelo de seguridad del bootloader y estado de cada parche. **Última versión: RC6.01**; **más segura: RC6.01S** (sin escrituras propias en la SD). Las anteriores quedan como reserva (ver el historial).
+- [`docs/NOTAS.md`](docs/NOTAS.md) — mapa técnico, modelo de seguridad del bootloader y estado de cada parche. **Última versión: RC6.01**; **más segura: RC6.01S** (sin escrituras propias en la SD); **beta: B7.60** (funciones nuevas sin probar). Las anteriores quedan como reserva (ver el historial).
 - [`docs/RECURSOS.md`](docs/RECURSOS.md) — límites de recursos (flash, RAM, almacenamiento, programa / datos / CPU de los dos núcleos del DSP, memoria externa): lo libre en el original, lo usado y cómo se ha optimizado.
 - `firmware/<parche>/` — `manifest.json` y `PRUEBA.md` (plan de prueba en el aparato); el `.syx` se genera con `tools/patch_official.py`.
 - `tools/` — `ct_fw.py`, builders, emuladores (Unicorn/Capstone) y `ct_uploader.html` (Web MIDI).
@@ -127,7 +128,7 @@ python tools/patch_official.py RUTA/AL/FIRMWARE_OFICIAL.syx --version R601
 ```
 - El firmware oficial es el **Circuit Tracks 1.2.1 (build 4486)** de Novation Components, en `.syx` o `.bin`; la herramienta comprueba su SHA-256.
 - Construye la versión en `firmware/<versión>/` y comprueba que el `.syx` es idéntico al publicado.
-- `--version R601S` = la versión más segura; `--list` enseña todas; `--all` las construye todas.
+- `--version R601S` = la versión más segura; `--version B7.60` = la beta; `--list` enseña todas; `--all` las construye todas.
 - Envía el `.syx` con `tools/ct_uploader.html` (Chrome / Edge). **Haz antes una copia de la SD.**
 
 **Desarrollo y pruebas** (emuladores del ARM y del DSP; los volcados y el emulador del DSP se descargan aparte):
@@ -153,7 +154,7 @@ Las funciones están en el **manual por vistas**, la [guía por vistas](https://
 <a id="english"></a>
 # CIRCUIT-HACKS (English)
 
-> 📢 **RC6.01** fixes MIDI 1 / 2's own synth when it played one fixed high pitch (an out-of-range tuning value saved in projects: load each affected project and save it). **RC6:** everything from the Beta 5.x and Alpha 7.x builds goes into the release candidate: extra automation lanes for the own synth, pattern-group chains per scene, a step sequencer on Master FX, the global macro view, section pages and Macros 2 on Synth 1 / 2, patch morph, the 8-operator FM, undo (Clear + Duplicate), reload from the card (Clear + Patterns / Mixer / FX / Projects), quantize to the 32nd, a more percussive VA-drum, USB → MIDI Out / Thru and **drum sample colours** from their names; fixes: a latched note in poly is no longer let go by the sequence's same note, and more. **Save held for 2 s** stores the own synth's voice state in the black box (for the high pitch that gets stuck). Full list: [CHANGELOG](docs/CHANGELOG.md). The next beta, 7.60, will raise the number of samples per pack.
+> 📢 **RC6.01** fixes MIDI 1 / 2's own synth when it played one fixed high pitch (an out-of-range tuning value saved in projects: load each affected project and save it). **RC6:** everything from the Beta 5.x and Alpha 7.x builds goes into the release candidate: extra automation lanes for the own synth, pattern-group chains per scene, a step sequencer on Master FX, the global macro view, section pages and Macros 2 on Synth 1 / 2, patch morph, the 8-operator FM, undo (Clear + Duplicate), reload from the card (Clear + Patterns / Mixer / FX / Projects), quantize to the 32nd, a more percussive VA-drum, USB → MIDI Out / Thru and **drum sample colours** from their names; fixes: a latched note in poly is no longer let go by the sequence's same note, and more. **Save held for 2 s** stores the own synth's voice state in the black box (for the high pitch that gets stuck). Full list: [CHANGELOG](docs/CHANGELOG.md). **Beta 7.60** (new): **128 samples per pack** (before 64) within the same 18 MB; Macros 2 lanes become one value a step.
 
 📖 [Illustrated colour manual](https://ghillermo.github.io/CIRCUIT-HACKS-RC/en.html)
 
@@ -170,6 +171,7 @@ Legal Notice: Code sourced by Novation is propietary. Don't install it on a devi
 > - Do not work on important projects stored on the device while you test it.
 > - No failures have been reported, but these versions are being tested and there could be problems that damage saved projects or samples.
 > - If you would rather not risk the card, use the **safer build, [RC6.01S](firmware/r601s/PRUEBA.md)**: RC6.01 without any feature that creates, changes or deletes files on the SD card on its own.
+> - **[B7.60](firmware/b7.60/PRUEBA.md)** is a beta: RC6.01 + new features not yet tested on the device. Use it only with a backup of the SD card.
 > - **RC6.01 holds everything from the Beta 5.x and Alpha 7.x builds** (marked «from RC6» in the guide): not fully tested on the device. **If Save blinks violet, do not switch the device off:** connect it by USB, open the [app](https://ghillermo.github.io/CIRCUIT-HACKS-RC/app.html) (Hacks view → **Black box…**), press **Save…** and send us the record. **If a high pitch gets stuck on every voice of MIDI 1 / 2**, hold **Save for 2 s** first (it stores the voices' state in the black box) and send that record. Your help is needed to make it better.
 > - **Install only in bootloader mode** (hold **Scales + Preset + Note** while switching on). An install sent to a unit switched on normally can write over its internal memory and damage its file system (pack 0 and the settings are lost). Since RC4.23 the installer only sends in bootloader mode and the running firmware ignores an install.
 > - Novation’s bootloader is never touched: **Scales + Preset + Note** at power-on lets you go back to the official firmware.
@@ -192,7 +194,7 @@ It does **not** include Novation code or binaries (neither the official firmware
 
 1. **Download the official firmware** Circuit Tracks 1.2.1 (build 4486) from Novation: [circuittracks-firmware-4486.syx](https://components.novationmusic.com/api/v2/firmwares/168/file). It is the Novation Components download link; the full list is at `https://components.novationmusic.com/api/v2/firmwares`, product `circuit-tracks`.
 2. **[Download the installer](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc_uploader.zip)** (`rc_uploader.zip`), unzip it and open `rc_uploader.html` in Chrome or Edge (it is the repository's [`tools/rc_uploader.html`](tools/rc_uploader.html)).
-3. **Pick the official `.syx` and the version**: RC6.01, the safer RC6.01S (or the earlier ones), or “Official” to go back. The earlier versions (the previous RC and its S build, Beta 5.56 and Alpha 7.52, RC4.05, RC4.02, RC4, the RC2s and the betas up to 5.33) are in the **[old installer](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc_uploader_old.zip)** (`rc_uploader_old.zip`), used the same way.
+3. **Pick the official `.syx` and the version**: RC6.01, the safer RC6.01S, the beta B7.60 (or the earlier ones), or “Official” to go back. The earlier versions (the previous RC and its S build, Beta 5.56 and Alpha 7.52, RC4.05, RC4.02, RC4, the RC2s and the betas up to 5.33) are in the **[old installer](https://ghillermo.github.io/CIRCUIT-HACKS-RC/rc_uploader_old.zip)** (`rc_uploader_old.zip`), used the same way.
    - The page patches the firmware in the browser.
    - It checks that the result is identical to the published one (SHA-256).
 4. **Connect the Circuit Tracks and press Send.** Confirm with **Play** on the device.
@@ -229,7 +231,7 @@ python tools/patch_official.py PATH/TO/OFFICIAL_FIRMWARE.syx --version R601
 ```
 - The official firmware is the **Circuit Tracks 1.2.1 (build 4486)** from Novation Components, as `.syx` or `.bin`; the tool checks its SHA-256.
 - It builds the version into `firmware/<version>/` and checks that the `.syx` is identical to the published one.
-- `--version R601S` = the safer build; `--list` shows them all; `--all` builds them all.
+- `--version R601S` = the safer build; `--version B7.60` = the beta; `--list` shows them all; `--all` builds them all.
 - Send the `.syx` with `tools/ct_uploader.html` (Chrome / Edge). **Back up the SD card first.**
 
 **Development and tests** (ARM and DSP emulators; the dumps and the DSP emulator are downloaded separately):
@@ -245,7 +247,7 @@ Windows without WSL, the workflow of a new patch and details: [`docs/LOCAL.en.md
 📖 [Illustrated colour manual](https://ghillermo.github.io/CIRCUIT-HACKS-RC/en.html)
 
 - [`LEEME.md`](LEEME.md) — update format and bootloader safety (Spanish and English).
-- [`docs/NOTAS.md`](docs/NOTAS.md) — technical map, bootloader safety model and status of every patch (Spanish). **Latest version: RC6.01**; **safer: RC6.01S**.
+- [`docs/NOTAS.md`](docs/NOTAS.md) — technical map, bootloader safety model and status of every patch (Spanish). **Latest version: RC6.01**; **safer: RC6.01S**; **beta: B7.60** (new features not yet tested).
 - [`docs/RECURSOS.md`](docs/RECURSOS.md#resources) — resource limits (flash, RAM, storage, program / data / CPU of both DSP cores, external memory): what the original left free, what is used and how it was optimised.
 - `firmware/<version>/` — `manifest.json` and `PRUEBA.md` (test plan on the device, Spanish).
 - `tools/` — `ct_fw.py`, builders, emulators (Unicorn / Capstone), `ct_uploader.html` and `rc_uploader.html` (Web MIDI).

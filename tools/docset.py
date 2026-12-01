@@ -29,6 +29,12 @@ def beta_name():
     return G.YBETA                                      # «Beta 5.33»
 
 
+def beta_title():
+    """(2026-12-01) the beta set's title: make_guide.VBETA (Beta 7.60) when there is one, else the display name"""
+    import make_guide as G
+    return getattr(G, "VBETA", None) or beta_display()
+
+
 def beta_display():
     """the name the beta set shows (make_guide.YNAME: «Alpha 7» since 2026-11-17; the marks in the sources stay «solo Beta 5.x»)"""
     import make_guide as G
@@ -37,7 +43,7 @@ def beta_display():
 
 def mark_re():
     """the beta's own mark, of any beta on top of RC4 (5.x: the hand-written «solo Beta 5.12» too)"""
-    n = r"5\.\d+"
+    n = r"(?:5|7)\.\d+"                                 # (2026-12-01) 7.x: Beta 7.60 on top of RC6.01
     return re.compile(r"(?i)\*{0,2}\(?\*{0,2}(?:solo\s+beta\s+%s|beta\s+%s\s+only)\b\)?\*{0,2}[:.]?\*{0,2}" % (n, n))
 
 
@@ -130,7 +136,7 @@ def chooser():
     """docs/manual/index.html: the two sets; the old page names redirect to rc/"""
     import make_manual as Mm
     d = ROOT / "docs/manual"
-    rcn, bn = rc_name(), beta_display()
+    rcn, bn = rc_name(), beta_title()
     page = f'''<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CIRCUIT-HACKS</title>
 <style>{Mm.CSS} .sets {{ display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }} .sets div {{ border:1px solid var(--line); border-radius:10px; padding:12px 16px; background:var(--card); }}</style></head><body>
 <header class="cover"><h1>CIRCUIT-HACKS</h1><p>Manuales · Manuals</p><div class="bar"></div></header><main>

@@ -40,6 +40,15 @@ FOLDER, FOLDER_VT = 0x2000F2A8, 0x0805B708
 CUR_PACK_PTR = 0x20006914
 PARAM_GET = 0x0803542C
 COLW = 0x01
+S128 = False                                   # (Beta 7.60, use_s128) 128 samples
+
+
+def use_s128():
+    """Beta 7.60 (s128): 128 samples (the PCM folder's table moved whole to the ITCM, the same 40-byte slots): the sample's number 0..127."""
+    global S128
+    S128 = True
+
+
 LETTERS = "kschotpyxmv"
 #            -     K     S     C     H     O     T     P     Y     X     M     V
 BRIGHT = [0x00, 0x53, 0x2D, 0x45, 0x4D, 0x12, 0x32, 0x17, 0x09, 0x49, 0x5D, 0x29]
@@ -118,7 +127,7 @@ def code_cat(base, L):
     A = _A(base); E, imm32 = A.E, A.imm32
     A.L("c_sccat")
     E(push_list, [4], lr=True)
-    E(lsls_imm, 4, 0, 26); E(lsrs_imm, 4, 4, 26)                                          # r4 = the sample (0..63)
+    sh = 25 if S128 else 26; E(lsls_imm, 4, 0, sh); E(lsrs_imm, 4, 4, sh)                 # r4 = the sample (0..63; S128 0..127)
     E(bl, L["c_curpack"])                                                                 # r0 = the loaded pack
     imm32(1, CUR_PACK_PTR); E(ldr_imm, 1, 1, 0); E(ldrb_imm, 1, 1, 0); E(cmp_reg, 0, 1); E(b_cond, "sc_z", "ne")   # the names: another pack's
     imm32(1, FOLDER + 0xC); E(ldr_imm, 1, 1, 0); E(movs_imm, 0, 40); E(muls, 0, 4); E(adds_reg, 1, 1, 0); E(adds_imm8, 1, 1)   # r1 = the name

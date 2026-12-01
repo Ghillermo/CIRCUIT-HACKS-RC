@@ -117,6 +117,7 @@ sec("atajos", "Shortcut map",
 | 66 | **Shift + Play**, and **Play again** with Shift | To the 32nd; again, to the 16th from the pattern before (**from RC6**) |
 | 67 | Advanced Setup: **pad 24** | What comes in over USB also goes out of MIDI Out / Thru (**from RC6**) |
 | 68 | Drum Preset view | Sample colours from a tag in their names (`~K` kick…); on the flip steps too (**from RC6**) |
+| 69 | Drum Preset view: **Octave ▼ / ▲** | 4 pages of 32: up to 128 samples per pack (**Beta 7.60 only**) |
 """, ["Shortcut map: the numbers refer to the table."])
 
 sec("master-fx-acceso", "Master FX on the Mixer button",
