@@ -2749,10 +2749,7 @@ function bbHtml(r, fw) {
     : r.warm ? T("El vigilante reinició el aparato sin captura: estas son las últimas entradas de antes.", "The watchdog restarted the device with no capture: these are the last inputs before it.")
     : r.highPitch ? T("Captura del tono agudo (Save mantenido 2 s): las voces del sinte propio de MIDI 1 / 2. Guarda el fichero y mándalo.",
                       "High-pitch capture (Save held 2 s): the own synth's voices of MIDI 1 / 2. Save the file and send it.")
-                    + "<pre>" + r.highPitch.map(t => t.track + "
-" + t.voices.map((v, k) => `  v${k} nota ${v.note} vel ${v.velocity} estado ${v.state}  DSP ${v.dsp.map(w => w.toString(16).padStart(6, "0")).join(" ")}`).join("
-")).join("
-") + "</pre>"
+                    + "<pre>" + r.highPitch.map(t => t.track + "\n" + t.voices.map((v, k) => `  v${k} nota ${v.note} vel ${v.velocity} estado ${v.state}  DSP ${v.dsp.map(w => w.toString(16).padStart(6, "0")).join(" ")}`).join("\n")).join("\n") + "</pre>"
     : r.skip ? (r.skip.what === 1 ? T(`La vista de probabilidad se saltó un valor que no puede dibujar (probabilidad ${r.skip.value}; válida 0-7): sin el arreglo, el aparato se habría reiniciado. Las entradas de abajo son las de antes.`,
                                       `The probability view skipped a value it cannot draw (probability ${r.skip.value}; valid 0-7): without the fix, the device would have restarted. The inputs below are the ones before it.`)
                                   : T(`La barra de velocity de un drum se saltó un valor que no puede dibujar (velocity ${r.skip.value}; válida 0-127): sin el arreglo, el aparato se habría reiniciado. Las entradas de abajo son las de antes.`,
