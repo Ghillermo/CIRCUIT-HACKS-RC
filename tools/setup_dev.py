@@ -153,7 +153,8 @@ def step_dsptool(check, skip, rebuild):
     run(["cmake", "--build", "build", "--target", "dsp56kEmu", "-j", str(os.cpu_count() or 4)], cwd=d)
     cxx = shutil.which("g++") or shutil.which("c++") or shutil.which("clang++")
     if not cxx: raise SystemExit("no C++17 compiler (g++ / clang++); on Windows: winget install BrechtSanders.WinLibs.POSIX.UCRT")
-    libs = [f"build/source/{p}" for p in ("dsp56kEmu/libdsp56kEmu.a", "dsp56kBase/libdsp56kBase.a", "asmjit/libasmjit.a", "vtuneSdk/libvtuneSdk.a")]
+    libs = [f"build/source/{p}" for p in ("dsp56kEmu/libdsp56kEmu.a", "dsp56kBase/libdsp56kBase.a", "asmjit/libasmjit.a", "vtuneSdk/libvtuneSdk.a")
+            if p != "vtuneSdk/libvtuneSdk.a" or (d / "build/source" / p).exists()]   # vtuneSdk: not built on macOS
     extra = ["-static", "-lpthread"] if WIN else (["-lpthread", "-ldl"] + (["-lrt"] if platform.system() == "Linux" else []))
     DSPTOOL.parent.mkdir(parents=True, exist_ok=True)
     run([cxx, "-O2", "-std=c++17", "-Isource", "-Isource/asmjit/src", ROOT / "tools/dsptool/dsptool.cpp", *libs, *extra, "-o", DSPTOOL], cwd=d)
