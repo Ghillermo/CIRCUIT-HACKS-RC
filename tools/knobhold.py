@@ -97,6 +97,34 @@ NC = len(CELLS)
 assert O_CUR + NC <= O_ADDR and O_ADDR + 4 * NC <= O_KN and K_CELLS + NC <= KN_SIZE
 INV = {"eq": "ne", "ne": "eq", "lo": "hs", "hs": "lo", "hi": "ls", "ls": "hi"}
 
+GMHOLD = False
+CLR = 2                                                       # (GMHOLD) kind: p0 of the store at [[address] + 0xC] (the held buttons)
+K_CM = None                                                   # (GMHOLD) the knob's Clear mask (1 = a macro turn started without Clear)
+GI = CI = None                                                # (GMHOLD) the cell indices of the macro view's on byte and of Clear
+RESEND_CALL = 0x0802F5B4                                      # (GMHOLD) the load's re-send (a load, a new project, power-up)
+
+
+def use_gmhold():
+    """R601SK (the user, 2026-12-11, KNOBHOLD_GM_TASK.md): knob hold for the global macro view (gmview).
+      * cells: + the macro view's on byte (GM + 4) and page (GM + 52), + Clear (bit 0 of p0 of [[ctrl + 0x20] + 0xC]);
+      * Clear: a knob whose hold starts in the macro view without Clear gets its Clear mask (K_CM) set: Clear pressed during that held turn is
+        a change of state and the call runs with Clear's bit off (no erase on the linked tracks); a Clear + knob that starts that way, and any
+        knob outside the macro view, as before (mask 0: Clear neither compared nor written);
+      * a project load (the load's re-send call) drops every knob's snapshot;
+      * the slot re-laid in the same 32 B: + 0 time, + 4 view word, + 8 taken, + 9 Clear mask, + 10 the 22 cells; "KHL2" (a KHL1 block from
+        before resets); the four cell loops share one loop (room: the block no larger);
+      * the order (rethread(), the builder's last step): the knob entry -> knobhold -> gmview, the LED task -> knobhold (outermost: the frozen
+        LED goes on after gmview draws)."""
+    global GMHOLD, CELLS, NC, SIG, K_OK, K_VIEW, K_CELLS, K_CM, GI, CI
+    import gmview as GV
+    GMHOLD = True
+    SIG = 0x324C484B                                          # "KHL2"
+    K_VIEW, K_OK, K_CM, K_CELLS = 4, 8, 9, 10
+    CELLS = CELLS + [(ABS, GV.GM + GV.O_ON, 0xFF), (ABS, GV.GM + GV.O_PG, 0xFF), (CLR, MGR + 0x20, 0x01)]
+    NC = len(CELLS)
+    GI, CI = NC - 3, NC - 1
+    assert O_CUR + NC <= O_ADDR and O_ADDR + 4 * NC <= O_KN and K_CELLS + NC <= KN_SIZE and O_ADDR + 4 * CI <= 124
+
 
 def W(rt, rn, imm, op): return h(op | rn) + h(rt << 12 | imm)
 def ldrb_w(rt, rn, imm): return W(rt, rn, imm, 0xF890)
@@ -106,6 +134,8 @@ RET = h(0x4770)
 
 
 def table():
+    if GMHOLD:                                                # (GMHOLD) kind / mask pairs, then the addresses: no padding
+        return b"".join(struct.pack("<BB", kind, mask) for kind, addr, mask in CELLS) + b"".join(struct.pack("<I", addr) for _, addr, _ in CELLS)
     return b"".join(struct.pack("<IBBH", addr, kind, mask, 0) for kind, addr, mask in CELLS)
 
 
@@ -129,66 +159,122 @@ def arm_code(base, L, prev):
     # ---- c_khst() -> r0 = KH, signed (the knobs' snapshots cleared the first time); clobbers r1, r2
     a.label("c_khst")
     imm32(0, KH); E(ldr_imm, 1, 0, 0); imm32(2, SIG); E(cmp_reg, 1, 2); E(b_cond, "hs_x", "eq")
-    E(str_imm, 2, 0, 0); E(movs_imm, 1, 0)
-    for k in range(N_KNOBS): E(raw, W(1, 0, O_KN + KN_SIZE * k + K_OK, 0xF880))       # strb.w r1, [r0, #...]
+    E(str_imm, 2, 0, 0)
+    if GMHOLD:                                                # (r0 = KH) every knob's taken flag off; clobbers r1-r3
+        a.label("hs_clr")
+        E(movs_imm, 1, 0); E(movs_imm, 2, N_KNOBS); E(mov_reg, 3, 0); E(adds_imm8, 3, O_KN + K_OK)
+        a.label("hs_cl"); E(strb_imm, 1, 3, 0); E(adds_imm8, 3, KN_SIZE); E(raw, h(0x3A01)); E(b_cond, "hs_cl", "ne")   # subs r2, #1
+    else:
+        E(movs_imm, 1, 0)
+        for k in range(N_KNOBS): E(raw, W(1, 0, O_KN + KN_SIZE * k + K_OK, 0xF880))   # strb.w r1, [r0, #...]
     a.label("hs_x"); E(raw, RET)
+
+    if GMHOLD:
+        # ---- c_khrel (the load's re-send call): every knob's snapshot dropped, then the chain with r0-r3 as they came
+        a.label("c_khrel")
+        E(push_list, [0, 1, 2, 3], lr=True); imm32(0, KH); E(bl, "hs_clr")
+        E(raw, popw([0, 1, 2, 3], lr=True)); E(b_w, prev["resend"])
 
     # ---- c_khadr (r4 = KH): the cells' addresses to KH + O_ADDR; clobbers r0-r3, r6, r7
     a.label("c_khadr")
     E(raw, h(0xB500)); imm32(6, TAB); E(movs_imm, 7, 0)
     a.label("ha_l")
-    E(ldr_imm, 0, 6, 0); E(ldrb_imm, 1, 6, 4); E(cmp_imm, 1, ABS); E(b_cond, "ha_w", "eq")
-    E(ldr_imm, 0, 0, 0); E(movs_imm, 1, 0); E(bl, PARAM_GET)
+    if GMHOLD:                                                # r6 = the table (fixed): kind = [r6 + 2 i], address = [r6 + 2 NC + 4 i]
+        E(lsls_imm, 3, 7, 1); E(adds_reg, 3, 3, 6); E(ldrb_imm, 1, 3, 0)
+        E(lsls_imm, 3, 7, 2); E(adds_reg, 3, 3, 6); E(ldr_imm, 0, 3, 2 * NC); E(cmp_imm, 1, ABS); E(b_cond, "ha_w", "eq")
+    else:
+        E(ldr_imm, 0, 6, 0); E(ldrb_imm, 1, 6, 4); E(cmp_imm, 1, ABS); E(b_cond, "ha_w", "eq")
+    E(ldr_imm, 0, 0, 0)
+    if GMHOLD:                                                # (CLR) the held buttons' object -> its store at + 0xC
+        E(cmp_imm, 1, CLR); E(b_cond, "ha_p", "ne"); E(ldr_imm, 0, 0, 0xC)
+        a.label("ha_p")
+    E(movs_imm, 1, 0); E(bl, PARAM_GET)
     a.label("ha_w")
     E(lsls_imm, 1, 7, 2); E(adds_reg, 1, 1, 4); E(str_imm, 0, 1, O_ADDR)
-    E(adds_imm8, 6, 8); E(adds_imm8, 7, 1); E(cmp_imm, 7, NC); E(b_cond, "ha_l", "lo")
+    if not GMHOLD: E(adds_imm8, 6, 8)
+    E(adds_imm8, 7, 1); E(cmp_imm, 7, NC); E(b_cond, "ha_l", "lo")
     E(raw, h(0xBD00))
 
-    # the cell loops (after push {r6, r7, lr}): r4 = KH, r5 = the knob's slot; r7 = i, r6 = the table entry; r0 = the cell's address, r1 = its
-    # byte, r2 = the mask; the end: pop {r6, r7, pc}
-    def cell_loop(name, body):
-        E(push_list, [6, 7], lr=True); imm32(6, TAB); E(movs_imm, 7, 0)
-        a.label(name)
-        E(lsls_imm, 0, 7, 2); E(adds_reg, 0, 0, 4); E(ldr_imm, 0, 0, O_ADDR); E(ldrb_imm, 1, 0, 0); E(ldrb_imm, 2, 6, 5)
-        body()
-        E(adds_imm8, 6, 8); E(adds_imm8, 7, 1); E(cmp_imm, 7, NC); E(b_cond, name, "lo")
-    def slot_byte(rd):                                        # rd = the snapshot byte of cell i (r5 + K_CELLS + i); clobbers r3
-        E(adds_reg, 3, 5, 7); E(ldrb_imm, rd, 3, K_CELLS)
-
-    # ---- c_khsnap: the view word and the cells (masked) to the knob's slot; clobbers r0-r3
-    def snap_body():
-        E(ands_reg, 1, 2); E(adds_reg, 3, 5, 7); E(strb_imm, 1, 3, K_CELLS)
-    a.label("c_khsnap")
-    imm32(0, MGR); E(ldr_imm, 0, 0, 0x6C); E(str_imm, 0, 5, K_VIEW)
-    cell_loop("hn_l", snap_body)
-    E(pop_list, [6, 7], pc=True)
-
-    # ---- c_khcmp -> r0 = 0 the same state, 1 changed; clobbers r1-r3
-    def cmp_body():
-        E(ands_reg, 1, 2); slot_byte(3); E(cmp_reg, 1, 3); E(b_cond, "hc_d", "ne")
-    a.label("c_khcmp")
-    imm32(0, MGR); E(ldr_imm, 0, 0, 0x6C); E(ldr_imm, 1, 5, K_VIEW); E(cmp_reg, 0, 1); E(b_cond, "hc_dv", "ne")
-    cell_loop("hc_l", cmp_body)
-    E(movs_imm, 0, 0); E(pop_list, [6, 7], pc=True)
-    a.label("hc_d"); E(movs_imm, 0, 1); E(pop_list, [6, 7], pc=True)
-    a.label("hc_dv"); E(movs_imm, 0, 1); E(raw, RET)
-
-    # ---- c_khswap: the current state put aside (KH + O_VIEW / O_CUR), the snapshot written; clobbers r0-r3
-    def swap_body():
+    if GMHOLD:
+        # (GMHOLD) the four cell passes share one loop: r3 = the pass (0 snap, 1 compare, 2 swap, 3 restore), kept at [sp]; r4 = KH, r5 = the
+        # knob's slot, r7 = i, r6 = the table entry, r0 = the cell's address, r1 = its byte, r2 = the mask (Clear's: the knob's K_CM)
+        def slot_byte(rd):
+            E(adds_reg, 3, 5, 7); E(ldrb_imm, rd, 3, K_CELLS)
+        a.label("c_khsnap")
+        imm32(0, MGR); E(ldr_imm, 0, 0, 0x6C); E(str_imm, 0, 5, K_VIEW); E(movs_imm, 3, 0); E(b, "kl_go")
+        a.label("c_khcmp")
+        imm32(0, MGR); E(ldr_imm, 0, 0, 0x6C); E(ldr_imm, 1, 5, K_VIEW); E(cmp_reg, 0, 1); E(b_cond, "hc_dv", "ne"); E(movs_imm, 3, 1); E(b, "kl_go")
+        a.label("hc_dv"); E(movs_imm, 0, 1); E(raw, RET)
+        a.label("c_khswap")
+        imm32(0, MGR); E(ldr_imm, 1, 0, 0x6C); E(str_imm, 1, 4, O_VIEW); E(ldr_imm, 1, 5, K_VIEW); E(str_imm, 1, 0, 0x6C); E(movs_imm, 3, 2); E(b, "kl_go")
+        a.label("c_khrest")
+        imm32(0, MGR); E(ldr_imm, 1, 4, O_VIEW); E(str_imm, 1, 0, 0x6C); E(movs_imm, 3, 3)
+        a.label("kl_go")
+        E(push_list, [3, 6, 7], lr=True); imm32(6, TAB); E(movs_imm, 7, 0)
+        a.label("kl_l")
+        E(lsls_imm, 0, 7, 2); E(adds_reg, 0, 0, 4); E(ldr_imm, 0, 0, O_ADDR); E(ldrb_imm, 1, 0, 0)
+        E(lsls_imm, 2, 7, 1); E(adds_reg, 2, 2, 6); E(ldrb_imm, 2, 2, 1)
+        E(cmp_imm, 7, CI); E(b_cond, "kl_m", "ne"); E(ldrb_imm, 2, 5, K_CM)
+        a.label("kl_m")
+        E(raw, h(0x9B00))                                                                  # ldr r3, [sp]
+        E(cmp_imm, 3, 1); E(b_cond, "kl_c", "eq"); E(cmp_imm, 3, 2); E(b_cond, "kl_w", "eq"); E(cmp_imm, 3, 3); E(b_cond, "kl_r", "eq")
+        E(ands_reg, 1, 2); E(adds_reg, 3, 5, 7); E(strb_imm, 1, 3, K_CELLS); E(b, "kl_t")                       # snap
+        a.label("kl_c"); E(ands_reg, 1, 2); slot_byte(3); E(cmp_reg, 1, 3); E(b_cond, "hc_d", "ne"); E(b, "kl_t")   # compare
+        a.label("kl_w")                                                                                          # swap
         E(mov_reg, 3, 1); E(ands_reg, 3, 2); E(push_list, [0]); E(adds_reg, 0, 4, 7); E(strb_imm, 3, 0, O_CUR); E(pop_list, [0])
-        E(bics_reg, 1, 2); slot_byte(3); E(orrs_reg, 1, 3); E(strb_imm, 1, 0, 0)
-    a.label("c_khswap")
-    imm32(0, MGR); E(ldr_imm, 1, 0, 0x6C); E(str_imm, 1, 4, O_VIEW); E(ldr_imm, 1, 5, K_VIEW); E(str_imm, 1, 0, 0x6C)
-    cell_loop("hw_l", swap_body)
-    E(pop_list, [6, 7], pc=True)
-
-    # ---- c_khrest: the current state back (the masked bits only: what the call changed elsewhere in those bytes stays); clobbers r0-r3
-    def rest_body():
+        E(bics_reg, 1, 2); slot_byte(3); E(orrs_reg, 1, 3); E(strb_imm, 1, 0, 0); E(b, "kl_t")
+        a.label("kl_r")                                                                                          # restore
         E(bics_reg, 1, 2); E(adds_reg, 3, 4, 7); E(ldrb_imm, 3, 3, O_CUR); E(orrs_reg, 1, 3); E(strb_imm, 1, 0, 0)
-    a.label("c_khrest")
-    imm32(0, MGR); E(ldr_imm, 1, 4, O_VIEW); E(str_imm, 1, 0, 0x6C)
-    cell_loop("hr_l", rest_body)
-    E(pop_list, [6, 7], pc=True)
+        a.label("kl_t")
+        E(adds_imm8, 7, 1); E(cmp_imm, 7, NC); E(b_cond, "kl_l", "lo")
+        E(movs_imm, 0, 0); E(pop_list, [3, 6, 7], pc=True)
+        a.label("hc_d"); E(movs_imm, 0, 1); E(pop_list, [3, 6, 7], pc=True)
+    else:
+        # the cell loops (after push {r6, r7, lr}): r4 = KH, r5 = the knob's slot; r7 = i, r6 = the table entry; r0 = the cell's address, r1 = its
+        # byte, r2 = the mask; the end: pop {r6, r7, pc}
+        def cell_loop(name, body):
+            E(push_list, [6, 7], lr=True); imm32(6, TAB); E(movs_imm, 7, 0)
+            a.label(name)
+            E(lsls_imm, 0, 7, 2); E(adds_reg, 0, 0, 4); E(ldr_imm, 0, 0, O_ADDR); E(ldrb_imm, 1, 0, 0); E(ldrb_imm, 2, 6, 5)
+            body()
+            E(adds_imm8, 6, 8); E(adds_imm8, 7, 1); E(cmp_imm, 7, NC); E(b_cond, name, "lo")
+        def slot_byte(rd):                                        # rd = the snapshot byte of cell i (r5 + K_CELLS + i); clobbers r3
+            E(adds_reg, 3, 5, 7); E(ldrb_imm, rd, 3, K_CELLS)
+
+        # ---- c_khsnap: the view word and the cells (masked) to the knob's slot; clobbers r0-r3
+        def snap_body():
+            E(ands_reg, 1, 2); E(adds_reg, 3, 5, 7); E(strb_imm, 1, 3, K_CELLS)
+        a.label("c_khsnap")
+        imm32(0, MGR); E(ldr_imm, 0, 0, 0x6C); E(str_imm, 0, 5, K_VIEW)
+        cell_loop("hn_l", snap_body)
+        E(pop_list, [6, 7], pc=True)
+
+        # ---- c_khcmp -> r0 = 0 the same state, 1 changed; clobbers r1-r3
+        def cmp_body():
+            E(ands_reg, 1, 2); slot_byte(3); E(cmp_reg, 1, 3); E(b_cond, "hc_d", "ne")
+        a.label("c_khcmp")
+        imm32(0, MGR); E(ldr_imm, 0, 0, 0x6C); E(ldr_imm, 1, 5, K_VIEW); E(cmp_reg, 0, 1); E(b_cond, "hc_dv", "ne")
+        cell_loop("hc_l", cmp_body)
+        E(movs_imm, 0, 0); E(pop_list, [6, 7], pc=True)
+        a.label("hc_d"); E(movs_imm, 0, 1); E(pop_list, [6, 7], pc=True)
+        a.label("hc_dv"); E(movs_imm, 0, 1); E(raw, RET)
+
+        # ---- c_khswap: the current state put aside (KH + O_VIEW / O_CUR), the snapshot written; clobbers r0-r3
+        def swap_body():
+            E(mov_reg, 3, 1); E(ands_reg, 3, 2); E(push_list, [0]); E(adds_reg, 0, 4, 7); E(strb_imm, 3, 0, O_CUR); E(pop_list, [0])
+            E(bics_reg, 1, 2); slot_byte(3); E(orrs_reg, 1, 3); E(strb_imm, 1, 0, 0)
+        a.label("c_khswap")
+        imm32(0, MGR); E(ldr_imm, 1, 0, 0x6C); E(str_imm, 1, 4, O_VIEW); E(ldr_imm, 1, 5, K_VIEW); E(str_imm, 1, 0, 0x6C)
+        cell_loop("hw_l", swap_body)
+        E(pop_list, [6, 7], pc=True)
+
+        # ---- c_khrest: the current state back (the masked bits only: what the call changed elsewhere in those bytes stays); clobbers r0-r3
+        def rest_body():
+            E(bics_reg, 1, 2); E(adds_reg, 3, 4, 7); E(ldrb_imm, 3, 3, O_CUR); E(orrs_reg, 1, 3); E(strb_imm, 1, 0, 0)
+        a.label("c_khrest")
+        imm32(0, MGR); E(ldr_imm, 1, 4, O_VIEW); E(str_imm, 1, 0, 0x6C)
+        cell_loop("hr_l", rest_body)
+        E(pop_list, [6, 7], pc=True)
 
     # ---- c_khknob (the controller's knob entry: ctrl, knob, delta).  Nothing of ours stays on the stack while the stock's knob path runs: the
     # registers and LR go to KH + O_STASH (the knob events come one at a time, from the panel task)
@@ -213,7 +299,12 @@ def arm_code(base, L, prev):
     E(bl, "c_khrest")
     imm32(3, KH + O_STASH); E(raw, LDM); E(raw, h(0x4770))
     a.label("hk_snap")
-    E(str_imm, 6, 5, K_TIME); E(movs_imm, 0, 1); E(strb_imm, 0, 5, K_OK); E(bl, "c_khsnap")
+    E(str_imm, 6, 5, K_TIME); E(movs_imm, 0, 1); E(strb_imm, 0, 5, K_OK)
+    if GMHOLD:                                                # the Clear mask: the macro view on and Clear not held
+        E(movs_imm, 1, 0); E(ldr_imm, 0, 4, O_ADDR + 4 * GI); E(ldrb_imm, 0, 0, 0); E(cmp_imm, 0, 0); E(b_cond, "cm_w", "eq")
+        E(ldr_imm, 0, 4, O_ADDR + 4 * CI); E(ldrb_imm, 0, 0, 0); E(lsls_imm, 0, 0, 31); E(b_cond, "cm_w", "ne"); E(movs_imm, 1, 1)
+        a.label("cm_w"); E(strb_imm, 1, 5, K_CM)
+    E(bl, "c_khsnap")
     a.label("hk_pass")
     imm32(3, KH + O_STASH); E(raw, LDM); E(b_w, prev["knob"])
 
@@ -278,6 +369,7 @@ def install(img, report, base_addr):
     L["c_shift"] = lab("sc15", "c_shift")
     assert base_addr % 4 == 0
     prev = dict(knob=MP.bw_target(img, KNOB, BASE), btn=u(PG.SETUP_VT + 8) & ~1, ledtask=FD.bl_target(img, PK.LED_CALLS[0], BASE))
+    if GMHOLD: prev["resend"] = FD.bl_target(img, RESEND_CALL, BASE)
     code, labels = arm_code(base_addr, L, prev)
     img += bytes([0xFF]) * (base_addr - BASE - len(img)) + code
     while len(img) % 4:
@@ -287,4 +379,53 @@ def install(img, report, base_addr):
     for c in PK.LED_CALLS:
         assert bytes(img[c - BASE:c - BASE + 4]) == bl_enc(c, prev["ledtask"]), hex(c)
         img[c - BASE:c - BASE + 4] = bl_enc(c, labels["c_khled"])
+    if GMHOLD: img[RESEND_CALL - BASE:RESEND_CALL - BASE + 4] = bl_enc(RESEND_CALL, labels["c_khrel"])
     return labels, code, prev
+
+
+def _sites(img, lo, hi, target, enc, BASE):
+    """Halfword-aligned addresses in [lo, hi) holding the 4-byte branch enc(at, target)."""
+    out = []
+    for at in range(lo & ~1, hi - 3, 2):
+        if bytes(img[at - BASE:at - BASE + 4]) == enc(at, target): out.append(at)
+    return out
+
+
+def rethread(img, report):
+    """(GMHOLD; linein3.POST, the build's last step) knobhold in front of gmview on the knob entry and outermost on the LED task, by rewriting the
+    branches that link the heads (each one checked first):
+      knob: entry -> gmview -> knobhold -> P  becomes  entry -> knobhold -> gmview -> P;
+      LED:  calls -> O ... -> X -> knobhold -> Q  becomes  calls -> knobhold -> O ... -> X -> Q."""
+    import ct_fw
+    from thumb import bl as bl_enc
+    assert GMHOLD
+    BASE = ct_fw.APP_BASE
+    lab = lambda m, k: int(report[m]["labels"][k], 16)
+    def block(name):
+        d = report["dspz"]
+        r = d["blocks"].get(name) or d.get("spilled", {}).get(name)
+        return int(r[0], 16), int(r[1], 16)
+    KK, KLED, GK = lab("knobhold", "c_khknob"), lab("knobhold", "c_khled"), lab("gmview", "c_gmknob")
+    P, Q = int(report["knobhold"]["prev"]["knob"], 16), int(report["knobhold"]["prev"]["ledtask"], 16)
+    k_lo, k_hi = block("knobhold"); g_lo, g_hi = block("gmview")
+    def put(at, enc, target): img[at - BASE:at - BASE + 4] = enc(at, target)
+    # the knob entry
+    assert MP.bw_target(img, KNOB, BASE) == GK, "the knob entry: gmview's head first"
+    kb, kw = _sites(img, k_lo, k_hi, P, bl_enc, BASE), _sites(img, k_lo, k_hi, P, b_w, BASE)
+    gw = _sites(img, g_lo, g_hi, KK, b_w, BASE)
+    assert len(kb) == 1 and len(kw) == 1 and len(gw) == 1, (kb, kw, gw)
+    put(KNOB, b_w, KK); put(kb[0], bl_enc, GK); put(kw[0], b_w, GK); put(gw[0], b_w, P)
+    # the LED task
+    O = FD.bl_target(img, PK.LED_CALLS[0], BASE)
+    assert all(FD.bl_target(img, c, BASE) == O for c in PK.LED_CALLS) and O != KLED
+    callers = [(a_, bl_enc) for a_ in _sites(img, BASE, BASE + len(img), KLED, bl_enc, BASE)] + \
+              [(a_, b_w) for a_ in _sites(img, BASE, BASE + len(img), KLED, b_w, BASE)]       # (xlanes: a tail call)
+    kq = _sites(img, k_lo, k_hi, Q, bl_enc, BASE)
+    assert len(callers) == 1 and len(kq) == 1, (callers, kq)
+    put(callers[0][0], callers[0][1], Q); put(kq[0], bl_enc, O)
+    callers = [callers[0][0]]
+    for c in PK.LED_CALLS: put(c, bl_enc, KLED)
+    report["knobhold"]["prev"].update(knob=hex(GK), ledtask=hex(O))
+    report["gmview"]["prev"]["knob"] = hex(P)
+    report["khgm"] = dict(knob_entry=hex(KK), knob_sites=[hex(kb[0]), hex(kw[0]), hex(gw[0])], led_calls=hex(KLED), led_outer=hex(O),
+                          led_caller=hex(callers[0]), led_inner=hex(Q), led_site=hex(kq[0]), resend=report["knobhold"]["labels"]["c_khrel"])
